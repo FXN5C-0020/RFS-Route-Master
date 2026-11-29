@@ -1,0 +1,6 @@
+{
+  "appId": "com.rfsroutemaster.app",
+  "appName": "RFS Route Master",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
