@@ -1,0 +1,48 @@
+{
+  "name": "rfs-route-master",
+  "version": "4.0.0",
+  "private": true,
+  "description": "RFS Route Master V4.0 Premium desktop and Android wrappers",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build:windows": "npm run build:web && electron-builder --win",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.rfsroutemaster.app",
+    "productName": "RFS Route Master",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "electronDownload": {
+      "mirror": "https://github.com/electron/electron/releases/download/"
+    }
+  }
+}

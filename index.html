@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>RFS 航线大师 V3.6 (全库同步定稿版)</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
+<title>RFS 航线大师 V4.0 Premium (百大枢纽+新机场+全库版)</title>
 <style>
 :root{
   --bg:#0a111b;--panel:#111d2a;--panel2:#162536;--line:#2b4054;
@@ -17,17 +16,18 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-
 header{height:56px;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#101a27;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1200}
 .brand{font-size:16px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
 .brand b{color:var(--blue)}
+#languageSelect{width:auto;min-width:112px;padding:6px 8px;min-height:36px;font-size:12px;flex-shrink:0}
 #dbStatus{margin-left:auto;color:var(--muted);font-size:11px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .mobile-tabs{display:none;background:#0d1622;border-bottom:1px solid var(--line);padding:6px 10px;gap:6px;position:sticky;top:56px;z-index:1150}
 .mobile-tabs button{flex:1;padding:9px 6px;font-size:13px;background:#182738;color:#b8cbe0;border:1px solid #2a3e54;border-radius:8px;min-height:40px}
 .mobile-tabs button.active{background:#176da7;color:#fff;border-color:#38a8ef}
 
-.app{display:grid;grid-template-columns:minmax(340px,430px) 1fr;min-height:calc(100vh - 56px)}
-aside{padding:12px;overflow:auto;max-height:calc(100vh - 56px);border-right:1px solid var(--line)}
-main{position:relative;min-height:650px;background:#09121d;overflow:hidden}
-#map{width:100%;height:calc(100vh - 56px);min-height:650px;background:#09121d}
-#mapCanvas{width:100%;height:calc(100vh - 56px);min-height:650px;display:none;background:#09121d;touch-action:none;cursor:grab}
+.app{display:grid;grid-template-columns:minmax(340px,430px) 1fr;min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px)}
+aside{padding:12px;overflow:auto;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);border-right:1px solid var(--line)}
+main{position:relative;min-height:460px;background:#09121d;overflow:hidden}
+#map,#mapCanvas{width:100%;height:calc(100vh - 56px);height:calc(100dvh - 56px);min-height:460px;background:#09121d}
+#mapCanvas{display:none;touch-action:none;cursor:grab}
 #mapCanvas:active{cursor:grabbing}
 
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:11px}
@@ -72,26 +72,77 @@ button:active{transform:scale(.98)}
 
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#142333;color:#eef5fa}
 .leaflet-popup-content{font-size:13px;line-height:1.5}
-.badge{display:inline-block;border:1px solid #40566a;border-radius:20px;padding:2px 7px;font-size:10px;color:#b7cad9}
+.badge{display:inline-block;border:1px solid #40566a;border-radius:20px;padding:2px 7px;font-size:10px;color:#b7cad9;flex-shrink:0}
 .disclaimer{background:#0d1622;border:1px solid #26394d;border-radius:10px;padding:11px;font-size:11px;color:#8ea4b8;line-height:1.6}
 .disclaimer b{color:#d4b36f}
+.native-hidden-select{display:none!important}
+.custom-select{position:relative;width:100%;margin-top:4px}
+.custom-select-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#0b1520;border:1px solid #354c61;color:var(--text);font-weight:500;min-height:44px;padding:9px 12px}
+.custom-select-menu{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:3000;display:none;background:#101d2b;border:1px solid #4a657e;border-radius:10px;padding:8px;box-shadow:0 12px 32px #000b;max-height:310px;overflow:auto}
+.custom-select.open .custom-select-menu{display:block}
+.custom-select-menu input{min-height:38px;margin-bottom:6px;font-size:14px}
+.custom-select-option{padding:9px 10px;border-radius:7px;cursor:pointer;font-size:13px}
+.custom-select-option:hover,.custom-select-option.selected{background:#176da7;color:#fff}
+.inline-controls{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.inline-controls input{flex:1;min-width:78px;padding:7px;min-height:36px;font-size:13px}
+.tool-card{background:#0b1520;border:1px solid var(--line);padding:10px;border-radius:9px;margin-top:8px}
 
+.map-filter-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.map-filter-buttons button{padding:7px 5px;min-height:36px;font-size:11px;background:#26394d;border:1px solid #40566a}
+.map-filter-buttons button.active{background:#8b4148;border-color:#e27b7b;color:#fff}
+#disclaimerGate{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:#03070ddf;backdrop-filter:blur(5px)}
+#disclaimerGate.visible{display:flex}
+.gate-card{width:min(560px,100%);max-height:min(90dvh,760px);overflow:auto;background:#111d2a;border:1px solid #496078;border-radius:16px;padding:20px;box-shadow:0 16px 60px #000b}
+.gate-card h1{font-size:19px;color:#f2bd5b;margin:0 0 12px}
+.gate-card p,.gate-card li{font-size:14px;line-height:1.65;color:#d7e2ec}
+.gate-card ul{padding-left:22px}
+.gate-card .gate-actions{display:flex;gap:8px;margin-top:16px}
+.gate-card .gate-actions button{flex:1}
+#gateDecline{background:#35485b}
+
+@media(max-width:440px){
+  header{gap:5px;padding-left:9px;padding-right:9px}
+  .brand{font-size:13px;gap:4px;flex-shrink:1;min-width:0}
+  .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #languageSelect{min-width:94px;padding:5px;font-size:11px}
+  #dbStatus{max-width:86px;font-size:10px}
+}
 @media(max-width:900px){
   .mobile-tabs{display:flex}
   .app{display:flex;flex-direction:column}
   aside{max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
-  main{min-height:460px;height:62vh}
+  main{min-height:460px;height:62vh;height:62dvh}
   #map,#mapCanvas{height:100%;min-height:460px}
   .map-tools{top:8px;right:8px;width:min(240px,calc(100% - 16px));padding:8px}
   body.view-plan main{display:none}
   body.view-map aside{display:none}
-  body.view-map main{height:calc(100vh - 108px);min-height:calc(100vh - 108px)}
+  body.view-map main{height:calc(100vh - 108px);height:calc(100dvh - 108px);min-height:calc(100vh - 108px);min-height:calc(100dvh - 108px)}
 }
 </style>
 </head>
 <body class="view-split">
+<div id="disclaimerGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+ <section class="gate-card">
+  <h1 id="gateTitle">使用前强制确认 / Disclaimer Acceptance</h1>
+  <p>继续使用前，请阅读并确认以下条款。本确认状态仅保存在当前浏览器/设备的本地存储中，不会上传。</p>
+  <ul>
+   <li><b>本程序仅用于 RFS 等飞行模拟游戏、娱乐及航空爱好者学习参考，不构成真实航空运行、训练或签派工具。</b></li>
+   <li><b>严禁将本程序及其生成的航线、坐标、性能、燃油、气象或放行数据用于真实飞行、导航、飞行计划或任何现实航空决策。</b>所有结果均可能不准确、不完整或过时。</li>
+   <li><b>本程序不涉及、代表或宣传任何宗教或政治立场</b>；机场、地名及地图数据仅为地理/模拟用途，不表达任何立场。</li>
+   <li>你须自行承担模拟用途之外使用本程序的全部风险。若不同意，请勿继续使用。</li>
+  </ul>
+  <p>By continuing, you confirm that this tool is for flight simulation and educational entertainment only, never for real-world flight or aviation decisions, and that it does not express religious or political positions. Your acceptance is stored locally on this device.</p>
+  <div class="gate-actions"><button id="gateAccept" onclick="acceptDisclaimer()">我已阅读并同意，继续使用</button><button id="gateDecline" onclick="declineDisclaimer()">不同意 / 退出</button></div>
+ </section>
+</div>
 <header>
-  <div class="brand">RFS <b>航线大师</b> <span class="badge">V3.6</span></div>
+  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.0 Premium</span></div>
+  <select id="languageSelect" aria-label="Language" onchange="setLanguage(this.value)">
+    <option value="zh-CN">简体中文</option>
+    <option value="it-IT">Italiano</option>
+    <option value="en-US">English (US)</option>
+    <option value="en-GB">English (UK)</option>
+  </select>
   <div id="dbStatus">正在初始化…</div>
 </header>
 
@@ -103,18 +154,20 @@ button:active{transform:scale(.98)}
 
 <div class="app">
 <aside>
- <section class="card">
+ <section class="card" id="legEditorCard">
   <h2>🌍 航段编辑器 <small id="legCountHint">0 / 5 段 (RFS上限)</small></h2>
   <div class="grid2">
-   <div><label>出发 ICAO / IATA / 城市</label><input id="depInput" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ZSNJ / NKG"></div>
-   <div><label>到达 ICAO / IATA / 城市</label><input id="arrInput" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="KLAX / LAX"></div>
+   <div><label>出发 ICAO / IATA / 城市</label><input id="depInput" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ZSNJ / NKG / 南京"></div>
+   <div><label>到达 ICAO / IATA / 城市</label><input id="arrInput" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ZSXM / XMN / 翔安"></div>
   </div>
   <div class="grid2"><div id="depResults"></div><div id="arrResults"></div></div>
   <div class="actions">
     <button onclick="addLeg()">＋ 添加航段</button>
     <button class="secondary" onclick="swapAirports()">⇄ 交换</button>
   </div>
+  <div class="actions"><button class="secondary" onclick="appendReturnLeg()">⇄ 追加返程</button><button class="secondary" onclick="toggleWaypointMode()">📍 地图点选航路点</button></div>
   <div id="routeList" class="small" style="margin-top:9px">尚未添加航段</div>
+  <div class="tool-card"><b>航线收藏夹 / 历史</b><div class="actions"><button class="secondary" onclick="saveFavorite()">⭐ 收藏当前航线</button><button class="secondary" onclick="showHistory()">🕘 最近航线</button></div><div id="favoriteList" class="small"></div></div>
   <div class="actions">
     <button class="secondary" onclick="undoLeg()">撤销末段</button>
     <button class="red" onclick="clearRoute()">清空航线</button>
@@ -128,6 +181,7 @@ button:active{transform:scale(.98)}
    <div><label>系列</label><select id="family" onchange="renderAircraft()"><option value="All">全部系列</option></select></div>
   </div>
   <label>具体机型 / 子型号</label><select id="aircraft" onchange="onAircraftSelect()"></select>
+  <div class="muted">补充机型已加入机库；新增机型的性能数值为模拟估算参考，非 RFS 官方参数。</div>
   <div class="stats" style="margin-top:8px">
    <div class="stat"><small>参考最大航程</small><strong id="aRange">—</strong></div>
    <div class="stat"><small>参考巡航速度</small><strong id="aSpeed">—</strong></div>
@@ -141,8 +195,8 @@ button:active{transform:scale(.98)}
   <h2>⛽ 燃油、载荷与运行参数</h2>
   <div class="grid2">
    <div><label>航班号 / 呼号</label><input id="callsign" value="CES126" oninput="saveDraft()" onchange="saveDraft()"></div>
-   <div><label>乘客人数 (0=全货机)</label><input id="pax" type="number" min="0" value="180" oninput="saveDraft()" onchange="saveDraft()"></div>
-   <div><label>货物重量 kg</label><input id="cargo" type="number" min="0" value="5000" oninput="saveDraft()" onchange="saveDraft()"></div>
+   <div><label>乘客人数 (0=全货机)</label><input id="pax" type="number" min="0" max="1000" value="180" oninput="saveDraft()" onchange="saveDraft()"></div>
+   <div><label>货物重量 kg</label><input id="cargo" type="number" min="0" max="300000" value="5000" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>计划巡航高度 ft</label><input id="cruiseAlt" type="number" min="1000" max="65000" value="39000" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>计划巡航速度 kt</label><input id="cruiseSpeed" type="number" min="80" max="1500" value="450" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>平均风分量 kt (顺风+)</label><input id="wind" type="number" min="-250" max="250" value="0" oninput="saveDraft()" onchange="saveDraft()"></div>
@@ -150,13 +204,17 @@ button:active{transform:scale(.98)}
    <div><label>油耗修正 %</label><input id="burnAdj" type="number" min="-50" max="100" value="0" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>额外机动油 %</label><input id="extraReserve" type="number" min="0" max="50" value="5" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>备降+保底油 (分钟)</label><input id="reserveMins" type="number" min="0" max="180" value="45" oninput="saveDraft()" onchange="saveDraft()"></div>
+   <div><label>指定备降场 ICAO (可选)</label><input id="alternateInput" placeholder="如 ZSSS" oninput="saveDraft()"></div>
+   <div><label>爬升率 ft/min (估算)</label><input id="climbRate" type="number" min="300" max="6000" value="2000"></div>
+   <div><label>下降率 ft/min (估算)</label><input id="descentRate" type="number" min="300" max="6000" value="1800"></div>
   </div>
+  <div class="tool-card"><b>气象与高空风（公共接口）</b><div class="actions"><button class="secondary" onclick="fetchSelectedMetar('dep')">出发 METAR</button><button class="secondary" onclick="fetchSelectedMetar('arr')">到达 METAR</button><button class="secondary" onclick="fetchRouteWind()">获取航路高空风</button></div><div id="metarDepOutput" class="small">出发机场 METAR：未查询</div><div id="metarArrOutput" class="small">到达机场 METAR：未查询</div><div id="weatherOutput" class="small">METAR/风场仅供模拟参考；在线数据需网络连接。</div></div>
  </section>
 
  <section class="card">
   <h2>📋 放行计算与文件导出</h2>
   <div class="actions">
-    <button class="green" onclick="calculate()">计算完整计划</button>
+    <button class="green" onclick="calculate()">计算完整计划</button><button class="secondary" onclick="alignRvsmAltitude()">RVSM 高度一键对齐</button>
     <button class="secondary" onclick="copyPlan()">复制放行单</button>
   </div>
   <div class="actions">
@@ -166,6 +224,9 @@ button:active{transform:scale(.98)}
   <div class="actions">
     <button class="secondary" onclick="exportJSON()">导出工程 JSON</button>
     <button class="secondary" onclick="document.getElementById('jsonFileInput').click()">导入 JSON</button>
+    <button class="secondary" onclick="document.getElementById('kmlFileInput').click()">导入 KML 航迹</button>
+    <button class="secondary" onclick="exportDispatchCard()">🪪 PNG 签派卡</button>
+    <input id="kmlFileInput" type="file" accept=".kml,application/vnd.google-earth.kml+xml,application/xml,text/xml" style="display:none" onchange="importKML(event)">
     <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
   </div>
   <div id="output" style="margin-top:10px">添加航段后点击“计算完整计划”。导出 KML 已自动按标准米写入高度，仅在首尾机场裁去 25 NM 近场点（中间经停完整保留），离场/进场由 RFS 自动识别接管。</div>
@@ -175,7 +236,7 @@ button:active{transform:scale(.98)}
   <b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>
   1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>
   2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>
-  3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 CARTO 所有。
+  3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 Esri 所有。
  </div>
 </aside>
 
@@ -186,9 +247,14 @@ button:active{transform:scale(.98)}
   <label>地图与渲染模式</label>
   <select id="mapLayer" onchange="changeLayer()">
    <option value="googleSat">🌐 高清全景卫星 · Google</option>
-   <option value="cartoDark">🌙 暗黑夜间电子 · CARTO</option>
+   <option value="topoExplore">🗺️ 2D 地形探索图 · Esri</option>
    <option value="canvasOffline">⚡ 纯净矢量雷达 (零流量离线)</option>
   </select>
+  <div class="map-filter-buttons" aria-label="机场显示筛选">
+    <button id="hideHubsBtn" type="button" onclick="toggleAirportFilter('hubs')">隐藏大型枢纽：关</button>
+    <button id="hideSmallBtn" type="button" onclick="toggleAirportFilter('small')">隐藏小型机场：关</button>
+    <button id="highlightNewBtn" type="button" style="grid-column:1 / -1" onclick="toggleAirportFilter('new')">高亮预开业新机场：开</button>
+  </div>
   <div class="actions">
     <button class="secondary" onclick="fitRoute()">定位航线</button>
     <button class="secondary" onclick="syncAirportsNow()">同步全库</button>
@@ -200,6 +266,239 @@ button:active{transform:scale(.98)}
 
 <script>
 "use strict";
+
+const LANGS = ["zh-CN", "it-IT", "en-US", "en-GB"];
+const LANGUAGE_KEY = "rfs_master_language_v1";
+let currentLanguage = "zh-CN";
+let dbSyncPhase = "preload";
+let outputState = "init";
+
+const STATIC_I18N = {
+  "航线大师":["航线大师","Pianificatore di rotte","Route Planner","Route Planner"],
+  "📱 分屏同看":["📱 分屏同看","📱 Vista divisa","📱 Split view","📱 Split view"],
+  "📋 航线参数":["📋 航线参数","📋 Parametri rotta","📋 Route plan","📋 Route plan"],
+  "🗺️ 全屏地图":["🗺️ 全屏地图","🗺️ Mappa a schermo intero","🗺️ Full map","🗺️ Full map"],
+  "🌍 航段编辑器":["🌍 航段编辑器","🌍 Editor tratte","🌍 Leg editor","🌍 Leg editor"],
+  "0 / 5 段 (RFS上限)":["0 / 5 段 (RFS上限)","0 / 5 tratte (limite RFS)","0 / 5 legs (RFS limit)","0 / 5 legs (RFS limit)"],
+  "出发 ICAO / IATA / 城市":["出发 ICAO / IATA / 城市","Partenza ICAO / IATA / città","Origin ICAO / IATA / city","Origin ICAO / IATA / city"],
+  "到达 ICAO / IATA / 城市":["到达 ICAO / IATA / 城市","Arrivo ICAO / IATA / città","Destination ICAO / IATA / city","Destination ICAO / IATA / city"],
+  "＋ 添加航段":["＋ 添加航段","＋ Aggiungi tratta","＋ Add leg","＋ Add leg"],
+  "⇄ 交换":["⇄ 交换","⇄ Inverti","⇄ Swap","⇄ Swap"],
+  "尚未添加航段":["尚未添加航段","Nessuna tratta aggiunta","No legs added","No legs added"],
+  "撤销末段":["撤销末段","Annulla ultima tratta","Undo last leg","Undo last leg"],
+  "清空航线":["清空航线","Cancella rotta","Clear route","Clear route"],
+  "✈️ 飞机选择与智能推荐":["✈️ 飞机选择与智能推荐","✈️ Selezione e suggerimento aeromobile","✈️ Aircraft selection & smart recommendation","✈️ Aircraft selection & smart recommendation"],
+  "制造商":["制造商","Produttore","Manufacturer","Manufacturer"],
+  "系列":["系列","Serie","Family","Family"],
+  "全部系列":["全部系列","Tutte le serie","All families","All families"],
+  "具体机型 / 子型号":["具体机型 / 子型号","Modello / variante","Aircraft / variant","Aircraft / variant"],
+  "参考最大航程":["参考最大航程","Autonomia max. indicativa","Reference max range","Reference max range"],
+  "参考巡航速度":["参考巡航速度","Velocità di crociera indicativa","Reference cruise speed","Reference cruise speed"],
+  "参考基础油耗":["参考基础油耗","Consumo base indicativo","Reference baseline fuel burn","Reference baseline fuel burn"],
+  "油箱上限 / 核载":["油箱上限 / 核载","Capacità serbatoio / posti","Fuel capacity / seats","Fuel capacity / seats"],
+  "⭐ 按航程/载客智能推荐":["⭐ 按航程/载客智能推荐","⭐ Suggerisci in base ad autonomia/passeggeri","⭐ Recommend by range / passengers","⭐ Recommend by range / passengers"],
+  "⛽ 燃油、载荷与运行参数":["⛽ 燃油、载荷与运行参数","⛽ Carburante, carico e parametri","⛽ Fuel, payload & operating parameters","⛽ Fuel, payload & operating parameters"],
+  "航班号 / 呼号":["航班号 / 呼号","Numero volo / nominativo","Flight number / callsign","Flight number / callsign"],
+  "乘客人数 (0=全货机)":["乘客人数 (0=全货机)","Passeggeri (0 = cargo)","Passengers (0 = freighter)","Passengers (0 = freighter)"],
+  "货物重量 kg":["货物重量 kg","Peso cargo kg","Cargo weight kg","Cargo weight kg"],
+  "计划巡航高度 ft":["计划巡航高度 ft","Quota di crociera prevista ft","Planned cruise altitude ft","Planned cruise altitude ft"],
+  "计划巡航速度 kt":["计划巡航速度 kt","Velocità di crociera prevista kt","Planned cruise speed kt","Planned cruise speed kt"],
+  "平均风分量 kt (顺风+)":["平均风分量 kt (顺风+)","Componente vento media kt (vento in coda +)","Average wind component kt (tailwind +)","Average wind component kt (tailwind +)"],
+  "航路绕飞系数 %":["航路绕飞系数 %","Fattore deviazione rotta %","Route detour factor %","Route detour factor %"],
+  "油耗修正 %":["油耗修正 %","Correzione consumo %","Fuel burn adjustment %","Fuel burn adjustment %"],
+  "额外机动油 %":["额外机动油 %","Carburante extra per manovra %","Extra maneuver fuel %","Extra manoeuvre fuel %"],
+  "备降+保底油 (分钟)":["备降+保底油 (分钟)","Riserva + carburante alternato (min)","Alternate + reserve fuel (min)","Alternate + reserve fuel (min)"],
+  "📋 放行计算与文件导出":["📋 放行计算与文件导出","📋 Calcolo piano e esportazione","📋 Flight plan & export","📋 Flight plan & export"],
+  "计算完整计划":["计算完整计划","Calcola piano completo","Calculate full plan","Calculate full plan"],
+  "复制放行单":["复制放行单","Copia piano di volo","Copy flight plan","Copy flight plan"],
+  "📥 导出 RFS KML":["📥 导出 RFS KML","📥 Esporta KML RFS","📥 Export RFS KML","📥 Export RFS KML"],
+  "导出 TXT":["导出 TXT","Esporta TXT","Export TXT","Export TXT"],
+  "导出工程 JSON":["导出工程 JSON","Esporta progetto JSON","Export project JSON","Export project JSON"],
+  "导入 JSON":["导入 JSON","Importa JSON","Import JSON","Import JSON"],
+  "添加航段后点击“计算完整计划”。导出 KML 已自动按标准米写入高度，仅在首尾机场裁去 25 NM 近场点（中间经停完整保留），离场/进场由 RFS 自动识别接管。":["添加航段后点击“计算完整计划”。导出 KML 已自动按标准米写入高度，仅在首尾机场裁去 25 NM 近场点（中间经停完整保留），离场/进场由 RFS 自动识别接管。","Aggiungi una tratta e tocca \"Calcola piano completo\". L'altitudine KML è esportata in metri standard; vengono esclusi i punti entro 25 NM solo dagli aeroporti iniziale e finale (gli scali intermedi restano integri). RFS gestisce automaticamente SID/STAR.","Add a leg and select \"Calculate full plan\". KML altitude is written in standard metres; points within 25 NM are trimmed only at the first and last airports (intermediate stops are preserved). RFS automatically handles SID/STAR.","Add a leg and select \"Calculate full plan\". KML altitude is written in standard metres; points within 25 NM are trimmed only at the first and last airports (intermediate stops are preserved). RFS automatically handles SID/STAR."],
+  "地图与渲染模式":["地图与渲染模式","Mappa e modalità di visualizzazione","Map & render mode","Map & render mode"],
+  "🌐 高清全景卫星 · Google":["🌐 高清全景卫星 · Google","🌐 Satellite ad alta risoluzione · Google","🌐 High-resolution satellite · Google","🌐 High-resolution satellite · Google"],
+  "🗺️ 2D 地形探索图 · Esri":["🗺️ 2D 地形探索图 · Esri","🗺️ Mappa esplorativa 2D · Esri","🗺️ 2D Topo Explorer · Esri","🗺️ 2D Topo Explorer · Esri"],
+  "⚡ 纯净矢量雷达 (零流量离线)":["⚡ 纯净矢量雷达 (零流量离线)","⚡ Radar vettoriale essenziale (offline)","⚡ Clean vector radar (offline, no data)","⚡ Clean vector radar (offline, no data)"],
+  "定位航线":["定位航线","Inquadra rotta","Fit route","Fit route"],
+  "同步全库":["同步全库","Sincronizza database","Sync database","Sync database"],
+  "全屏":["全屏","Schermo intero","Fullscreen","Fullscreen"],
+  "离线矢量雷达":["离线矢量雷达","Radar vettoriale offline","Offline vector radar","Offline vector radar"],
+  "隐藏大型枢纽：关":["隐藏大型枢纽：关","Nascondi grandi hub: No","Hide major hubs: Off","Hide major hubs: Off"],
+  "隐藏大型枢纽：开":["隐藏大型枢纽：开","Nascondi grandi hub: Sì","Hide major hubs: On","Hide major hubs: On"],
+  "隐藏小型机场：关":["隐藏小型机场：关","Nascondi piccoli aeroporti: No","Hide small airports: Off","Hide small airports: Off"],
+  "隐藏小型机场：开":["隐藏小型机场：开","Nascondi piccoli aeroporti: Sì","Hide small airports: On","Hide small airports: On"]
+};
+
+const T = {
+  "statusInit":["正在初始化…","Inizializzazione…","Initializing…","Initializing…"],
+  "airportButton":["设为航段机场","Imposta come aeroporto della tratta","Use as leg airport","Use as leg airport"],
+  "statusSync":["正在下载全量机场库({0}/{1})…","Download database aeroporti ({0}/{1})…","Downloading full airport database ({0}/{1})…","Downloading full airport database ({0}/{1})…"],
+  "statusSyncLoaded":["已载入 {0} · 同步全库({1}/{2})…","Caricati {0} · sincronizzazione ({1}/{2})…","Loaded {0} · syncing database ({1}/{2})…","Loaded {0} · syncing database ({1}/{2})…"],
+  "statusGlobal":["全球全库 {0} 机场 | {1} 机型","Database globale: {0} aeroporti | {1} aeromobili","Global database: {0} airports | {1} aircraft","Global database: {0} airports | {1} aircraft"],
+  "statusLocal":["本地全库 {0} 机场 (离线)","Database locale: {0} aeroporti (offline)","Local database: {0} airports (offline)","Local database: {0} airports (offline)"],
+  "statusOffline":["内置百大枢纽+新机场 ({0} 机场)","Hub principali + nuovi aeroporti ({0})","Built-in major & new hubs ({0} airports)","Built-in major & new hubs ({0} airports)"],
+  "syncDone":["全量机场同步完成，共加载 {0} 个全球机场（已合并内置新机场）！","Sincronizzazione completata: caricati {0} aeroporti nel mondo!","Airport database synced: {0} worldwide airports loaded!","Airport database synced: {0} worldwide airports loaded!"],
+  "syncFail":["当前网络无法连接外部全量机场源，已保留内置 102 座国内外大机场与在建新机场。","Impossibile raggiungere la fonte globale. Mantenuti 102 hub principali e nuovi aeroporti.","Could not reach external airport mirrors. Kept 102 built-in major & new airports.","Could not reach external airport mirrors. Kept 102 built-in major & new airports."],
+  "statusCached":["已载入 {0} 机场 · 后台全量同步中…","Caricati {0} aeroporti · sincronizzazione in corso…","Loaded {0} airports · syncing in background…","Loaded {0} airports · syncing in background…"],
+  "statusPreload":["内置 {0} 枢纽/新机场 · 正在同步全库…","Precaricati {0} hub/nuovi aeroporti · sincronizzazione…","Preloaded {0} hubs/new airports · syncing…","Preloaded {0} hubs/new airports · syncing…"],
+  "legOver":["{0} / 5 段 (超出RFS单次5段上限)","{0} / 5 tratte (oltre il limite RFS)","{0} / 5 legs (over RFS limit)","{0} / 5 legs (over RFS limit)"],
+  "legCount":["{0} / 5 段 (RFS上限)","{0} / 5 tratte (limite RFS)","{0} / 5 legs (RFS limit)","{0} / 5 legs (RFS limit)"],
+  "invalidAirports":["请输入并选择有效的出发与到达机场（支持 4字ICAO 如 ZSNJ/ZSXM、3字IATA 如 NKG/XMN 或城市名）。","Inserisci e seleziona aeroporti di partenza e arrivo validi (ICAO a 4 lettere, es. ZSNJ, o IATA a 3 lettere, es. NKG).","Enter and select valid origin and destination airports (4-letter ICAO such as ZSNJ or 3-letter IATA such as NKG).","Enter and select valid origin and destination airports (4-letter ICAO such as ZSNJ or 3-letter IATA such as NKG)."],
+  "sameAirports":["出发机场与到达机场不能相同！","Partenza e arrivo non possono coincidere!","Origin and destination airports must be different!","Origin and destination airports must be different!"],
+  "routeCleared":["航线已清空，添加航段后点击“计算完整计划”。","Rotta cancellata. Aggiungi una tratta e tocca \"Calcola piano completo\".","Route cleared. Add a leg, then select \"Calculate full plan\".","Route cleared. Add a leg, then select \"Calculate full plan\"."],
+  "noLegs":["请先添加航段！","Aggiungi prima una tratta!","Add a leg first!","Add a leg first!"],
+  "allMakers":["全部制造商 ({0}架)","Tutti i produttori ({0} aeromobili)","All manufacturers ({0} aircraft)","All manufacturers ({0} aircraft)"],
+  "seats":["{0}座","{0} posti","{0} seats","{0} seats"],
+  "freighter":["货机","Cargo","Freighter","Freighter"],
+  "recommendMatch":["已为您匹配最经济执飞机型：\n{0} {1}\n最大航程 {2} NM | {3} | 参考油耗 {4} kg/h","Aeromobile più efficiente trovato:\n{0} {1}\nAutonomia max. {2} NM | {3} | Consumo indicativo {4} kg/h","Most economical suitable aircraft:\n{0} {1}\nMax range {2} NM | {3} | Reference fuel burn {4} kg/h","Most economical suitable aircraft:\n{0} {1}\nMax range {2} NM | {3} | Reference fuel burn {4} kg/h"],
+  "capacity":["核载 {0} 人","{0} posti certificati","{0} certified seats","{0} certified seats"],
+  "recommendNone":["未找到同时满足单段 {0} NM 航程及 {1} 名乘客的机型，请减少乘客或增加经停航段。","Nessun aeromobile soddisfa autonomia di {0} NM e {1} passeggeri. Riduci i passeggeri o aggiungi uno scalo.","No aircraft found for a {0} NM leg and {1} passengers. Reduce passengers or add a stop.","No aircraft found for a {0} NM leg and {1} passengers. Reduce passengers or add a stop."],
+  "warnLegs":["⚠️ RFS提示：当前共 {0} 个航段，RFS 游戏单次计划最多支持 5 段！","⚠️ Avviso RFS: {0} tratte; il gioco supporta al massimo 5 tratte per piano!","⚠️ RFS notice: {0} legs; the game supports up to 5 legs per plan!","⚠️ RFS notice: {0} legs; the game supports up to 5 legs per plan!"],
+  "warnRange":["⚠️ 超航程警告：最长航段 ({0} NM) 超出机型最大航程 ({1} NM)！","⚠️ Avviso autonomia: la tratta più lunga ({0} NM) supera l'autonomia massima ({1} NM)!","⚠️ Range warning: longest leg ({0} NM) exceeds aircraft maximum range ({1} NM)!","⚠️ Range warning: longest leg ({0} NM) exceeds aircraft maximum range ({1} NM)!"],
+  "warnFuel":["⚠️ 超油箱警告：单段所需燃油 ({0} kg) 超出油箱上限 ({1} kg)！","⚠️ Avviso carburante: il carburante richiesto ({0} kg) supera la capacità del serbatoio ({1} kg)!","⚠️ Fuel warning: required fuel ({0} kg) exceeds tank capacity ({1} kg)!","⚠️ Fuel warning: required fuel ({0} kg) exceeds tank capacity ({1} kg)!"],
+  "warnSeats":["⚠️ 超座警告：乘客数 ({0}) 超过核定座位数 ({1})！","⚠️ Avviso posti: {0} passeggeri superano la capacità certificata ({1})!","⚠️ Seat warning: {0} passengers exceed certified capacity ({1})!","⚠️ Seat warning: {0} passengers exceed certified capacity ({1})!"],
+  "planTitle":["RFS 模拟飞行放行单 (OFP) · 呼号: {0}","Piano di volo simulato RFS (OFP) · Nominativo: {0}","RFS Simulated Flight Release (OFP) · Callsign: {0}","RFS Simulated Flight Release (OFP) · Callsign: {0}"],
+  "aircraftLine":["执飞机型: {0} {1}","Aeromobile: {0} {1}","Aircraft: {0} {1}","Aircraft: {0} {1}"],
+  "altLine":["巡航高度: FL{0} ({1} ft / {2} m)","Quota di crociera: FL{0} ({1} ft / {2} m)","Cruise altitude: FL{0} ({1} ft / {2} m)","Cruise altitude: FL{0} ({1} ft / {2} m)"],
+  "gsLine":["预计地速: {0} kt ({1} km/h)","Velocità al suolo stimata: {0} kt ({1} km/h)","Estimated ground speed: {0} kt ({1} km/h)","Estimated ground speed: {0} kt ({1} km/h)"],
+  "paxCargo":["乘客人数: {0} 人 | 货物: {1} kg ({2} lbs)","Passeggeri: {0} | Cargo: {1} kg ({2} lbs)","Passengers: {0} | Cargo: {1} kg ({2} lbs)","Passengers: {0} | Cargo: {1} kg ({2} lbs)"],
+  "payload":["商业总载重: {0} kg ({1} lbs)","Carico commerciale: {0} kg ({1} lbs)","Commercial payload: {0} kg ({1} lbs)","Commercial payload: {0} kg ({1} lbs)"],
+  "totalDistance":["累计总航程: {0} NM ({1} km, 含绕飞 {2}%)","Distanza totale: {0} NM ({1} km, deviazione {2}%)","Total distance: {0} NM ({1} km, detour {2}%)","Total distance: {0} NM ({1} km, detour {2}%)"],
+  "timeLine":["累计飞行时间 (EET): {0}小时 {1}分钟","Tempo di volo totale (EET): {0} h {1} min","Total flight time (EET): {0} h {1} min","Total flight time (EET): {0} h {1} min"],
+  "burnLine":["小时耗油率: {0} kg/h ({1} lbs/h)","Consumo orario: {0} kg/h ({1} lbs/h)","Hourly fuel burn: {0} kg/h ({1} lbs/h)","Hourly fuel burn: {0} kg/h ({1} lbs/h)"],
+  "blockFuel":["最大单段起飞油量: {0} kg ({1} lbs)","Carburante massimo al decollo per tratta: {0} kg ({1} lbs)","Maximum per-leg takeoff fuel: {0} kg ({1} lbs)","Maximum per-leg takeoff fuel: {0} kg ({1} lbs)"],
+  "suggestFuel":["建议起飞总油量: {0} kg ({1} lbs)","Carburante totale consigliato al decollo: {0} kg ({1} lbs)","Recommended total takeoff fuel: {0} kg ({1} lbs)","Recommended total takeoff fuel: {0} kg ({1} lbs)"],
+  "tankLine":["机型油箱上限: {0} kg ({1} lbs)","Capacità serbatoio: {0} kg ({1} lbs)","Aircraft tank capacity: {0} kg ({1} lbs)","Aircraft tank capacity: {0} kg ({1} lbs)"],
+  "legLine":["航段 {0}: {1} -> {2} | 航向 {3}° | 耗时 {4}h{5}m","Tratta {0}: {1} -> {2} | Rotta {3}° | Durata {4}h{5}m","Leg {0}: {1} -> {2} | Heading {3}° | Time {4}h{5}m","Leg {0}: {1} -> {2} | Heading {3}° | Time {4}h{5}m"],
+  "legDistanceFuel":["   距离: {0} NM ({1} km) | 油量: {2} kg ({3} lbs)","   Distanza: {0} NM ({1} km) | Carburante: {2} kg ({3} lbs)","   Distance: {0} NM ({1} km) | Fuel: {2} kg ({3} lbs)","   Distance: {0} NM ({1} km) | Fuel: {2} kg ({3} lbs)"],
+  "disclaimerPlan":["免责声明: 本放行单仅供 RFS 模拟飞行娱乐参考，严禁用于真实航空运行。","Avvertenza: piano solo per la simulazione RFS; vietato l’uso per operazioni aeronautiche reali.","Disclaimer: This plan is for RFS simulation only; never use it for real-world aviation operations.","Disclaimer: This plan is for RFS simulation only; never use it for real-world aviation operations."],
+  "copied":["最新双单位放行单已复制到剪贴板！","Piano di volo aggiornato copiato negli appunti!","Latest flight plan copied to clipboard!","Latest flight plan copied to clipboard!"],
+  "copyManual":["当前浏览器限制自动复制，请长按下方放行单文本框手动全选复制。","Il browser blocca la copia automatica. Tieni premuto sul piano qui sotto e scegli Copia.","Your browser blocks automatic copying. Long-press the plan below and select Copy.","Your browser blocks automatic copying. Long-press the plan below and select Copy."],
+  "jsonNoLegs":["当前没有可导出的航段！","Nessuna tratta da esportare!","No legs to export!","No legs to export!"],
+  "jsonNoData":["未检测到有效航段数据","Nessun dato valido sulle tratte trovato","No valid leg data found","No valid leg data found"],
+  "jsonTooMany":["单次最多支持导入 20 个航段","È possibile importare al massimo 20 tratte","A maximum of 20 legs can be imported","A maximum of 20 legs can be imported"],
+  "jsonMissing":["缺少起降机场字段","Campi aeroporto di partenza/arrivo mancanti","Missing origin/destination airport fields","Missing origin/destination airport fields"],
+  "jsonBadCoords":["经纬度字段为空或格式非法","Coordinate mancanti o in formato non valido","Coordinates are missing or invalid","Coordinates are missing or invalid"],
+  "jsonBadAirport":["机场代码或坐标非法","Codice aeroporto o coordinate non validi","Invalid airport code or coordinates","Invalid airport code or coordinates"],
+  "jsonSame":["存在起降机场相同的无效航段","Una tratta non valida ha lo stesso aeroporto di partenza e arrivo","A leg has identical origin and destination","A leg has identical origin and destination"],
+  "jsonBounds":["坐标超出经纬度范围","Coordinate fuori dai limiti di latitudine/longitudine","Coordinates out of latitude/longitude bounds","Coordinates out of latitude/longitude bounds"],
+  "importDone":["成功导入完整工程（共 {0} 段航线及机型参数）！","Progetto importato ({0} tratte e parametri aeromobile)!","Project imported ({0} legs and aircraft settings)!","Project imported ({0} legs and aircraft settings)!"],
+  "importFail":["JSON 文件导入失败：","Importazione del file JSON non riuscita: ","JSON file import failed: ","JSON file import failed: "],
+  "readFail":["读取 JSON 文件失败，请检查文件权限或重新选择。","Lettura del file JSON non riuscita. Controlla i permessi o seleziona di nuovo il file.","Could not read the JSON file. Check file permissions or select it again.","Could not read the JSON file. Check file permissions or select it again."]
+};
+
+function langIndex(){ return Math.max(0, LANGS.indexOf(currentLanguage)); }
+function fmt(key, ...args){
+  let s = (T[key] || [key, key, key, key])[langIndex()];
+  return s.replace(/\{(\d+)\}/g, (_, n) => String(args[+n] ?? ""));
+}
+function staticText(value){
+  const a = STATIC_I18N[value];
+  return a ? a[langIndex()] : value;
+}
+
+const staticTextNodes = [];
+function initStaticTranslations(){
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    staticTextNodes.push({node: walker.currentNode, original: walker.currentNode.nodeValue});
+  }
+}
+
+function refreshStatusText(){
+  if(dbSyncPhase === "synced"){
+    setStatus(fmt("statusGlobal", airports.length.toLocaleString(), AIRCRAFT.length));
+  } else if(dbSyncPhase === "cached"){
+    setStatus(fmt("statusCached", airports.length.toLocaleString()));
+  } else if(dbSyncPhase === "offline"){
+    setStatus(airports.length > 500
+      ? fmt("statusLocal", airports.length.toLocaleString())
+      : fmt("statusOffline", airports.length));
+  } else {
+    setStatus(fmt("statusPreload", airports.length.toLocaleString()));
+  }
+}
+
+function applyLanguage(){
+  staticTextNodes.forEach(({node, original}) => {
+    if(node.parentElement?.closest("script,style")) return;
+    const trimmed = original.trim();
+    if(!trimmed) return;
+    const translated = staticText(trimmed);
+    const lead = original.match(/^\s*/)?.[0] || "";
+    const trail = original.match(/\s*$/)?.[0] || "";
+    node.nodeValue = lead + translated + trail;
+  });
+
+  document.documentElement.lang = currentLanguage;
+  document.title = currentLanguage === "zh-CN"
+    ? "RFS 航线大师 V4.0 Premium (百大枢纽+新机场+全库版)"
+    : `RFS ${staticText("航线大师")} V4.0 Premium`;
+  document.getElementById("languageSelect").value = currentLanguage;
+  updateAirportFilterButtons();
+
+  const placeholderTexts = {
+    depInput: ["ZSNJ / NKG / 南京", "es. ZSNJ / NKG", "e.g. ZSNJ / NKG", "e.g. ZSNJ / NKG"],
+    arrInput: ["ZSXM / XMN / 翔安", "es. KLAX / LAX", "e.g. KLAX / LAX", "e.g. KLAX / LAX"]
+  };
+  for(const [id, values] of Object.entries(placeholderTexts)){
+    document.getElementById(id).placeholder = values[langIndex()];
+  }
+
+  const maker = document.getElementById("maker");
+  if(maker.options.length){
+    maker.options[0].textContent = fmt("allMakers", AIRCRAFT.length);
+  }
+  const family = document.getElementById("family");
+  if(family.options.length){
+    family.options[0].textContent = staticText("全部系列");
+  }
+
+  const disclaimer = document.querySelector(".disclaimer");
+  const disclaimerHTML = [
+    '<b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 Esri 所有。',
+    '<b>⚠️ Avvertenza per la simulazione:</b><br>1. Questo strumento è progettato per <i>Real Flight Simulator (RFS)</i> e per lo studio degli appassionati di aviazione. Prestazioni, rotte ortodromiche e stime del carburante sono <b>approssimazioni per simulazione</b>.<br>2. <b>È severamente vietato usare dati, rotte o piani generati da questo strumento per voli, navigazione o decisioni operative reali.</b><br>3. Le coordinate aeroportuali provengono dal progetto open source OurAirports; le mappe online sono di Google e Esri.',
+    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map tiles are © Google and Esri.',
+    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map tiles are © Google and Esri.'
+  ];
+  disclaimer.innerHTML = disclaimerHTML[langIndex()];
+
+  if(leafletLayers.canvasOffline){
+    leafletLayers.canvasOffline.options.attribution = staticText("离线矢量雷达");
+    if(map && currentLeafletLayer === leafletLayers.canvasOffline){
+      map.removeLayer(currentLeafletLayer);
+      currentLeafletLayer.addTo(map);
+    }
+  }
+
+  if(typeof renderLegs === "function") renderLegs();
+  if(typeof showAircraft === "function") showAircraft(false);
+  if(outputState === "cleared" && !legs.length){
+    document.getElementById("output").textContent = fmt("routeCleared");
+  } else if(legs.length && typeof calculate === "function"){
+    calculate(true);
+  } else if(outputState === "init"){
+    document.getElementById("output").textContent = staticText("添加航段后点击“计算完整计划”。导出 KML 已自动按标准米写入高度，仅在首尾机场裁去 25 NM 近场点（中间经停完整保留），离场/进场由 RFS 自动识别接管。");
+  }
+}
+
+function setLanguage(language){
+  if(!LANGS.includes(language)) return;
+  currentLanguage = language;
+  try{ localStorage.setItem(LANGUAGE_KEY, language); }catch(e){}
+  applyLanguage();
+  refreshStatusText();
+  renderMapAirports();
+}
+
+function initializeLanguage(){
+  initStaticTranslations();
+  let stored = "";
+  try{ stored = localStorage.getItem(LANGUAGE_KEY) || ""; }catch(e){}
+  currentLanguage = LANGS.includes(stored) ? stored : "zh-CN";
+  applyLanguage();
+}
 
 const KG_TO_LBS = 2.20462262;
 const NM_TO_KM  = 1.852;
@@ -274,34 +573,138 @@ const AIRCRAFT = [
   ["McDonnell Douglas","MD-80","MD-82",2050,435,2800,22100,155,37000],
   ["COMAC","C919","C919-100",3000,450,2500,24900,168,39000],
   ["Tupolev","Tu-154","Tu-154M",2100,460,5400,39750,180,39000],
-  ["Aerospatiale/BAC","Concorde","Concorde",3900,1150,20500,95680,100,58000]
+  ["Aerospatiale/BAC","Concorde","Concorde",3900,1150,20500,95680,100,58000],
+  // RFS 补充机型（性能为近似模拟值，非官方性能数据）
+  ["Antonov","An-225","An-225 Mriya",8300,450,16500,300000,250,36000],
+  ["Lockheed","C-5 Galaxy","C-5B Galaxy",5526,450,12000,150000,0,35000],
+  ["Bombardier","DHC-6","DHC-6 Twin Otter",775,170,320,1500,19,10000],
+  ["Douglas","DC-8","DC-8-61",5200,475,6800,88000,259,39000],
+  ["Boeing","707","707-320C",5750,485,7600,90000,189,39000],
+  ["Boeing","727","727-200",2250,460,5200,37600,189,36000],
+  ["Boeing","737 Classic","737-200",1900,430,2600,20100,130,37000],
+  ["Boeing","757","757-300",3400,460,3700,43490,243,42000],
+  ["Boeing","767","767-400ER",5625,470,5100,91380,304,43000],
+  ["Boeing","747","747-400F (Cargo)",4450,490,10300,216840,0,43000],
+  ["Cessna","Caravan","208 Caravan",1070,175,320,1200,14,10000],
+  ["Cirrus","SR","SR-22",1100,183,65,348,4,17500],
+  ["Learjet","35","Learjet 35A",2050,440,900,6000,8,45000],
+  ["Embraer","ERJ","ERJ-145",1550,430,1600,11700,50,37000]
 ].map(x=>({maker:x[0],family:x[1],model:x[2],range:x[3],speed:x[4],burn:x[5],fuel:x[6],pax:x[7],alt:x[8]}));
 
+// 内置 102 座国内外核心大机场 + 正在改造/预开业新机场（现役机场排在同 IATA 新机场之前，回车默认命中现役机场）
 const EMBEDDED_AIRPORTS = [
-  {ident:"ZSNJ",iata:"NKG",name:"Nanjing Lukou Intl",type:"large_airport",lat:31.742,lon:118.862},
-  {ident:"ZBAA",iata:"PEK",name:"Beijing Capital Intl",type:"large_airport",lat:40.077,lon:116.597},
-  {ident:"ZBAD",iata:"PKX",name:"Beijing Daxing Intl",type:"large_airport",lat:39.509,lon:116.411},
-  {ident:"ZSPD",iata:"PVG",name:"Shanghai Pudong Intl",type:"large_airport",lat:31.144,lon:121.805},
-  {ident:"ZSSS",iata:"SHA",name:"Shanghai Hongqiao Intl",type:"large_airport",lat:31.198,lon:121.336},
-  {ident:"ZGGG",iata:"CAN",name:"Guangzhou Baiyun Intl",type:"large_airport",lat:23.392,lon:113.299},
-  {ident:"ZGSZ",iata:"SZX",name:"Shenzhen Bao'an Intl",type:"large_airport",lat:22.639,lon:113.811},
-  {ident:"ZUUU",iata:"CTU",name:"Chengdu Shuangliu Intl",type:"large_airport",lat:30.578,lon:103.947},
-  {ident:"ZUTF",iata:"TFU",name:"Chengdu Tianfu Intl",type:"large_airport",lat:30.312,lon:104.441},
-  {ident:"VHHH",iata:"HKG",name:"Hong Kong Intl",type:"large_airport",lat:22.309,lon:113.915},
-  {ident:"RCTP",iata:"TPE",name:"Taiwan Taoyuan Intl",type:"large_airport",lat:25.078,lon:121.233},
-  {ident:"RJTT",iata:"HND",name:"Tokyo Haneda Intl",type:"large_airport",lat:35.552,lon:139.780},
-  {ident:"RJAA",iata:"NRT",name:"Tokyo Narita Intl",type:"large_airport",lat:35.765,lon:140.386},
-  {ident:"RKSI",iata:"ICN",name:"Incheon Intl",type:"large_airport",lat:37.469,lon:126.451},
-  {ident:"WSSS",iata:"SIN",name:"Singapore Changi Intl",type:"large_airport",lat:1.350,lon:103.994},
-  {ident:"OMDB",iata:"DXB",name:"Dubai Intl",type:"large_airport",lat:25.253,lon:55.364},
-  {ident:"EGLL",iata:"LHR",name:"London Heathrow",type:"large_airport",lat:51.471,lon:-0.454},
-  {ident:"LFPG",iata:"CDG",name:"Paris Charles de Gaulle",type:"large_airport",lat:49.010,lon:2.548},
-  {ident:"EDDF",iata:"FRA",name:"Frankfurt am Main",type:"large_airport",lat:50.033,lon:8.571},
-  {ident:"KLAX",iata:"LAX",name:"Los Angeles Intl",type:"large_airport",lat:33.943,lon:-118.408},
-  {ident:"KSFO",iata:"SFO",name:"San Francisco Intl",type:"large_airport",lat:37.619,lon:-122.375},
-  {ident:"KJFK",iata:"JFK",name:"John F Kennedy Intl",type:"large_airport",lat:40.640,lon:-73.779},
-  {ident:"YSSY",iata:"SYD",name:"Sydney Kingsford Smith",type:"large_airport",lat:-33.946,lon:151.177}
+  // --- 中国内地核心干线与重点机场 ---
+  {ident:"ZBAA",iata:"PEK",name:"Beijing Capital Intl · 北京首都",type:"large_airport",lat:40.077,lon:116.597},
+  {ident:"ZBAD",iata:"PKX",name:"Beijing Daxing Intl · 北京大兴",type:"large_airport",lat:39.509,lon:116.411},
+  {ident:"ZSPD",iata:"PVG",name:"Shanghai Pudong Intl · 上海浦东",type:"large_airport",lat:31.144,lon:121.805},
+  {ident:"ZSSS",iata:"SHA",name:"Shanghai Hongqiao Intl · 上海虹桥",type:"large_airport",lat:31.198,lon:121.336},
+  {ident:"ZGGG",iata:"CAN",name:"Guangzhou Baiyun Intl · 广州白云",type:"large_airport",lat:23.392,lon:113.299},
+  {ident:"ZGSZ",iata:"SZX",name:"Shenzhen Bao'an Intl · 深圳宝安",type:"large_airport",lat:22.639,lon:113.811},
+  {ident:"ZUUU",iata:"CTU",name:"Chengdu Shuangliu Intl · 成都双流",type:"large_airport",lat:30.578,lon:103.947},
+  {ident:"ZUTF",iata:"TFU",name:"Chengdu Tianfu Intl · 成都天府",type:"large_airport",lat:30.312,lon:104.441},
+  {ident:"ZUCK",iata:"CKG",name:"Chongqing Jiangbei Intl · 重庆江北",type:"large_airport",lat:29.719,lon:106.642},
+  {ident:"ZPPP",iata:"KMG",name:"Kunming Changshui Intl · 昆明长水",type:"large_airport",lat:25.102,lon:102.929},
+  {ident:"ZLXY",iata:"XIY",name:"Xi'an Xianyang Intl · 西安咸阳",type:"large_airport",lat:34.447,lon:108.752},
+  {ident:"ZSHC",iata:"HGH",name:"Hangzhou Xiaoshan Intl · 杭州萧山",type:"large_airport",lat:30.230,lon:120.434},
+  {ident:"ZSNJ",iata:"NKG",name:"Nanjing Lukou Intl · 南京禄口",type:"large_airport",lat:31.742,lon:118.862},
+  {ident:"ZHHH",iata:"WUH",name:"Wuhan Tianhe Intl · 武汉天河",type:"large_airport",lat:30.784,lon:114.208},
+  {ident:"ZGHA",iata:"CSX",name:"Changsha Huanghua Intl · 长沙黄花",type:"large_airport",lat:28.189,lon:113.220},
+  {ident:"ZHCC",iata:"CGO",name:"Zhengzhou Xinzheng Intl · 郑州新郑",type:"large_airport",lat:34.520,lon:113.841},
+  {ident:"ZSQD",iata:"TAO",name:"Qingdao Jiaodong Intl · 青岛胶东",type:"large_airport",lat:36.366,lon:120.097},
+  {ident:"ZSAM",iata:"XMN",name:"Xiamen Gaoqi Intl · 厦门高崎",type:"large_airport",lat:24.544,lon:118.128},
+  {ident:"ZSFZ",iata:"FOC",name:"Fuzhou Changle Intl · 福州长乐",type:"large_airport",lat:25.935,lon:119.663},
+  {ident:"ZJHK",iata:"HAK",name:"Haikou Meilan Intl · 海口美兰",type:"large_airport",lat:19.935,lon:110.459},
+  {ident:"ZJSY",iata:"SYX",name:"Sanya Phoenix Intl · 三亚凤凰",type:"large_airport",lat:18.303,lon:109.412},
+  {ident:"ZBTJ",iata:"TSN",name:"Tianjin Binhai Intl · 天津滨海",type:"large_airport",lat:39.124,lon:117.346},
+  {ident:"ZYTX",iata:"SHE",name:"Shenyang Taoxian Intl · 沈阳桃仙",type:"large_airport",lat:41.640,lon:123.483},
+  {ident:"ZYTL",iata:"DLC",name:"Dalian Zhoushuizi Intl · 大连周水子",type:"large_airport",lat:38.966,lon:121.539},
+  {ident:"ZYHB",iata:"HRB",name:"Harbin Taiping Intl · 哈尔滨太平",type:"large_airport",lat:45.623,lon:126.250},
+  {ident:"ZYCC",iata:"CGQ",name:"Changchun Longjia Intl · 长春龙嘉",type:"large_airport",lat:43.996,lon:125.685},
+  {ident:"ZWWW",iata:"URC",name:"Urumqi Tianshan Intl · 乌鲁木齐天山",type:"large_airport",lat:43.907,lon:87.474},
+  {ident:"ZLLL",iata:"LHW",name:"Lanzhou Zhongchuan Intl · 兰州中川",type:"large_airport",lat:36.515,lon:103.621},
+  {ident:"ZUGY",iata:"KWE",name:"Guiyang Longdongbao Intl · 贵阳龙洞堡",type:"large_airport",lat:26.539,lon:106.801},
+  {ident:"ZGNN",iata:"NNG",name:"Nanning Wuxu Intl · 南宁吴圩",type:"large_airport",lat:22.608,lon:108.172},
+  {ident:"ZSCN",iata:"KHN",name:"Nanchang Changbei Intl · 南昌昌北",type:"large_airport",lat:28.865,lon:115.900},
+  {ident:"ZSOF",iata:"HFE",name:"Hefei Xinqiao Intl · 合肥新桥",type:"large_airport",lat:31.988,lon:116.976},
+  {ident:"ZBYN",iata:"TYN",name:"Taiyuan Wusu Intl · 太原武宿",type:"large_airport",lat:37.747,lon:112.628},
+  {ident:"ZBSJ",iata:"SJW",name:"Shijiazhuang Zhengding Intl · 石家庄正定",type:"large_airport",lat:38.281,lon:114.697},
+  {ident:"ZSJN",iata:"TNA",name:"Jinan Yaoqiang Intl · 济南遥墙",type:"large_airport",lat:36.857,lon:117.216},
+  {ident:"ZSNB",iata:"NGB",name:"Ningbo Lishe Intl · 宁波栎社",type:"large_airport",lat:29.827,lon:121.462},
+  {ident:"ZSWZ",iata:"WNZ",name:"Wenzhou Longwan Intl · 温州龙湾",type:"large_airport",lat:27.912,lon:120.852},
+  {ident:"ZSLG",iata:"LYG",name:"Lianyungang Huaguoshan Intl · 连云港花果山",type:"medium_airport",lat:34.573,lon:119.222},
+  {ident:"ZULS",iata:"LXA",name:"Lhasa Gonggar Intl · 拉萨贡嘎",type:"large_airport",lat:29.298,lon:90.912},
+  {ident:"ZLXN",iata:"XNN",name:"Xining Caojiabao Intl · 西宁曹家堡",type:"large_airport",lat:36.528,lon:102.043},
+  {ident:"ZLIC",iata:"INC",name:"Yinchuan Hedong Intl · 银川河东",type:"large_airport",lat:38.322,lon:106.393},
+  {ident:"ZBHH",iata:"HET",name:"Hohhot Baita Intl · 呼和浩特白塔",type:"large_airport",lat:40.851,lon:111.824},
+  {ident:"ZHEC",iata:"EHU",name:"Ezhou Huahu Intl Cargo Hub · 鄂州花湖货运枢纽",type:"large_airport",lat:30.336,lon:115.039},
+  {ident:"ZPJH",iata:"JHG",name:"Xishuangbanna Gasa Intl · 西双版纳嘎洒",type:"medium_airport",lat:21.974,lon:100.760},
+  {ident:"ZPLJ",iata:"LJG",name:"Lijiang Sanyi Intl · 丽江三义",type:"medium_airport",lat:26.679,lon:100.246},
+  {ident:"ZGKL",iata:"KWL",name:"Guilin Liangjiang Intl · 桂林两江",type:"large_airport",lat:25.218,lon:110.039},
+  {ident:"ZSYT",iata:"YNT",name:"Yantai Penglai Intl · 烟台蓬莱",type:"large_airport",lat:37.659,lon:120.988},
+  {ident:"ZSWX",iata:"WUX",name:"Sunan Shuofang Intl · 无锡硕放",type:"large_airport",lat:31.494,lon:120.429},
+  {ident:"ZSZS",iata:"HSN",name:"Zhoushan Putuoshan · 舟山普陀山",type:"medium_airport",lat:29.934,lon:122.362},
+
+  // --- 正在改造 / 迁建 / 预开业新机场 ---
+  {ident:"ZSXM",iata:"XMN",name:"Xiamen Xiang'an Intl · 厦门翔安新机场(预开业)",type:"large_airport",lat:24.558,lon:118.374,customNew:true},
+  {ident:"ZBHX",iata:"HET",name:"Hohhot Shengle Intl · 呼和浩特盛乐新机场",type:"large_airport",lat:40.556,lon:111.585,customNew:true},
+  {ident:"ZYJW",iata:"DLC",name:"Dalian Jinzhouwan Intl · 大连金州湾海上新机场",type:"large_airport",lat:39.075,lon:121.535,customNew:true},
+  {ident:"ZSJX",iata:"JXS",name:"Jiaxing Nanhu Intl · 嘉兴南湖新机场",type:"large_airport",lat:30.706,lon:120.678,customNew:true},
+  {ident:"ZGFS",iata:"CAN",name:"Pearl River Delta Hub · 珠三角枢纽(广州新)机场",type:"large_airport",lat:22.845,lon:112.485,customNew:true},
+  {ident:"ZUBS",iata:"CKG",name:"Chongqing Bishan New Intl · 重庆壁山新机场",type:"large_airport",lat:29.480,lon:106.210,customNew:true},
+
+  // --- 港澳台与东亚、东南亚核心枢纽 ---
+  {ident:"VHHH",iata:"HKG",name:"Hong Kong Intl · 香港国际",type:"large_airport",lat:22.309,lon:113.915},
+  {ident:"VMMC",iata:"MFM",name:"Macau Intl · 澳门国际",type:"large_airport",lat:22.150,lon:113.592},
+  {ident:"RCTP",iata:"TPE",name:"Taiwan Taoyuan Intl · 台北桃园",type:"large_airport",lat:25.078,lon:121.233},
+  {ident:"RCSS",iata:"TSA",name:"Taipei Songshan · 台北松山",type:"large_airport",lat:25.069,lon:121.552},
+  {ident:"RCKH",iata:"KHH",name:"Kaohsiung Intl · 高雄小港",type:"large_airport",lat:22.577,lon:120.350},
+  {ident:"RJTT",iata:"HND",name:"Tokyo Haneda Intl · 东京羽田",type:"large_airport",lat:35.552,lon:139.780},
+  {ident:"RJAA",iata:"NRT",name:"Tokyo Narita Intl · 东京成田",type:"large_airport",lat:35.765,lon:140.386},
+  {ident:"RJBB",iata:"KIX",name:"Osaka Kansai Intl · 大阪关西",type:"large_airport",lat:34.434,lon:135.244},
+  {ident:"RJCC",iata:"CTS",name:"Sapporo New Chitose · 札幌新千岁",type:"large_airport",lat:42.775,lon:141.692},
+  {ident:"ROAH",iata:"OKA",name:"Okinawa Naha · 冲绳那霸",type:"large_airport",lat:26.196,lon:127.646},
+  {ident:"RKSI",iata:"ICN",name:"Seoul Incheon Intl · 首尔仁川",type:"large_airport",lat:37.469,lon:126.451},
+  {ident:"RKSS",iata:"GMP",name:"Seoul Gimpo Intl · 首尔金浦",type:"large_airport",lat:37.558,lon:126.791},
+  {ident:"RKPC",iata:"CJU",name:"Jeju Intl · 济州国际",type:"large_airport",lat:33.511,lon:126.493},
+  {ident:"WSSS",iata:"SIN",name:"Singapore Changi Intl · 新加坡樟宜",type:"large_airport",lat:1.350,lon:103.994},
+  {ident:"VTBS",iata:"BKK",name:"Bangkok Suvarnabhumi Intl · 曼谷素万那普",type:"large_airport",lat:13.681,lon:100.747},
+  {ident:"WMKK",iata:"KUL",name:"Kuala Lumpur Intl · 吉隆坡国际",type:"large_airport",lat:2.746,lon:101.710},
+  {ident:"RPLL",iata:"MNL",name:"Manila Ninoy Aquino Intl · 马尼拉",type:"large_airport",lat:14.509,lon:121.020},
+  {ident:"WIII",iata:"CGK",name:"Jakarta Soekarno-Hatta Intl · 雅加达",type:"large_airport",lat:-6.126,lon:106.656},
+  {ident:"VVTS",iata:"SGN",name:"Ho Chi Minh Tan Son Nhat · 胡志明市",type:"large_airport",lat:10.819,lon:106.652},
+
+  // --- 中东、欧洲、美洲、大洋洲、非洲世界级枢纽 ---
+  {ident:"OMDB",iata:"DXB",name:"Dubai Intl · 迪拜国际",type:"large_airport",lat:25.253,lon:55.364},
+  {ident:"OTHH",iata:"DOH",name:"Doha Hamad Intl · 多哈哈马德",type:"large_airport",lat:25.273,lon:51.608},
+  {ident:"OMAA",iata:"AUH",name:"Abu Dhabi Zayed Intl · 阿布扎比",type:"large_airport",lat:24.433,lon:54.651},
+  {ident:"LTFM",iata:"IST",name:"Istanbul Intl · 伊斯坦布尔",type:"large_airport",lat:41.275,lon:28.752},
+  {ident:"EGLL",iata:"LHR",name:"London Heathrow · 伦敦希思罗",type:"large_airport",lat:51.471,lon:-0.454},
+  {ident:"EGKK",iata:"LGW",name:"London Gatwick · 伦敦盖特威克",type:"large_airport",lat:51.148,lon:-0.190},
+  {ident:"LFPG",iata:"CDG",name:"Paris Charles de Gaulle · 巴黎戴高乐",type:"large_airport",lat:49.010,lon:2.548},
+  {ident:"EDDF",iata:"FRA",name:"Frankfurt am Main · 法兰克福",type:"large_airport",lat:50.033,lon:8.571},
+  {ident:"EDDM",iata:"MUC",name:"Munich Intl · 慕尼黑",type:"large_airport",lat:48.354,lon:11.786},
+  {ident:"EHAM",iata:"AMS",name:"Amsterdam Schiphol · 阿姆斯特丹史基浦",type:"large_airport",lat:52.309,lon:4.764},
+  {ident:"LEMD",iata:"MAD",name:"Madrid Barajas · 马德里巴拉哈斯",type:"large_airport",lat:40.472,lon:-3.561},
+  {ident:"LIRF",iata:"FCO",name:"Rome Fiumicino · 罗马菲乌米奇诺",type:"large_airport",lat:41.800,lon:12.239},
+  {ident:"LSZH",iata:"ZRH",name:"Zurich Intl · 苏黎世",type:"large_airport",lat:47.465,lon:8.549},
+  {ident:"UUEE",iata:"SVO",name:"Moscow Sheremetyevo · 莫斯科谢列梅捷沃",type:"large_airport",lat:55.973,lon:37.415},
+  {ident:"KLAX",iata:"LAX",name:"Los Angeles Intl · 洛杉矶",type:"large_airport",lat:33.943,lon:-118.408},
+  {ident:"KSFO",iata:"SFO",name:"San Francisco Intl · 旧金山",type:"large_airport",lat:37.619,lon:-122.375},
+  {ident:"KJFK",iata:"JFK",name:"New York John F Kennedy Intl · 纽约肯尼迪",type:"large_airport",lat:40.640,lon:-73.779},
+  {ident:"KORD",iata:"ORD",name:"Chicago O'Hare Intl · 芝加哥奥黑尔",type:"large_airport",lat:41.979,lon:-87.905},
+  {ident:"KATL",iata:"ATL",name:"Atlanta Hartsfield-Jackson · 亚特兰大",type:"large_airport",lat:33.637,lon:-84.428},
+  {ident:"KDFW",iata:"DFW",name:"Dallas Fort Worth Intl · 达拉斯沃斯堡",type:"large_airport",lat:32.897,lon:-97.038},
+  {ident:"KSEA",iata:"SEA",name:"Seattle-Tacoma Intl · 西雅图",type:"large_airport",lat:47.449,lon:-122.309},
+  {ident:"CYYZ",iata:"YYZ",name:"Toronto Pearson Intl · 多伦多皮尔逊",type:"large_airport",lat:43.677,lon:-79.631},
+  {ident:"CYVR",iata:"YVR",name:"Vancouver Intl · 温哥华",type:"large_airport",lat:49.194,lon:-123.184},
+  {ident:"YSSY",iata:"SYD",name:"Sydney Kingsford Smith · 悉尼",type:"large_airport",lat:-33.946,lon:151.177},
+  {ident:"YMML",iata:"MEL",name:"Melbourne Tullamarine · 墨尔本",type:"large_airport",lat:-37.673,lon:144.843},
+  {ident:"NZAA",iata:"AKL",name:"Auckland Intl · 奥克兰",type:"large_airport",lat:-37.008,lon:174.792},
+  {ident:"SBGR",iata:"GRU",name:"Sao Paulo Guarulhos Intl · 圣保罗",type:"large_airport",lat:-23.436,lon:-46.473},
+  {ident:"FAOR",iata:"JNB",name:"Johannesburg O.R. Tambo · 约翰内斯堡",type:"large_airport",lat:-26.139,lon:28.246}
 ].map(enrichAirport);
+
+const EMBEDDED_MAP = new Map(EMBEDDED_AIRPORTS.map(a => [a.ident, a]));
 
 function normalizeText(s){
   return String(s ?? "")
@@ -340,17 +743,59 @@ function enrichAirport(a){
   let rank = type === "large_airport" ? 1 : (type === "medium_airport" ? 2 : 3);
   return {
     ident, iata, name, type, rank, lat, lon,
+    customNew: Boolean(a.customNew),
     _key: normalizeText(`${ident} ${iata} ${name}`).toLowerCase()
   };
 }
 
+// 合并 OurAirports 全库与内置百大枢纽/预开业新机场，去重并保留中文检索词与新机场高亮
+function mergeWithEmbedded(list){
+  let merged = [];
+  let seen = new Set();
+  for(let item of list){
+    let a = item._key ? item : enrichAirport(item);
+    if(!a.ident || seen.has(a.ident)) continue;
+    let emb = EMBEDDED_MAP.get(a.ident);
+    if(emb){
+      a = {
+        ...a,
+        iata: a.iata || emb.iata,
+        name: emb.name,
+        customNew: Boolean(a.customNew || emb.customNew),
+        _key: normalizeText(`${a.ident} ${a.iata || emb.iata} ${a.name} ${emb.name}`).toLowerCase()
+      };
+    }
+    merged.push(a);
+    seen.add(a.ident);
+  }
+  for(let emb of EMBEDDED_AIRPORTS){
+    if(!seen.has(emb.ident)){
+      merged.unshift(emb);
+      seen.add(emb.ident);
+    }
+  }
+  return merged.sort((a, b) => a.rank - b.rank || (a.customNew ? 1 : 0) - (b.customNew ? 1 : 0));
+}
+
 let airports = [...EMBEDDED_AIRPORTS];
 let dep = null, arr = null, legs = [], planText = "", isSyncingAirports = false;
+let lastAircraftWasCargo = (AIRCRAFT[0].pax === 0);
 const STORAGE_STATE_KEY = "rfs_master_state_v36";
 const IDB_NAME = "RFSRouteMasterDB";
 const IDB_STORE = "airports_store";
-const IDB_KEY = "all_airports_full_v2";
-const ALLOWED_PARAM_IDS = ["pax","cargo","cruiseAlt","cruiseSpeed","wind","detour","burnAdj","extraReserve","reserveMins"];
+const IDB_KEY = "all_airports_full_v3";
+const PARAM_BOUNDS = {
+  pax: [0, 1000, 180, true],
+  cargo: [0, 300000, 5000, false],
+  cruiseAlt: [1000, 65000, 39000, true],
+  cruiseSpeed: [80, 1500, 450, false],
+  wind: [-250, 250, 0, false],
+  detour: [0, 100, 5, false],
+  burnAdj: [-50, 100, 0, false],
+  extraReserve: [0, 50, 5, false],
+  reserveMins: [0, 180, 45, true]
+};
+const ALLOWED_PARAM_IDS = Object.keys(PARAM_BOUNDS);
 
 function setMobileView(mode){
   document.body.className = "view-" + mode;
@@ -369,6 +814,43 @@ function setMobileView(mode){
   });
 }
 
+const DISCLAIMER_ACCEPT_KEY = "rfs_master_disclaimer_accept_v1";
+const AIRPORT_FILTER_KEY = "rfs_master_airport_filters_v1";
+let airportFilters = {hideHubs:false, hideSmall:false, highlightNew:true};
+let airportOrderSource = null, airportPriorityOrder = [];
+try{ airportFilters = {...airportFilters, ...JSON.parse(localStorage.getItem(AIRPORT_FILTER_KEY) || "{}")} }catch(e){}
+function updateAirportFilterButtons(){
+  const hub = document.getElementById("hideHubsBtn"), small = document.getElementById("hideSmallBtn"), fresh=document.getElementById("highlightNewBtn");
+  if(!hub || !small) return;
+  hub.textContent = staticText(airportFilters.hideHubs ? "隐藏大型枢纽：开" : "隐藏大型枢纽：关");
+  small.textContent = staticText(airportFilters.hideSmall ? "隐藏小型机场：开" : "隐藏小型机场：关");
+  hub.classList.toggle("active", airportFilters.hideHubs);
+  small.classList.toggle("active", airportFilters.hideSmall);
+  hub.setAttribute("aria-pressed", String(airportFilters.hideHubs));
+  small.setAttribute("aria-pressed", String(airportFilters.hideSmall));
+  if(fresh){fresh.textContent=airportFilters.highlightNew?"高亮预开业新机场：开":"高亮预开业新机场：关";fresh.classList.toggle("active",airportFilters.highlightNew);fresh.setAttribute("aria-pressed",String(airportFilters.highlightNew));}
+}
+function toggleAirportFilter(which){
+  if(which === "hubs") airportFilters.hideHubs = !airportFilters.hideHubs;
+  if(which === "small") airportFilters.hideSmall = !airportFilters.hideSmall;
+  if(which === "new") airportFilters.highlightNew = !airportFilters.highlightNew;
+  try{ localStorage.setItem(AIRPORT_FILTER_KEY, JSON.stringify(airportFilters)); }catch(e){}
+  updateAirportFilterButtons(); renderMapAirports();
+}
+function initDisclaimerGate(){
+  let accepted = false;
+  try{ accepted = window.__rfsDisclaimerAccepted === true || localStorage.getItem(DISCLAIMER_ACCEPT_KEY) === "accepted-v1" || sessionStorage.getItem(DISCLAIMER_ACCEPT_KEY) === "accepted-v1"; }catch(e){accepted=window.__rfsDisclaimerAccepted===true;}
+  if(!accepted){ document.getElementById("disclaimerGate").classList.add("visible"); document.body.style.overflow="hidden"; }
+}
+function acceptDisclaimer(){
+  try{ localStorage.setItem(DISCLAIMER_ACCEPT_KEY, "accepted-v1"); }catch(e){ try{sessionStorage.setItem(DISCLAIMER_ACCEPT_KEY,"accepted-v1")}catch(e2){window.__rfsDisclaimerAccepted=true;} }
+  document.getElementById("disclaimerGate").classList.remove("visible"); document.body.style.overflow="";
+}
+function declineDisclaimer(){
+  document.getElementById("gateTitle").textContent = "未同意条款 / Agreement required";
+  document.querySelector(".gate-card").innerHTML = '<h1>未同意条款 / Agreement required</h1><p>你尚未同意免责声明，因此无法使用本工具。关闭此页面即可退出；如改变主意，请重新加载并选择同意。</p><p>You have not accepted the disclaimer. This tool remains locked. Close this page to exit, or reload and accept to continue.</p>';
+}
+
 let hasLeaflet = (typeof window.L !== "undefined");
 let map = null, leafletLayers = {}, currentLeafletLayer = null, routeLayer = null, airportMarkersLayer = null;
 
@@ -376,7 +858,7 @@ function initLeafletMap(){
   if(map || typeof window.L === "undefined") return;
   hasLeaflet = true;
   try{
-    map = L.map("map", {worldCopyJump: true, zoomControl: false}).setView([28, 115], 4);
+    map = L.map("map", {worldCopyJump: true, zoomControl: false}).setView([30, 114], 4);
     L.control.zoom({position: "bottomright"}).addTo(map);
 
     const OfflineRadarLayer = L.GridLayer.extend({
@@ -402,26 +884,56 @@ function initLeafletMap(){
       }
     });
 
+    const satLayer = L.tileLayer("https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
+      maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'], attribution: '&copy; Google Maps'
+    });
+    const topoLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 18, attribution: '&copy; Esri, USGS, NOAA'
+    });
+
+    let satOk = 0, satErr = 0, satFallback = false;
+    satLayer.on("tileload", () => { satOk++; });
+    satLayer.on("tileerror", () => {
+      satErr++;
+      if(!satFallback && satOk === 0 && satErr >= 4 && document.getElementById("mapLayer").value === "googleSat"){
+        satFallback = true;
+        document.getElementById("mapLayer").value = "topoExplore";
+        changeLayer();
+      }
+    });
+
+    let topoOk = 0, topoErr = 0, topoFallback = false;
+    topoLayer.on("tileload", () => { topoOk++; });
+    topoLayer.on("tileerror", () => {
+      topoErr++;
+      if(!topoFallback && topoOk === 0 && topoErr >= 4 && document.getElementById("mapLayer").value === "topoExplore"){
+        topoFallback = true;
+        document.getElementById("mapLayer").value = "canvasOffline";
+        changeLayer();
+      }
+    });
+
     leafletLayers = {
-      googleSat: L.tileLayer("https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
-        maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'], attribution: '&copy; Google Maps'
-      }),
-      cartoDark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        maxZoom: 19, subdomains: 'abcd', attribution: '&copy; CARTO'
-      }),
-      canvasOffline: new OfflineRadarLayer({maxZoom: 18, attribution: '离线矢量雷达'})
+      googleSat: satLayer,
+      topoExplore: topoLayer,
+      canvasOffline: new OfflineRadarLayer({maxZoom: 18, attribution: staticText("离线矢量雷达")})
     };
 
+    if(navigator.onLine === false){
+      document.getElementById("mapLayer").value = "canvasOffline";
+    }
     let mode = document.getElementById("mapLayer").value;
     currentLeafletLayer = leafletLayers[mode] || leafletLayers.googleSat;
     currentLeafletLayer.addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     airportMarkersLayer = L.layerGroup().addTo(map);
     map.on("moveend", renderMapAirports);
+    map.on("click", e => {if(waypointMode && legs.length){let i=legs.length-1;addWaypointToLeg(i,e.latlng.lat,e.latlng.lng);}});
     document.getElementById("map").style.display = "block";
     canvas.style.display = "none";
     renderMapAirports();
     drawLeafletRoute();
+    if(legs.length) fitRoute();
   }catch(e){
     console.warn("Leaflet 初始化异常，切入兜底交互画布:", e);
     map = null;
@@ -431,23 +943,41 @@ function initLeafletMap(){
 }
 
 function loadLeafletAsync(){
-  const cdns = [
+  if(navigator.onLine === false){
+    document.getElementById("mapLayer").value = "canvasOffline";
+  }
+  const cssCdns = [
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+  ];
+  let cssIdx = 0;
+  function tryNextCss(){
+    if(cssIdx >= cssCdns.length) return;
+    let link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = cssCdns[cssIdx++];
+    link.onerror = () => tryNextCss();
+    document.head.appendChild(link);
+  }
+
+  const jsCdns = [
     "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
     "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
   ];
-  let idx = 0;
-  function tryNext(){
+  let jsIdx = 0;
+  function tryNextJs(){
     if(window.L){ initLeafletMap(); return; }
-    if(idx >= cdns.length) return;
+    if(jsIdx >= jsCdns.length) return;
     let s = document.createElement("script");
-    s.src = cdns[idx++];
+    s.src = jsCdns[jsIdx++];
     s.async = true;
     s.onload = () => initLeafletMap();
-    s.onerror = () => tryNext();
+    s.onerror = () => tryNextJs();
     document.head.appendChild(s);
   }
   forceFallbackCanvas();
-  tryNext();
+  tryNextCss();
+  tryNextJs();
 }
 
 // 兜底交互式 Canvas 状态（完整支持拖拽平移、滚轮/双指缩放与点击选机场）
@@ -673,39 +1203,69 @@ function idbSaveAirports(list){
   });
 }
 
+// 零字符串拼接高性能 CSV 解析器（避免移动端解析 78,000+ 行触发 GC 停顿）
 function parseCSV(text){
   text = String(text ?? "").replace(/^\uFEFF/, "");
-  let rows = [], row = [], cur = "", inQuote = false;
-  for(let i = 0; i < text.length; i++){
-    let c = text[i];
-    if(c === '"'){
-      if(inQuote && text[i + 1] === '"'){ cur += '"'; i++; }
-      else { inQuote = !inQuote; }
-    } else if(c === ',' && !inQuote){
-      row.push(cur.trim());
-      cur = "";
-    } else if((c === '\n' || c === '\r') && !inQuote){
-      if(c === '\r' && text[i + 1] === '\n') i++;
-      row.push(cur.trim());
-      if(row.length > 1 || row[0] !== "") rows.push(row);
-      row = [];
-      cur = "";
-    } else {
-      cur += c;
-    }
-  }
-  if(cur !== "" || row.length){ row.push(cur.trim()); rows.push(row); }
-  if(!rows.length) return [];
+  const len = text.length;
+  let pos = 0;
 
-  let head = rows.shift();
+  function nextRow(){
+    if(pos >= len) return null;
+    let row = [];
+    while(pos < len){
+      if(text[pos] === '"'){
+        pos++;
+        let start = pos, buf = "", hasEsc = false;
+        while(pos < len){
+          let ch = text[pos];
+          if(ch === '"'){
+            if(text[pos + 1] === '"'){
+              if(!hasEsc){ buf = text.slice(start, pos); hasEsc = true; }
+              else { buf += text.slice(start, pos); }
+              buf += '"';
+              pos += 2;
+              start = pos;
+            } else {
+              if(hasEsc) buf += text.slice(start, pos);
+              else buf = text.slice(start, pos);
+              pos++;
+              break;
+            }
+          } else {
+            pos++;
+          }
+        }
+        row.push(buf.trim());
+        while(pos < len && text[pos] !== ',' && text[pos] !== '\n' && text[pos] !== '\r') pos++;
+        if(pos < len && text[pos] === ','){ pos++; continue; }
+        if(pos < len && text[pos] === '\r') pos++;
+        if(pos < len && text[pos] === '\n') pos++;
+        break;
+      } else {
+        let start = pos;
+        while(pos < len && text[pos] !== ',' && text[pos] !== '\n' && text[pos] !== '\r') pos++;
+        row.push(text.slice(start, pos).trim());
+        if(pos < len && text[pos] === ','){ pos++; continue; }
+        if(pos < len && text[pos] === '\r') pos++;
+        if(pos < len && text[pos] === '\n') pos++;
+        break;
+      }
+    }
+    return row;
+  }
+
+  let head = nextRow();
+  if(!head || !head.length) return [];
   let idxIdent = head.indexOf("ident"), idxIata = head.indexOf("iata_code"),
       idxName = head.indexOf("name"), idxType = head.indexOf("type"),
       idxLat = head.indexOf("latitude_deg"), idxLon = head.indexOf("longitude_deg");
   if(idxIdent < 0 || idxLat < 0 || idxLon < 0) return [];
+  let maxCoordIdx = Math.max(idxIdent, idxLat, idxLon);
 
-  let list = [];
-  for(let parts of rows){
-    let type = parts[idxType] || "";
+  let list = [], parts;
+  while((parts = nextRow()) !== null){
+    if(parts.length <= maxCoordIdx) continue;
+    let type = idxType >= 0 ? (parts[idxType] || "") : "";
     if(type === "closed" || type === "heliport" || type === "balloonport") continue;
     let lat = parseFloat(parts[idxLat]), lon = parseFloat(parts[idxLon]);
     let ident = parts[idxIdent];
@@ -713,13 +1273,16 @@ function parseCSV(text){
     if(Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
     if(Math.abs(lat) < 1e-6 && Math.abs(lon) < 1e-6) continue;
     list.push(enrichAirport({
-      ident, iata: parts[idxIata], name: parts[idxName], type, lat, lon
+      ident,
+      iata: idxIata >= 0 ? parts[idxIata] : "",
+      name: idxName >= 0 ? parts[idxName] : "",
+      type, lat, lon
     }));
   }
-  return list.sort((a, b) => a.rank - b.rank);
+  return mergeWithEmbedded(list);
 }
 
-async function fetchWithTimeout(url, ms = 20000){
+async function fetchWithTimeout(url, ms = 10000){
   let ctrl = new AbortController();
   let timer = setTimeout(() => ctrl.abort(), ms);
   try{
@@ -736,26 +1299,30 @@ async function syncAirportsNow(isInitial = false){
   if(isSyncingAirports) return;
   isSyncingAirports = true;
 
+  // 国内可直连 CDN 镜像前置，GitHub 官方源兜底
   const sources = [
-    "https://davidmegginson.github.io/ourairports-data/airports.csv",
-    "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
     "https://fastly.jsdelivr.net/gh/davidmegginson/ourairports-data@main/airports.csv",
-    "https://gcore.jsdelivr.net/gh/davidmegginson/ourairports-data@main/airports.csv"
+    "https://gcore.jsdelivr.net/gh/davidmegginson/ourairports-data@main/airports.csv",
+    "https://testingcf.jsdelivr.net/gh/davidmegginson/ourairports-data@main/airports.csv",
+    "https://cdn.jsdelivr.net/gh/davidmegginson/ourairports-data@main/airports.csv",
+    "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
   ];
 
   for(let i = 0; i < sources.length; i++){
     let url = sources[i];
     try{
       setStatus(airports.length > 500
-        ? `已载入 ${airports.length.toLocaleString()} · 同步全库(${i+1}/${sources.length})…`
-        : `正在下载全量机场库(${i+1}/${sources.length})…`);
-      let res = await fetchWithTimeout(url, 20000);
+        ? fmt("statusSyncLoaded", airports.length.toLocaleString(), i + 1, sources.length)
+        : fmt("statusSync", i + 1, sources.length));
+      let res = await fetchWithTimeout(url, 10000);
       if(!res.ok) continue;
       let text = await res.text();
       let remoteAirports = parseCSV(text);
       if(remoteAirports.length > 10000){
         airports = remoteAirports;
-        setStatus(`全球全库 ${airports.length.toLocaleString()} 机场 | ${AIRCRAFT.length} 机型`);
+        dbSyncPhase = "synced";
+        refreshStatusText();
         let compact = remoteAirports.map(a => ({
           ident: a.ident, iata: a.iata, name: a.name, type: a.type, lat: a.lat, lon: a.lon
         }));
@@ -763,7 +1330,7 @@ async function syncAirportsNow(isInitial = false){
         renderMapAirports();
         resizeCanvas();
         isSyncingAirports = false;
-        if(!isInitial) alert(`全量机场同步完成，共加载 ${airports.length.toLocaleString()} 个全球机场！`);
+        if(!isInitial) alert(fmt("syncDone", airports.length.toLocaleString()));
         return;
       }
     }catch(e){
@@ -772,13 +1339,10 @@ async function syncAirportsNow(isInitial = false){
   }
 
   isSyncingAirports = false;
-  if(airports.length > 500){
-    setStatus(`本地全库 ${airports.length.toLocaleString()} 机场 (离线)`);
-  } else {
-    setStatus(`离线模式 (${airports.length} 核心机场)`);
-  }
+  dbSyncPhase = "offline";
+  refreshStatusText();
   renderMapAirports();
-  if(!isInitial) alert("当前网络无法连接全球机场数据源，已保留本地已加载机场库。");
+  if(!isInitial) alert(fmt("syncFail"));
 }
 
 async function loadAirports(){
@@ -789,12 +1353,14 @@ async function loadAirports(){
 
   let cached = await idbGetAirports();
   if(Array.isArray(cached) && cached.length > 5000){
-    airports = cached.map(enrichAirport);
-    setStatus(`已载入 ${airports.length.toLocaleString()} 机场 · 后台全量同步中…`);
+    airports = mergeWithEmbedded(cached);
+    dbSyncPhase = "cached";
+    refreshStatusText();
     renderMapAirports();
     resizeCanvas();
   } else {
-    setStatus(`预载 ${airports.length} 枢纽 · 正在同步全量机场…`);
+    dbSyncPhase = "preload";
+    refreshStatusText();
   }
 
   await syncAirportsNow(true);
@@ -807,23 +1373,33 @@ function renderMapAirports(){
   let bounds = map.getBounds();
   let west = bounds.getWest(), east = bounds.getEast();
   let south = bounds.getSouth(), north = bounds.getNorth();
+  let centerLon = map.getCenter().lng;
 
-  let limit = zoom < 5 ? 60 : (zoom < 8 ? 160 : 320);
+  let limit = zoom < 5 ? 160 : (zoom < 8 ? 260 : 400);
   let count = 0;
+  // 缩小时优先遍历大型枢纽，避免机场库中大量俱乐部/小型机场占满渲染额度。
+  if(zoom < 10 && airportOrderSource !== airports){
+    airportOrderSource = airports;
+    airportPriorityOrder = [...airports].sort((a,b) => (a.rank ?? 99) - (b.rank ?? 99));
+  }
+  let renderList = zoom < 10 ? airportPriorityOrder : airports;
 
-  for(let i = 0; i < airports.length; i++){
+  for(let i = 0; i < renderList.length; i++){
     if(count >= limit) break;
-    let a = airports[i];
-    if(zoom < 6 && a.rank > 2) continue;
-    if(zoom < 8 && a.rank > 2) continue;
+    let a = renderList[i];
+    if(airportFilters.hideHubs && a.rank <= 2) continue;
+    if(airportFilters.hideSmall && a.rank > 2) continue;
+    if(zoom < 10 && a.rank > 2 && airportFilters.hideSmall) continue;
     if(a.lat < south || a.lat > north) continue;
 
-    let lons = [a.lon, a.lon + 360, a.lon - 360];
+    // 相对地图中心动态对齐 360° 经度周期，防止跨日界线多圈平移后机场标记丢失
+    let baseShift = Math.round((centerLon - a.lon) / 360) * 360;
+    let lons = [a.lon + baseShift - 360, a.lon + baseShift, a.lon + baseShift + 360];
     for(let l of lons){
       if(l >= west && l <= east){
         let marker = L.circleMarker([a.lat, l], {
           radius: a.rank === 1 ? 5 : (a.rank === 2 ? 3.8 : 3),
-          fillColor: a.rank === 1 ? "#38a8ef" : (a.rank === 2 ? "#2779b5" : "#225a85"),
+          fillColor: (a.customNew && airportFilters.highlightNew) ? "#36c58b" : (a.rank === 1 ? "#38a8ef" : (a.rank === 2 ? "#2779b5" : "#225a85")),
           color: "#ffffff",
           weight: a.rank <= 2 ? 1.2 : 0.8,
           opacity: 0.9,
@@ -833,7 +1409,7 @@ function renderMapAirports(){
         if(window.L?.DomEvent) L.DomEvent.disableClickPropagation(popDiv);
         popDiv.innerHTML = `<b>${escXML(a.ident)}</b> ${a.iata ? `(${escXML(a.iata)})` : ""}<br><span style="color:#b7cad9">${escXML(a.name)}</span><br>`;
         let btn = document.createElement("button");
-        btn.textContent = "设为航段机场";
+        btn.textContent = fmt("airportButton");
         btn.style.cssText = "margin-top:6px;padding:5px 10px;min-height:32px;background:#176da7;color:#fff;border:0;border-radius:5px;cursor:pointer;font-size:12px";
         btn.onclick = () => selectMapAirport(a.ident);
         popDiv.appendChild(btn);
@@ -856,7 +1432,7 @@ function selectMapAirport(ident){
   if(!dep){
     dep = found;
     depInputEl.value = found.ident;
-  } else {
+  } else if(dep.ident !== found.ident){
     arr = found;
     arrInputEl.value = found.ident;
   }
@@ -870,7 +1446,8 @@ function searchAirports(q, boxId, which){
     let box = document.getElementById(boxId);
     box.innerHTML = "";
     let query = normalizeText(q).toLowerCase();
-    if(query.length < 2) return;
+    if(query.length < 1) return;
+    if(/^[a-z0-9]+$/.test(query) && query.length < 2) return;
 
     let exact = [], starts = [], contains = [];
     for(let i = 0; i < airports.length; i++){
@@ -879,10 +1456,10 @@ function searchAirports(q, boxId, which){
       let idL = a.ident.toLowerCase(), iaL = a.iata.toLowerCase();
       if(idL === query || iaL === query) exact.push(a);
       else if(idL.startsWith(query) || iaL.startsWith(query)) starts.push(a);
-      else contains.push(a);
-      if(exact.length >= 6 && starts.length >= 20 && contains.length >= 20) break;
+      else if(contains.length < 16) contains.push(a);
+      if(exact.length >= 8) break;
     }
-    let merged = [...exact, ...starts, ...contains].slice(0, 6);
+    let merged = [...exact, ...starts, ...contains].slice(0, 8);
     merged.forEach(a => {
       let d = document.createElement("div");
       d.className = "result";
@@ -904,13 +1481,21 @@ function searchAirports(q, boxId, which){
       };
       box.appendChild(d);
     });
-  }, 110);
+  }, 100);
 }
 
 const depInputEl = document.getElementById("depInput");
 const arrInputEl = document.getElementById("arrInput");
 depInputEl.addEventListener("input", e => { dep = null; searchAirports(e.target.value, "depResults", "dep"); });
 arrInputEl.addEventListener("input", e => { arr = null; searchAirports(e.target.value, "arrResults", "arr"); });
+
+document.addEventListener("click", e => {
+  const editor = document.getElementById("legEditorCard");
+  if(editor && !editor.contains(e.target)){
+    document.getElementById("depResults").innerHTML = "";
+    document.getElementById("arrResults").innerHTML = "";
+  }
+});
 
 depInputEl.addEventListener("keydown", e => {
   if(e.key === "Enter"){
@@ -930,9 +1515,13 @@ function resolveAirportInput(which){
   clearTimeout(searchTimers[which]);
   let obj = which === "dep" ? dep : arr;
   if(obj) return obj;
-  let val = normalizeText(document.getElementById(which === "dep" ? "depInput" : "arrInput").value).toUpperCase();
-  if(!val) return null;
-  let found = airports.find(a => a.ident === val) || airports.find(a => a.iata === val);
+  let raw = normalizeText(document.getElementById(which === "dep" ? "depInput" : "arrInput").value).toUpperCase();
+  if(!raw) return null;
+  let token = raw.split(/[\s/(),-]+/)[0] || raw;
+  let rawLower = raw.toLowerCase();
+  let found = airports.find(a => a.ident === raw || a.ident === token)
+           || airports.find(a => a.iata === raw || a.iata === token)
+           || (rawLower.length >= 2 ? airports.find(a => a._key.includes(rawLower)) : null);
   if(found){
     if(which === "dep") dep = found; else arr = found;
     document.getElementById(which === "dep" ? "depInput" : "arrInput").value = found.ident;
@@ -953,15 +1542,30 @@ function swapAirports(){
   document.getElementById("arrResults").innerHTML = "";
 }
 
+function onRouteChanged(){
+  saveDraft(); rememberRoute();
+  renderLegs();
+  drawAllRoutes();
+  if(outputState === "plan"){
+    if(legs.length){
+      calculate(true);
+    } else {
+      planText = "";
+      outputState = "cleared";
+      document.getElementById("output").textContent = fmt("routeCleared");
+    }
+  }
+}
+
 function addLeg(){
   let d = resolveAirportInput("dep");
   let a = resolveAirportInput("arr");
   if(!d || !a){
-    alert("请输入并选择有效的出发与到达机场（支持 4字ICAO 如 ZSNJ 或 3字IATA 如 NKG）。");
+    alert(fmt("invalidAirports"));
     return;
   }
   if(d.ident === a.ident){
-    alert("出发机场与到达机场不能相同！");
+    alert(fmt("sameAirports"));
     return;
   }
   legs.push({dep: d, arr: a});
@@ -971,22 +1575,25 @@ function addLeg(){
   arrInputEl.value = "";
   document.getElementById("depResults").innerHTML = "";
   document.getElementById("arrResults").innerHTML = "";
-  saveDraft();
-  renderLegs();
-  drawAllRoutes();
+  onRouteChanged();
+  fetchSelectedMetar("dep"); fetchSelectedMetar("arr");
+}
+
+function formatHeading(deg){
+  let hdg = Math.round(deg) % 360;
+  if(hdg === 0) hdg = 360;
+  return String(hdg).padStart(3, "0");
 }
 
 function renderLegs(){
   let hint = document.getElementById("legCountHint");
-  hint.textContent = legs.length > 5
-    ? `${legs.length} / 5 段 (超出RFS单次5段上限)`
-    : `${legs.length} / 5 段 (RFS上限)`;
+  hint.textContent = legs.length > 5 ? fmt("legOver", legs.length) : fmt("legCount", legs.length);
   hint.style.color = legs.length > 5 ? "#f2bd5b" : "";
 
   let box = document.getElementById("routeList");
   box.innerHTML = "";
   if(!legs.length){
-    box.textContent = "尚未添加航段";
+    box.textContent = staticText("尚未添加航段");
     return;
   }
   legs.forEach((l, i) => {
@@ -995,7 +1602,7 @@ function renderLegs(){
     let span = document.createElement("span");
     let distNm = Math.round(distance(l.dep, l.arr));
     let distKm = Math.round(distNm * NM_TO_KM);
-    let brg = Math.round(initialBearing(l.dep, l.arr)).toString().padStart(3, "0");
+    let brg = formatHeading(initialBearing(l.dep, l.arr));
     span.innerHTML = `<b>${i+1}.</b> ${escXML(l.dep.ident)} → ${escXML(l.arr.ident)} <span class="muted">(${distNm} NM / ${distKm} km · HDG ${brg}°)</span>`;
     let btn = document.createElement("button");
     btn.className = "red";
@@ -1004,14 +1611,16 @@ function renderLegs(){
     row.appendChild(span);
     row.appendChild(btn);
     box.appendChild(row);
+    let controls=document.createElement("div");controls.className="inline-controls";
+    controls.innerHTML=`<label style="margin:0">FL高度 ft</label><input type="number" min="1000" max="65000" value="${Number(l.cruiseAlt||document.getElementById("cruiseAlt").value)}" onchange="legs[${i}].cruiseAlt=Number(this.value);saveDraft();if(outputState==='plan')calculate(true)"><input type="number" step="0.0001" placeholder="纬度" id="wlat${i}"><input type="number" step="0.0001" placeholder="经度" id="wlon${i}"><button class="secondary" onclick="addWaypointToLeg(${i},document.getElementById('wlat${i}').value,document.getElementById('wlon${i}').value)">＋航路点</button>`;
+    box.appendChild(controls);
+    if(l.waypoints?.length){let w=document.createElement("div");w.className="muted";w.textContent="航路点："+l.waypoints.map(p=>`${p.lat.toFixed(3)},${p.lon.toFixed(3)}`).join(" → ");box.appendChild(w)}
   });
 }
 
 function removeLeg(i){
   legs.splice(i, 1);
-  saveDraft();
-  renderLegs();
-  drawAllRoutes();
+  onRouteChanged();
 }
 
 function undoLeg(){
@@ -1021,9 +1630,7 @@ function undoLeg(){
   arr = last.arr;
   depInputEl.value = dep.ident;
   arrInputEl.value = arr.ident;
-  saveDraft();
-  renderLegs();
-  drawAllRoutes();
+  onRouteChanged();
 }
 
 function clearRoute(){
@@ -1033,11 +1640,12 @@ function clearRoute(){
   dep = null;
   arr = null;
   planText = "";
+  outputState = "cleared";
   depInputEl.value = "";
   arrInputEl.value = "";
   document.getElementById("depResults").innerHTML = "";
   document.getElementById("arrResults").innerHTML = "";
-  document.getElementById("output").textContent = "航线已清空，添加航段后点击“计算完整计划”。";
+  document.getElementById("output").textContent = fmt("routeCleared");
   saveDraft();
   renderLegs();
   drawAllRoutes();
@@ -1056,7 +1664,8 @@ function initialBearing(a, b){
   return (Math.atan2(y, x) / r + 360) % 360;
 }
 
-function interpolateGreatCircle(lat1, lon1, lat2, lon2, numPoints = 100){
+// 纯球面大圆插值（真实 3D 坐标，供 KML 导出使用，不削平极点）
+function pointAlongGreatCircle(lat1, lon1, lat2, lon2, t){
   const r = Math.PI / 180;
   let effLat2 = lat2;
   let p1 = [Math.cos(lat1 * r) * Math.cos(lon1 * r), Math.cos(lat1 * r) * Math.sin(lon1 * r), Math.sin(lat1 * r)];
@@ -1068,26 +1677,40 @@ function interpolateGreatCircle(lat1, lon1, lat2, lon2, numPoints = 100){
     dot = Math.max(-1, Math.min(1, p1[0]*p2[0] + p1[1]*p2[1] + p1[2]*p2[2]));
   }
   let omega = Math.acos(dot);
-  if(omega < 1e-6) return [[lat1, lon1]];
+  if(omega < 1e-6) return [lat1, lon1];
   let sinO = Math.sin(omega);
+  let k1 = Math.sin((1 - t) * omega) / sinO, k2 = Math.sin(t * omega) / sinO;
+  let x = k1 * p1[0] + k2 * p2[0], y = k1 * p1[1] + k2 * p2[1], z = k1 * p1[2] + k2 * p2[2];
+  let lat = Math.max(-89.95, Math.min(89.95, Math.atan2(z, Math.sqrt(x*x + y*y)) / r));
+  return [lat, Math.atan2(y, x) / r];
+}
+
+function interpolateGreatCircle(lat1, lon1, lat2, lon2, numPoints = 100){
   let points = [];
   for(let i = 0; i <= numPoints; i++){
-    let t = i / numPoints;
-    let k1 = Math.sin((1 - t) * omega) / sinO, k2 = Math.sin(t * omega) / sinO;
-    let x = k1 * p1[0] + k2 * p2[0], y = k1 * p1[1] + k2 * p2[1], z = k1 * p1[2] + k2 * p2[2];
-    let lat = Math.max(-85, Math.min(85, Math.atan2(z, Math.sqrt(x*x + y*y)) / r));
-    points.push([lat, Math.atan2(y, x) / r]);
+    points.push(pointAlongGreatCircle(lat1, lon1, lat2, lon2, i / numPoints));
   }
   return points;
 }
 
+// 网页二维底图专用插值（仅在 2D 墨卡托/平面画布渲染时限制 ±85°，防止投影溢出）
+function interpolateMapGreatCircle(lat1, lon1, lat2, lon2, numPoints = 100){
+  let points = [];
+  for(let i = 0; i <= numPoints; i++){
+    let pt = pointAlongGreatCircle(lat1, lon1, lat2, lon2, i / numPoints);
+    points.push([Math.max(-85, Math.min(85, pt[0])), pt[1]]);
+  }
+  return points;
+}
+
+function legPathPoints(l, samplesPerSegment=40){let w=[l.dep,...(l.waypoints||[]),l.arr],out=[];for(let i=1;i<w.length;i++){let pts=interpolateMapGreatCircle(w[i-1].lat,w[i-1].lon,w[i].lat,w[i].lon,samplesPerSegment);out.push(...(i>1?pts.slice(1):pts))}return out}
 function buildContinuousLeafletSegments(){
   let allCoords = [];
   let legRenderData = [];
   let prevLon = null;
 
   legs.forEach(l => {
-    let rawPts = interpolateGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, 110);
+    let rawPts = legPathPoints(l, 55);
     let unwrapped = [];
     rawPts.forEach(pt => {
       let lon = pt[1];
@@ -1114,7 +1737,7 @@ function buildContinuousLeafletSegments(){
 
 function drawAllRoutes(){
   drawLeafletRoute();
-  resizeCanvas();
+  fitRoute();
 }
 
 function drawLeafletRoute(){
@@ -1128,7 +1751,6 @@ function drawLeafletRoute(){
     L.marker(item.end).bindPopup(`<b>${escXML(item.arr.ident)}</b><br>${escXML(item.arr.name)}`).addTo(routeLayer);
     L.polyline(item.line, {color: "#36b5ff", weight: 3.5, dashArray: "7 6"}).addTo(routeLayer);
   });
-  fitRoute();
 }
 
 function drawCanvasMap(w, h){
@@ -1157,14 +1779,15 @@ function drawCanvasMap(w, h){
     if(cvState.scale < 2.5 && a.rank > 2) continue;
     let [px, py] = lonLatToCanvas(a.lon, a.lat, w, h);
     if(px < -4 || px > w + 4 || py < -4 || py > h + 4) continue;
-    ctx.fillStyle = a.rank === 1 ? "#38a8ef" : (a.rank === 2 ? "#244e78" : "#183552");
+    ctx.fillStyle = (a.customNew && airportFilters.highlightNew) ? "#36c58b" : (a.rank === 1 ? "#38a8ef" : (a.rank === 2 ? "#244e78" : "#183552"));
     let sz = a.rank === 1 ? 2.5 : 1.6;
     ctx.fillRect(px - sz * 0.5, py - sz * 0.5, sz, sz);
   }
 
+  if(importedKmlPoints.length>1){ctx.beginPath();ctx.strokeStyle="#ffb84a";ctx.lineWidth=3;ctx.setLineDash([5,4]);importedKmlPoints.forEach((p,i)=>{let [px,py]=lonLatToCanvas(p.lon,p.lat,w,h);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();ctx.setLineDash([])}
   if(!legs.length) return;
   legs.forEach(l => {
-    let gc = interpolateGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, 100);
+    let gc = legPathPoints(l, 50);
     ctx.beginPath();
     ctx.strokeStyle = "#36b5ff";
     ctx.lineWidth = 2.5;
@@ -1211,9 +1834,42 @@ function fitRoute(){
     let {allCoords} = buildContinuousLeafletSegments();
     if(allCoords.length) map.fitBounds(L.latLngBounds(allCoords), {padding: [42, 42], maxZoom: 12});
   } else {
-    cvState.scale = 1;
-    cvState.offsetX = 0;
-    cvState.offsetY = 0;
+    let {w, h} = getCanvasSize();
+    if(!legs.length || !w || !h){
+      cvState.scale = 1;
+      cvState.offsetX = 0;
+      cvState.offsetY = 0;
+      resizeCanvas();
+      return;
+    }
+    let minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
+    legs.forEach(l => {
+      let gc = interpolateMapGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, 40);
+      gc.forEach(pt => {
+        if(pt[1] < minLon) minLon = pt[1];
+        if(pt[1] > maxLon) maxLon = pt[1];
+        if(pt[0] < minLat) minLat = pt[0];
+        if(pt[0] > maxLat) maxLat = pt[0];
+      });
+    });
+    if(maxLon - minLon > 180){
+      cvState.scale = 1;
+      cvState.offsetX = 0;
+      cvState.offsetY = 0;
+      resizeCanvas();
+      return;
+    }
+    let spanX = Math.max(0.02, (maxLon - minLon) / 360);
+    let spanY = Math.max(0.02, (maxLat - minLat) / 180);
+    let targetScale = Math.max(1, Math.min(14, 0.72 / Math.max(spanX, spanY)));
+    let centerLon = (minLon + maxLon) / 2;
+    let centerLat = (minLat + maxLat) / 2;
+    let baseX = (centerLon + 180) / 360 * w;
+    let baseY = (90 - centerLat) / 180 * h;
+    cvState.scale = targetScale;
+    cvState.offsetX = w * 0.5 - baseX * targetScale;
+    cvState.offsetY = h * 0.5 - baseY * targetScale;
+    clampCanvasPan(w, h);
     resizeCanvas();
   }
 }
@@ -1221,34 +1877,56 @@ function fitRoute(){
 function toggleFullscreen(){
   let el = document.querySelector("main");
   if(!document.fullscreenElement){
-    if(el.requestFullscreen) el.requestFullscreen().catch(() => setMobileView("map"));
-    else setMobileView("map");
+    if(el.requestFullscreen){
+      el.requestFullscreen().catch(() => {
+        setMobileView(document.body.classList.contains("view-map") ? "split" : "map");
+      });
+    } else {
+      setMobileView(document.body.classList.contains("view-map") ? "split" : "map");
+    }
   } else {
     document.exitFullscreen?.();
   }
 }
 
+function customSelectMarkup(id){
+  const el=document.getElementById(id); if(!el) return;
+  el.classList.add("native-hidden-select");
+  let box=document.getElementById(id+"Custom");
+  if(!box){box=document.createElement("div");box.id=id+"Custom";box.className="custom-select";el.insertAdjacentElement("afterend",box);}
+  let selected=el.options[el.selectedIndex];
+  box.innerHTML=`<button type="button" class="custom-select-trigger" aria-haspopup="listbox"><span>${escXML(selected?.textContent||"Select…")}</span><span>▾</span></button><div class="custom-select-menu"><input type="search" placeholder="搜索 / Search…" aria-label="Search options"><div class="custom-select-options" role="listbox"></div></div>`;
+  const trigger=box.querySelector(".custom-select-trigger"), search=box.querySelector("input"), list=box.querySelector(".custom-select-options");
+  const draw=()=>{let q=normalizeText(search.value).toLowerCase();list.innerHTML="";Array.from(el.options).filter(o=>normalizeText(o.textContent).toLowerCase().includes(q)).forEach(o=>{let item=document.createElement("div");item.className="custom-select-option"+(o.value===el.value?" selected":"");item.textContent=o.textContent;item.setAttribute("role","option");item.onclick=()=>{el.value=o.value;el.dispatchEvent(new Event("change",{bubbles:true}));customSelectMarkup(id);document.getElementById(id+"Custom")?.classList.remove("open")};list.appendChild(item)});};
+  trigger.onclick=()=>{box.classList.toggle("open");if(box.classList.contains("open")){search.value="";draw();search.focus()}}; search.oninput=draw;
+  if(!box.dataset.outsideListener){document.addEventListener("click",e=>{if(!box.contains(e.target))box.classList.remove("open")});box.dataset.outsideListener="1";} draw();
+}
+function refreshCustomSelects(){["maker","family","aircraft"].forEach(customSelectMarkup)}
+
 function initMakers(){
   let makers = [...new Set(AIRCRAFT.map(a => a.maker))];
-  document.getElementById("maker").innerHTML = `<option value="All">全部制造商 (${AIRCRAFT.length}架)</option>` + makers.map(m => `<option>${escXML(m)}</option>`).join("");
+  document.getElementById("maker").innerHTML = `<option value="All">${fmt("allMakers", AIRCRAFT.length)}</option>` + makers.map(m => `<option>${escXML(m)}</option>`).join("");
   renderFamilies(false);
+  refreshCustomSelects();
 }
 
 function renderFamilies(syncParams = true){
   let maker = document.getElementById("maker").value;
   let fams = [...new Set(AIRCRAFT.filter(a => maker === "All" || a.maker === maker).map(a => a.family))];
-  document.getElementById("family").innerHTML = '<option value="All">全部系列</option>' + fams.map(f => `<option>${escXML(f)}</option>`).join("");
+  document.getElementById("family").innerHTML = `<option value="All">${staticText("全部系列")}</option>` + fams.map(f => `<option>${escXML(f)}</option>`).join("");
   renderAircraft(syncParams);
+  customSelectMarkup("maker"); customSelectMarkup("family");
 }
 
 function renderAircraft(syncParams = true){
   let maker = document.getElementById("maker").value, fam = document.getElementById("family").value;
   let filtered = AIRCRAFT.filter(a => (maker === "All" || a.maker === maker) && (fam === "All" || a.family === fam));
   document.getElementById("aircraft").innerHTML = filtered.map(a => `<option value="${escXML(a.model)}">${escXML(a.maker)} · ${escXML(a.model)}</option>`).join("");
-  showAircraft(syncParams);
+  showAircraft(syncParams); customSelectMarkup("aircraft");
 }
 
 function onAircraftSelect(){
+  customSelectMarkup("aircraft");
   showAircraft(true);
   saveDraft();
 }
@@ -1266,27 +1944,47 @@ function showAircraft(syncParams = false){
   document.getElementById("aRange").textContent = `${a.range.toLocaleString()} NM (${rangeKm.toLocaleString()} km)`;
   document.getElementById("aSpeed").textContent = `${a.speed} kt (${Math.round(a.speed * NM_TO_KM)} km/h)`;
   document.getElementById("aBurn").textContent = `${a.burn.toLocaleString()} kg/h (${burnLbs.toLocaleString()} lbs/h)`;
-  document.getElementById("aFuel").textContent = `${a.fuel.toLocaleString()} kg / ${fuelLbs.toLocaleString()} lbs (${a.pax > 0 ? a.pax + "座" : "货机"})`;
+  document.getElementById("aFuel").textContent = `${a.fuel.toLocaleString()} kg / ${fuelLbs.toLocaleString()} lbs (${a.pax > 0 ? fmt("seats", a.pax) : fmt("freighter")})`;
 
   if(syncParams){
     document.getElementById("cruiseSpeed").value = a.speed;
     document.getElementById("cruiseAlt").value = a.alt;
     let paxEl = document.getElementById("pax");
-    if(a.pax === 0) paxEl.value = 0;
-    else if(+paxEl.value > a.pax || +paxEl.value === 0) paxEl.value = Math.round(a.pax * 0.85);
+    let curPax = parseInt(paxEl.value, 10);
+    if(a.pax === 0){
+      paxEl.value = 0;
+    } else if(!Number.isFinite(curPax) || curPax > a.pax || (curPax === 0 && lastAircraftWasCargo)){
+      paxEl.value = Math.round(a.pax * 0.85);
+    }
   }
+  lastAircraftWasCargo = (a.pax === 0);
+}
+
+function sanitizeNumericInputs(writeBack = true){
+  let vals = {};
+  for(const [id, [min, max, fallback, isInt]] of Object.entries(PARAM_BOUNDS)){
+    let el = document.getElementById(id);
+    let raw = el ? parseFloat(el.value) : NaN;
+    let clean = Number.isFinite(raw) ? Math.max(min, Math.min(max, raw)) : fallback;
+    if(isInt) clean = Math.round(clean);
+    vals[id] = clean;
+    if(writeBack && el) el.value = clean;
+  }
+  return vals;
 }
 
 function recommend(){
-  if(!legs.length){ alert("请先添加航段！"); return; }
-  let longest = Math.max(...legs.map(l => distance(l.dep, l.arr)));
-  let reqPax = Math.max(0, parseInt(document.getElementById("pax").value) || 0);
+  if(!legs.length){ alert(fmt("noLegs")); return; }
+  let p = sanitizeNumericInputs(true);
+  // RFS 机型可飞性以实际路径长度比较；燃油/ETA 的绕飞系数不应把游戏可飞航线误判为超航程。
+  let requiredRange = Math.max(...legs.map(l => waypointDistance(l)));
+  let reqPax = p.pax;
   let choices = AIRCRAFT
-    .filter(a => a.range >= longest * 1.08 && (reqPax === 0 ? a.pax === 0 : a.pax >= reqPax))
+    .filter(a => a.range >= requiredRange && (reqPax === 0 ? a.pax === 0 : a.pax >= reqPax))
     .sort((a, b) => a.burn - b.burn);
   if(!choices.length && reqPax === 0){
     choices = AIRCRAFT
-      .filter(a => a.range >= longest * 1.08)
+      .filter(a => a.range >= requiredRange)
       .sort((a, b) => a.burn - b.burn);
   }
 
@@ -1297,109 +1995,224 @@ function recommend(){
     document.getElementById("aircraft").value = best.model;
     showAircraft(true);
     saveDraft();
-    let capText = best.pax > 0 ? `核载 ${best.pax} 人` : "全货机";
-    alert(`已为您匹配最经济执飞机型：\n${best.maker} ${best.model}\n最大航程 ${best.range} NM | ${capText} | 参考油耗 ${best.burn} kg/h`);
+    let capText = best.pax > 0 ? fmt("capacity", best.pax) : fmt("freighter");
+    alert(fmt("recommendMatch", best.maker, best.model, best.range, capText, best.burn));
   } else {
-    alert(`未找到同时满足单段 ${Math.round(longest)} NM 航程及 ${reqPax} 名乘客的机型，请减少乘客或增加经停航段。`);
+    alert(fmt("recommendNone", Math.round(requiredRange), reqPax));
   }
 }
 
-function clampNum(id, min, max, fallback){
-  let v = parseFloat(document.getElementById(id).value);
-  if(!Number.isFinite(v)) return fallback;
-  return Math.max(min, Math.min(max, v));
+function waypointDistance(leg){let pts=[leg.dep,...(leg.waypoints||[]),leg.arr];let d=0;for(let i=1;i<pts.length;i++)d+=distance(pts[i-1],pts[i]);return d}
+function alignRvsmAltitude(){if(!legs.length)return;legs.forEach(l=>{let h=initialBearing(l.dep,l.arr),east=h<180,fl=Math.round((Number(l.cruiseAlt)||Number(document.getElementById("cruiseAlt").value))/100);l.cruiseAlt=(east?(fl%2?fl:fl+1):(fl%2?fl+1:fl))*100});document.getElementById("cruiseAlt").value=legs[0].cruiseAlt;saveDraft();if(outputState==="plan")calculate(true);renderLegs();alert("已逐航段按航向调整 RVSM 奇偶高度层；仅用于模拟参考。")}
+function appendReturnLeg(){if(!legs.length){alert(fmt("noLegs"));return}let last=legs[legs.length-1];legs.push({dep:last.arr,arr:last.dep,cruiseAlt:last.cruiseAlt,waypoints:[]});onRouteChanged()}
+function toggleWaypointMode(){waypointMode=!waypointMode;alert(waypointMode?"航路点模式已开启：点击地图添加到最后一个航段。":"航路点模式已关闭。")}
+function addWaypointToLeg(i,lat,lon){if(!legs[i])return;let a={lat:Number(lat),lon:Number(lon)};if(!Number.isFinite(a.lat)||!Number.isFinite(a.lon)||Math.abs(a.lat)>90||Math.abs(a.lon)>180){alert("坐标无效");return}a.ident=`WPT${(legs[i].waypoints||[]).length+1}`;legs[i].waypoints ||= [];legs[i].waypoints.push(a);onRouteChanged()}
+let waypointMode=false;
+function resolveAirportCode(code){let q=normalizeText(code).toUpperCase();return airports.find(a=>a.ident===q||a.iata===q)||null}
+async function fetchSelectedMetar(which){let a=which==="dep"?legs[0]?.dep:legs[legs.length-1]?.arr;if(!a){alert("请先设置航段");return}let box=document.getElementById(which==="dep"?"metarDepOutput":"metarArrOutput")||document.getElementById("weatherOutput");box.textContent=`正在查询 ${a.ident} METAR…`;try{let r=await fetch(`https://aviationweather.gov/api/data/metar?ids=${encodeURIComponent(a.ident)}&format=json`);if(!r.ok)throw Error("METAR 接口暂不可用");let d=await r.json();if(!d.length)throw Error("未返回 METAR");let m=d[0];box.textContent=`${a.ident} | ${m.rawOb||"METAR 数据"} | QNH ${Number.isFinite(Number(m.altim))?Math.round(Number(m.altim)*33.8639):"—"} hPa | 风 ${m.wdir??"VRB"}/${m.wspd??"—"} kt | 温度 ${m.temp??"—"}°C | 能见度 ${m.visib??"—"} mi | 更新时间 ${m.reportTime??""}`;}catch(e){box.textContent=`METAR 查询失败：${e.message}。该机场/网络可能不可用。`}}
+async function fetchRouteWind(){if(!legs.length){alert(fmt("noLegs"));return}let first=legs[0].dep,last=legs[legs.length-1].arr,mid={lat:(first.lat+last.lat)/2,lon:(first.lon+last.lon)/2};let fl=Math.round(Number(document.getElementById("cruiseAlt").value)/1000);let level=fl>=39?250:fl>=33?300:fl>=25?400:500;let box=document.getElementById("weatherOutput");box.textContent=`正在查询 ${level} hPa 高空风…`;try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${mid.lat}&longitude=${mid.lon}&hourly=wind_speed_${level}hPa,wind_direction_${level}hPa&forecast_days=1`;let r=await fetch(u);if(!r.ok)throw Error("风场接口不可用");let j=await r.json(),sp=j.hourly?.[`wind_speed_${level}hPa`]?.[0],dir=j.hourly?.[`wind_direction_${level}hPa`]?.[0];if(!Number.isFinite(sp)||!Number.isFinite(dir))throw Error("接口未提供该高度层风场");let hdg=initialBearing(first,last),rel=(dir-hdg)*Math.PI/180,component=-sp*Math.cos(rel)*0.539957;document.getElementById("wind").value=Math.round(component);saveDraft();box.textContent=`估算航段风分量：${Math.round(component)} kt（顺风为正）| ${level} hPa 风 ${Math.round(dir)}°/${Math.round(sp)} km/h。近似值仅用于模拟。`;}catch(e){box.textContent=`高空风查询失败：${e.message}`}}
+function saveFavorite(){if(!legs.length){alert(fmt("noLegs"));return}let a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]");a.unshift({name:legs.map(l=>l.dep.ident+"-"+l.arr.ident).join(" / "),legs:JSON.parse(JSON.stringify(legs)),time:Date.now()});localStorage.setItem("rfs_favorites_v1",JSON.stringify(a.slice(0,30)));renderFavorites();alert("已收藏到本机")}
+function renderFavorites(){let box=document.getElementById("favoriteList");if(!box)return;let a=[];try{a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]")}catch(e){};box.innerHTML=a.map((x,i)=>`<button class="secondary" style="margin:3px" onclick="loadFavorite(${i})">${escXML(x.name)}</button>`).join("")||"暂无收藏"}
+function loadFavorite(i){let a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]");if(a[i]){legs=a[i].legs.map(l=>({dep:enrichAirport(l.dep),arr:enrichAirport(l.arr),cruiseAlt:l.cruiseAlt,waypoints:l.waypoints||[]}));onRouteChanged()}}
+function showHistory(){let h=[];try{h=JSON.parse(localStorage.getItem("rfs_history_v1")||"[]")}catch(e){};alert(h.length?"最近航线：\n"+h.slice(0,10).join("\n"):"暂无航线历史")}
+function rememberRoute(){if(!legs.length)return;let h=[];try{h=JSON.parse(localStorage.getItem("rfs_history_v1")||"[]")}catch(e){};h.unshift(legs.map(l=>l.dep.ident+"-"+l.arr.ident).join(" / "));localStorage.setItem("rfs_history_v1",JSON.stringify([...new Set(h)].slice(0,20)))}
+function exportDispatchCard(){
+  if(!calculate(false)) return;
+  const cardFileName=`${safeFileToken(legs[0].dep.ident,"DEP")}-${safeFileToken(legs[legs.length-1].arr.ident,"ARR")}.png`;
+  const ac=selectedAircraft(), p=sanitizeNumericInputs(true), W=1600, rowH=64;
+  const H=690+Math.max(1,legs.length)*rowH+94;
+  const c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x=c.getContext("2d"); if(!x){alert("无法创建签派卡画布");return}
+  const C={bg:"#08121e",panel:"#111f2e",panel2:"#15283a",line:"#2a4054",text:"#edf5fb",muted:"#9eb4c8",blue:"#43b8ff",gold:"#ffc45e",green:"#47d9a0",red:"#ff7777"};
+  const font="'Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif";
+  const round=(xx,yy,ww,hh,rr,fill,stroke)=>{x.beginPath();x.roundRect(xx,yy,ww,hh,rr);x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=1.5;x.stroke()}};
+  const text=(t,xx,yy,size=22,color=C.text,weight=500,align="left")=>{x.font=`${weight} ${size}px ${font}`;x.fillStyle=color;x.textAlign=align;x.textBaseline="middle";x.fillText(String(t),xx,yy)};
+  const wrap=(value,xx,yy,maxW,lineH,size=19,color=C.text,weight=500,maxLines=3)=>{
+    x.font=`${weight} ${size}px ${font}`;x.fillStyle=color;x.textAlign="left";x.textBaseline="top";
+    const words=Array.from(String(value));let lines=[],line="";
+    for(const ch of words){if(line && x.measureText(line+ch).width>maxW){lines.push(line);line=ch}else line+=ch}
+    if(line)lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(last&&x.measureText(last+"…").width>maxW)last=last.slice(0,-1);lines[maxLines-1]=last+"…"}
+    lines.forEach((l,i)=>x.fillText(l,xx,yy+i*lineH));return lines.length*lineH;
+  };
+  // Background and subtle, full-card watermark. Draw it first so it never obscures information.
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#08121e");bg.addColorStop(.55,"#10263a");bg.addColorStop(1,"#0a1725");x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);x.globalAlpha=.055;x.fillStyle="#d5eaff";x.font=`800 72px ${font}`;x.textAlign="center";x.textBaseline="middle";
+  for(let yy=-H;yy<=H;yy+=210)for(let xx=-W;xx<=W;xx+=720)x.fillText("SIMULATION ONLY · RFS V4.0",xx,yy);
+  x.restore();x.globalAlpha=1;
+  // Header
+  x.fillStyle=C.blue;x.fillRect(0,0,W,8);
+  text("RFS  /  FLIGHT RELEASE",56,48,19,C.blue,750);
+  text("V4.0 PREMIUM",W-56,48,17,C.muted,700,"right");
+  const callsign=(normalizeText(document.getElementById("callsign").value)||"CES126").toUpperCase();
+  const routeName=legs.map(l=>`${l.dep.ident} → ${l.arr.ident}`).join("   /   ");
+  text(callsign,56,108,39,C.text,800);
+  wrap(routeName,56,143,990,36,24,C.muted,600,2);
+  round(W-300,86,244,46,23,"#123c37","#267b68");text("SIMULATION ONLY",W-178,109,16,C.green,800,"center");
+  // Build exact numeric summary using same assumptions as OFP.
+  const gs=Math.max(40,p.cruiseSpeed+p.wind), payload=p.pax*85+p.cargo;
+  const burn=ac.burn*(1+(payload/10000)*.025)*(1+p.burnAdj/100);
+  const factor=1+p.detour/100, legsData=legs.map((l,i)=>{
+    const raw=waypointDistance(l), dist=raw*factor, mins=Math.round(dist/gs*60);
+    const alternate=resolveAirportCode(document.getElementById("alternateInput").value.trim());
+    const reserve=alternate&&i===legs.length-1?distance(l.arr,alternate)/gs*burn:burn*(p.reserveMins/60);
+    const fuel=Math.round((dist/gs)*burn*(1+p.extraReserve/100)+reserve);
+    return {i,dep:l.dep.ident,arr:l.arr.ident,dist,mins,fuel,fl:Math.round((Number(l.cruiseAlt)||p.cruiseAlt)/100)};
+  });
+  const totalDist=legsData.reduce((a,b)=>a+b.dist,0),totalMins=legsData.reduce((a,b)=>a+b.mins,0),totalFuel=legsData.reduce((a,b)=>a+b.fuel,0),maxFuel=Math.max(...legsData.map(a=>a.fuel));
+  const h=Math.floor(totalMins/60),m=totalMins%60;
+  // Aircraft summary and KPI cards
+  const left=56, bodyY=218, bodyW=890, gap=16, cardW=(bodyW-gap)/2, cardH=104;
+  round(left,bodyY,bodyW,76,14,C.panel,C.line);
+  text("AIRCRAFT",left+22,bodyY+25,14,C.muted,700);
+  wrap(`${ac.maker} · ${ac.model}`,left+22,bodyY+41,bodyW-44,25,24,C.text,750,1);
+  const kpis=[
+    ["PLANNED DISTANCE",`${Math.round(totalDist).toLocaleString()} NM`,`${Math.round(totalDist*NM_TO_KM).toLocaleString()} km · detour ${p.detour}%`],
+    ["ESTIMATED TIME",`${h} h ${String(m).padStart(2,"0")} min`,`${legs.length} leg${legs.length===1?"":"s"} · GS ${Math.round(gs)} kt`],
+    ["BLOCK FUEL · MAX LEG",`${maxFuel.toLocaleString()} kg`,`${Math.round(maxFuel*KG_TO_LBS).toLocaleString()} lbs · all legs ${totalFuel.toLocaleString()} kg`],
+    ["CRUISE / PAYLOAD",`FL${Math.round(p.cruiseAlt/100)}`,`${p.pax} pax · ${p.cargo.toLocaleString()} kg cargo`]
+  ];
+  kpis.forEach((k,i)=>{let xx=left+(i%2)*(cardW+gap),yy=bodyY+92+Math.floor(i/2)*(cardH+12);round(xx,yy,cardW,cardH,13,C.panel,C.line);text(k[0],xx+18,yy+23,13,C.muted,700);text(k[1],xx+18,yy+54,25,i===2?C.gold:C.text,750);wrap(k[2],xx+18,yy+75,cardW-36,17,14,C.muted,500,1)});
+  // Route map panel, with sampled great-circle segments and waypoint support.
+  const mapX=978,mapY=bodyY,mapW=566,mapH=326;round(mapX,mapY,mapW,mapH,16,"#0b1b29",C.line);
+  text("ROUTE OVERVIEW",mapX+22,mapY+27,14,C.muted,700);
+  let geo=[],rawLon=null;
+  legs.forEach((l,li)=>{const nodes=[l.dep,...(l.waypoints||[]),l.arr];for(let si=1;si<nodes.length;si++){
+    const seg=interpolateGreatCircle(nodes[si-1].lat,nodes[si-1].lon,nodes[si].lat,nodes[si].lon,36);
+    seg.forEach((pt,j)=>{if(li&&si===1&&j===0)return;let lon=pt[1];if(rawLon!==null){while(lon-rawLon>180)lon-=360;while(lon-rawLon < -180)lon+=360;}rawLon=lon;geo.push({lat:pt[0],lon})});
+  }});
+  if(geo.length>1){let minLat=Math.min(...geo.map(a=>a.lat)),maxLat=Math.max(...geo.map(a=>a.lat)),minLon=Math.min(...geo.map(a=>a.lon)),maxLon=Math.max(...geo.map(a=>a.lon));let padX=55,padY=60,innerW=mapW-2*padX,innerH=mapH-2*padY;let spanLon=Math.max(.1,maxLon-minLon),spanLat=Math.max(.1,maxLat-minLat),scale=Math.min(innerW/spanLon,innerH/spanLat);let usedW=spanLon*scale,usedH=spanLat*scale,ox=mapX+(mapW-usedW)/2,oy=mapY+padY+(innerH-usedH)/2;const pos=q=>[ox+(q.lon-minLon)*scale,oy+(maxLat-q.lat)*scale];
+    x.save();x.beginPath();x.rect(mapX+12,mapY+48,mapW-24,mapH-60);x.clip();
+    x.strokeStyle="#43b8ff";x.lineWidth=4;x.lineJoin="round";x.lineCap="round";x.shadowColor="#2baeff";x.shadowBlur=12;x.beginPath();geo.forEach((q,i)=>{let [px,py]=pos(q);if(!i)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke();x.shadowBlur=0;
+    const endpoints=[legs[0].dep,...legs.map(l=>l.arr)];let prev=null;endpoints.forEach((a,i)=>{let lon=a.lon;if(prev!==null){while(lon-prev>180)lon-=360;while(lon-prev< -180)lon+=360}prev=lon;let [px,py]=pos({lat:a.lat,lon});x.beginPath();x.fillStyle=i===0?C.green:C.gold;x.arc(px,py,7,0,Math.PI*2);x.fill();let label=a.ident,align=px>mapX+mapW-105?"right":"left";text(label,px+(align==="left"?12:-12),py-13,14,C.text,700,align)});
+    x.restore();
+  }else{text("Add route legs to preview",mapX+mapW/2,mapY+mapH/2,16,C.muted,500,"center")}
+  // Leg table with one non-overlapping row per flight segment.
+  const tableY=bodyY+92+2*(cardH+12)+13, tableX=56, tableW=W-112;
+  text("LEG BREAKDOWN",tableX,tableY,15,C.blue,750);
+  const headerY=tableY+28;round(tableX,headerY,tableW,40,9,"#183047");
+  text("LEG / ROUTE",tableX+18,headerY+20,13,C.muted,700);
+  text("DISTANCE",tableX+720,headerY+20,13,C.muted,700,"right");
+  text("EET",tableX+930,headerY+20,13,C.muted,700,"right");
+  text("BLOCK FUEL",tableX+1185,headerY+20,13,C.muted,700,"right");
+  text("CRZ",tableX+tableW-18,headerY+20,13,C.muted,700,"right");
+  legsData.forEach((d,i)=>{let yy=headerY+48+i*rowH;round(tableX,yy,tableW,rowH-7,10,i%2?"#0e1b29":"#122235");text(String(i+1).padStart(2,"0"),tableX+18,yy+27,15,C.blue,800);text(`${d.dep}  →  ${d.arr}`,tableX+64,yy+27,20,C.text,700);text(`${Math.round(d.dist).toLocaleString()} NM`,tableX+720,yy+27,17,C.text,600,"right");text(`${Math.floor(d.mins/60)}h ${String(d.mins%60).padStart(2,"0")}m`,tableX+930,yy+27,17,C.text,600,"right");text(`${d.fuel.toLocaleString()} kg`,tableX+1185,yy+27,17,C.gold,700,"right");text(`FL${d.fl}`,tableX+tableW-18,yy+27,16,C.muted,650,"right")});
+  // Separate reserved footer: watermark is behind; legal notice is never laid over a data row.
+  const footerY=H-78;x.fillStyle="#07101a";x.fillRect(0,footerY,W,H-footerY);x.fillStyle=C.line;x.fillRect(56,footerY,W-112,1);
+  text("SIMULATION DISCLAIMER",56,footerY+23,12,C.gold,800);
+  wrap("仅供 RFS 飞行模拟、娱乐与学习参考。严禁用于真实飞行、导航、签派或任何现实航空决策；性能与油量均为近似估算。",56,footerY+39,W-112,18,14,C.muted,500,2);
+  const done=blob=>{if(blob)triggerDownload(blob,cardFileName);else alert("签派卡导出失败，请尝试更新浏览器")};
+  if(c.toBlob)c.toBlob(done,"image/png");else{try{let u=c.toDataURL("image/png"),a=document.createElement("a");a.href=u;a.download=cardFileName;a.click()}catch(e){alert("签派卡导出失败："+e.message)}}
 }
+let importedKmlPoints=[];
+function importKML(event){let f=event.target.files?.[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let doc=new DOMParser().parseFromString(rd.result,"application/xml");if(doc.querySelector("parsererror"))throw Error("KML 解析错误");let cs=[...doc.querySelectorAll("LineString coordinates")].flatMap(n=>n.textContent.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1])).map(v=>({lat:v[1],lon:v[0]})));if(cs.length<2)throw Error("找不到有效 LineString 坐标");let nm=0;for(let i=1;i<cs.length;i++)nm+=distance(cs[i-1],cs[i]);let ac=selectedAircraft(),fuel=Math.round((nm/Number(document.getElementById("cruiseSpeed").value))*ac.burn);importedKmlPoints=cs;if(importedKmlLayer&&map)map.removeLayer(importedKmlLayer);if(map){importedKmlLayer=L.polyline(cs.map(p=>[p.lat,p.lon]),{color:"#ffb84a",weight:5,dashArray:"4 7"}).addTo(map);map.fitBounds(importedKmlLayer.getBounds())}else resizeCanvas();document.getElementById("weatherOutput").textContent=`导入 KML 预览：${cs.length} 点 · ${Math.round(nm)} NM · 粗估巡航油量 ${fuel.toLocaleString()} kg（不含备份油/风/爬降）`;alert("KML 航迹已解析并预览；估算值仅供模拟。")}catch(e){alert("KML 导入失败："+e.message)}event.target.value=""};rd.readAsText(f)}
+let importedKmlLayer=null;
 
 function calculate(silent = false){
   if(!legs.length){
-    if(!silent) alert("请先添加航段！");
+    if(!silent) alert(fmt("noLegs"));
     return false;
   }
-  saveDraft();
   let ac = selectedAircraft();
-  let callsign = (normalizeText(document.getElementById("callsign").value) || "CES126").toUpperCase();
-  let pax = Math.round(clampNum("pax", 0, 1000, 0));
-  let cargoKg = clampNum("cargo", 0, 300000, 0);
-  let cargoLbs = Math.round(cargoKg * KG_TO_LBS);
-  let altFt = Math.round(clampNum("cruiseAlt", 1000, 65000, ac.alt));
-  let altM = Math.round(altFt * FT_TO_M);
-  let spdKt = clampNum("cruiseSpeed", 80, 1500, ac.speed);
-  let windKt = clampNum("wind", -250, 250, 0);
-  let detourPct = clampNum("detour", 0, 100, 5);
-  let burnAdjPct = clampNum("burnAdj", -50, 100, 0);
-  let extraPct = clampNum("extraReserve", 0, 50, 5);
-  let reserveMins = clampNum("reserveMins", 0, 180, 45);
+  let p = sanitizeNumericInputs(true);
+  saveDraft();
 
-  let gsKt = Math.max(80, spdKt + windKt);
+  let callsign = (normalizeText(document.getElementById("callsign").value) || "CES126").toUpperCase();
+  let pax = p.pax;
+  let cargoKg = p.cargo;
+  let cargoLbs = Math.round(cargoKg * KG_TO_LBS);
+  let altFt = p.cruiseAlt;
+  let altM = Math.round(altFt * FT_TO_M);
+  let spdKt = p.cruiseSpeed;
+  let windKt = p.wind;
+  let detourPct = p.detour;
+  let burnAdjPct = p.burnAdj;
+  let extraPct = p.extraReserve;
+  let reserveMins = p.reserveMins;
+
+  let gsKt = Math.max(40, spdKt + windKt);
   let gsKmh = Math.round(gsKt * NM_TO_KM);
   let payloadKg = pax * 85 + cargoKg;
   let payloadLbs = Math.round(payloadKg * KG_TO_LBS);
   let loadFactor = 1 + (payloadKg / 10000) * 0.025;
   let effectiveBurnKg = ac.burn * loadFactor * (1 + burnAdjPct / 100);
   let effectiveBurnLbs = Math.round(effectiveBurnKg * KG_TO_LBS);
+  let alternateCode=document.getElementById("alternateInput").value.trim();
+  let alternateAirport=alternateCode?resolveAirportCode(alternateCode):null;
+  let alternateFuelKg=alternateAirport?distance(legs[legs.length-1].arr,alternateAirport)/gsKt*effectiveBurnKg:null;
   let fixedReserveFuelKg = effectiveBurnKg * (reserveMins / 60);
 
-  let totalDistNm = 0, totalHours = 0, maxLegFuelKg = 0, maxLegDistNm = 0;
+  let totalDistNm = 0, totalHours = 0, maxLegFuelKg = 0, maxLegDistNm = 0, maxLegPathNm = 0;
   let legDetails = [];
 
   legs.forEach((l, i) => {
-    let rawDistNm = distance(l.dep, l.arr);
+    let rawDistNm = waypointDistance(l);
+    let legAltFt=Number(l.cruiseAlt)||altFt;
     let planDistNm = rawDistNm * (1 + detourPct / 100);
     let planDistKm = Math.round(planDistNm * NM_TO_KM);
     let legHours = planDistNm / gsKt;
     let tripFuelKg = legHours * effectiveBurnKg;
-    let legBlockFuelKg = Math.round(tripFuelKg * (1 + extraPct / 100) + fixedReserveFuelKg);
+    let reserveForLeg = alternateFuelKg!==null && i===legs.length-1 ? alternateFuelKg : effectiveBurnKg*(reserveMins/60);
+    let legBlockFuelKg = Math.round(tripFuelKg * (1 + extraPct / 100) + reserveForLeg);
     let legBlockFuelLbs = Math.round(legBlockFuelKg * KG_TO_LBS);
-    let brg = Math.round(initialBearing(l.dep, l.arr)).toString().padStart(3, "0");
+    let brg = formatHeading(initialBearing(l.dep, l.arr));
 
     totalDistNm += planDistNm;
     totalHours += legHours;
     if(planDistNm > maxLegDistNm) maxLegDistNm = planDistNm;
+    if(rawDistNm > maxLegPathNm) maxLegPathNm = rawDistNm;
     if(legBlockFuelKg > maxLegFuelKg) maxLegFuelKg = legBlockFuelKg;
 
-    let h = Math.floor(legHours), m = Math.round((legHours - h) * 60);
+    let legTotalMins = Math.round(legHours * 60);
+    let h = Math.floor(legTotalMins / 60), m = legTotalMins % 60;
     legDetails.push(
-      `航段 ${i+1}: ${l.dep.ident} -> ${l.arr.ident} | 航向 ${brg}° | 耗时 ${h}h${m}m\n` +
-      `   距离: ${Math.round(planDistNm)} NM (${planDistKm} km) | 油量: ${legBlockFuelKg.toLocaleString()} kg (${legBlockFuelLbs.toLocaleString()} lbs)`
+      fmt("legLine", i + 1, l.dep.ident, l.arr.ident, brg, h, m) + "\n" +
+      fmt("legDistanceFuel", Math.round(planDistNm), planDistKm, legBlockFuelKg.toLocaleString(), legBlockFuelLbs.toLocaleString()) + ` | FL${Math.round(legAltFt/100)}`
     );
   });
 
   let totalDistKm = Math.round(totalDistNm * NM_TO_KM);
-  let totalH = Math.floor(totalHours), totalM = Math.round((totalHours - totalH) * 60);
+  let totalMins = Math.round(totalHours * 60);
+  let totalH = Math.floor(totalMins / 60), totalM = totalMins % 60;
   let maxLegFuelLbs = Math.round(maxLegFuelKg * KG_TO_LBS);
   let maxTankLbs = Math.round(ac.fuel * KG_TO_LBS);
 
   let warnings = [];
-  if(legs.length > 5) warnings.push(`⚠️ RFS提示：当前共 ${legs.length} 个航段，RFS 游戏单次计划最多支持 5 段！`);
-  if(maxLegDistNm > ac.range) warnings.push(`⚠️ 超航程警告：最长航段 (${Math.round(maxLegDistNm)} NM) 超出机型最大航程 (${ac.range} NM)！`);
-  if(maxLegFuelKg > ac.fuel) warnings.push(`⚠️ 超油箱警告：单段所需燃油 (${maxLegFuelKg.toLocaleString()} kg) 超出油箱上限 (${ac.fuel.toLocaleString()} kg)！`);
-  if(pax > ac.pax) warnings.push(`⚠️ 超座警告：乘客数 (${pax}) 超过核定座位数 (${ac.pax})！`);
+  if(legs.length > 5) warnings.push(fmt("warnLegs", legs.length));
+  if(maxLegPathNm > ac.range) warnings.push(fmt("warnRange", Math.round(maxLegPathNm), ac.range));
+  if(maxLegFuelKg > ac.fuel) warnings.push(fmt("warnFuel", maxLegFuelKg.toLocaleString(), ac.fuel.toLocaleString()));
+  if(pax > ac.pax) warnings.push(fmt("warnSeats", pax, ac.pax));
 
   let lines = [];
-  lines.push(`RFS 模拟飞行放行单 (OFP) · 呼号: ${callsign}`);
+  lines.push(fmt("planTitle", callsign));
   lines.push("==============================================");
-  lines.push(`执飞机型: ${ac.maker} ${ac.model}`);
-  lines.push(`巡航高度: FL${Math.round(altFt/100)} (${altFt.toLocaleString()} ft / ${altM.toLocaleString()} m)`);
-  lines.push(`预计地速: ${Math.round(gsKt)} kt (${gsKmh} km/h)`);
-  lines.push(`乘客人数: ${pax} 人 | 货物: ${cargoKg.toLocaleString()} kg (${cargoLbs.toLocaleString()} lbs)`);
-  lines.push(`商业总载重: ${payloadKg.toLocaleString()} kg (${payloadLbs.toLocaleString()} lbs)`);
-  lines.push(`累计总航程: ${Math.round(totalDistNm).toLocaleString()} NM (${totalDistKm.toLocaleString()} km, 含绕飞 ${detourPct}%)`);
-  lines.push(`累计飞行时间 (EET): ${totalH}小时 ${totalM}分钟`);
-  lines.push(`小时耗油率: ${Math.round(effectiveBurnKg).toLocaleString()} kg/h (${effectiveBurnLbs.toLocaleString()} lbs/h)`);
+  lines.push(fmt("aircraftLine", ac.maker, ac.model));
+  lines.push(fmt("altLine", Math.round(altFt / 100), altFt.toLocaleString(), altM.toLocaleString()));
+  lines.push(fmt("gsLine", Math.round(gsKt), gsKmh));
+  lines.push(fmt("paxCargo", pax, cargoKg.toLocaleString(), cargoLbs.toLocaleString()));
+  lines.push(fmt("payload", payloadKg.toLocaleString(), payloadLbs.toLocaleString()));
+  lines.push(fmt("totalDistance", Math.round(totalDistNm).toLocaleString(), totalDistKm.toLocaleString(), detourPct));
+  lines.push(`机型航程适配按实际路径 ${Math.round(maxLegPathNm).toLocaleString()} NM 与参考航程 ${ac.range.toLocaleString()} NM 对比；绕飞 ${detourPct}% 仅用于计划距离/燃油估算，不参与 RFS 机型适配判定。`);
+  lines.push(fmt("timeLine", totalH, totalM));
+  lines.push(fmt("burnLine", Math.round(effectiveBurnKg).toLocaleString(), effectiveBurnLbs.toLocaleString()));
   lines.push(legs.length > 1
-    ? `最大单段起飞油量: ${maxLegFuelKg.toLocaleString()} kg (${maxLegFuelLbs.toLocaleString()} lbs)`
-    : `建议起飞总油量: ${maxLegFuelKg.toLocaleString()} kg (${maxLegFuelLbs.toLocaleString()} lbs)`);
-  lines.push(`机型油箱上限: ${ac.fuel.toLocaleString()} kg (${maxTankLbs.toLocaleString()} lbs)`);
+    ? fmt("blockFuel", maxLegFuelKg.toLocaleString(), maxLegFuelLbs.toLocaleString())
+    : fmt("suggestFuel", maxLegFuelKg.toLocaleString(), maxLegFuelLbs.toLocaleString()));
+  lines.push(fmt("tankLine", ac.fuel.toLocaleString(), maxTankLbs.toLocaleString()));
   if(warnings.length){
     lines.push("----------------------------------------------");
     warnings.forEach(w => lines.push(w));
   }
   lines.push("----------------------------------------------");
   lines.push(...legDetails);
+  let descentRate=Math.max(300,Number(document.getElementById("descentRate").value)||1800),climbRate=Math.max(300,Number(document.getElementById("climbRate").value)||2000);
+  legs.forEach((l,i)=>{let hdg=initialBearing(l.dep,l.arr),east=hdg<180,segAlt=Number(l.cruiseAlt)||altFt,fl=Math.round(segAlt/100),parity=east?1:0,correctFl=east?(fl%2?fl:fl+1):(fl%2?fl+1:fl);lines.push(`航段 ${i+1} RVSM：航向 ${formatHeading(hdg)}° ${east?"东向/奇数层":"西向/偶数层"}；当前 FL${fl} ${fl%2===parity?"符合":"不符合"}，建议 FL${correctFl}`);let tod=Math.max(segAlt/1000*3,segAlt/descentRate*gsKt/60)+10,toc=segAlt/climbRate*gsKt/60;lines.push(`航段 ${i+1} TOD：距目的地约 ${Math.round(tod)} NM 开始下降（3:1 法则+10 NM 减速余量）`);lines.push(`航段 ${i+1} TOC：预计起飞后约 ${Math.round(toc)} NM 到达巡航高度（估算）`)});
+  let altCode=document.getElementById("alternateInput").value.trim(), altAirport=resolveAirportCode(altCode);
+  if(altAirport){let dest=legs[legs.length-1].arr, nm=distance(dest,altAirport);lines.push(`备降 ${altAirport.ident}：${Math.round(nm)} NM · 备降油 ${Math.round(nm/gsKt*effectiveBurnKg).toLocaleString()} kg（已替代固定 ${reserveMins} 分钟备降估算）`)} else if(altCode) lines.push(`备降机场 ${altCode} 未在已载入机场库中识别，仍按 ${reserveMins} 分钟保底油估算`);
   lines.push("----------------------------------------------");
-  lines.push("免责声明: 本放行单仅供 RFS 模拟飞行娱乐参考，严禁用于真实航空运行。");
+  lines.push(fmt("disclaimerPlan"));
 
   planText = lines.join("\n");
+  outputState = "plan";
   document.getElementById("output").textContent = planText;
   return true;
 }
@@ -1418,42 +2231,61 @@ function triggerDownload(blob, fileName){
   }, 1500);
 }
 
-// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（仅首尾机场 25NM 自动留白，中间经停完整保留，高度写标准米）
+// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（首尾精确停在 28 NM 终端区边界，中间经停完整保留，高度写标准米）
 function exportKML(){
-  if(!legs.length){ alert("请先添加航段！"); return; }
+  if(!legs.length){ alert(fmt("noLegs")); return; }
+  let p = sanitizeNumericInputs(true);
   let firstDep = safeFileToken(legs[0].dep.ident, "DEP");
   let lastArr = safeFileToken(legs[legs.length - 1].arr.ident, "ARR");
   let callsign = (normalizeText(document.getElementById("callsign").value) || "CES126").toUpperCase();
-  let altFt = clampNum("cruiseAlt", 1000, 65000, 39000);
-  let altMeters = Math.round(altFt * FT_TO_M);
+  let altMeters = Math.round(p.cruiseAlt * FT_TO_M);
   let fileName = `${firstDep}-${lastArr}.kml`;
+  const BOUNDARY_NM = 28;
 
   let coordLines = [];
   legs.forEach((l, idx) => {
     let isFirstLeg = (idx === 0);
     let isLastLeg  = (idx === legs.length - 1);
-    let legDist = distance(l.dep, l.arr);
-    let sampleCount = Math.max(20, Math.min(60, Math.round(legDist / 120)));
-    let pts = interpolateGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, sampleCount);
+    let legDist = waypointDistance(l);
+    let sampleCount = legDist <= 55 ? 4 : Math.max(20, Math.min(60, Math.round(legDist / 120)));
+    let routeNodes=[l.dep,...(l.waypoints||[]),l.arr];
+    let pts=[];
+    for(let si=1;si<routeNodes.length;si++){let seg=interpolateGreatCircle(routeNodes[si-1].lat,routeNodes[si-1].lon,routeNodes[si].lat,routeNodes[si].lon,Math.max(4,Math.round(sampleCount/(routeNodes.length-1))));pts.push(...(si>1?seg.slice(1):seg))}
 
-    let filtered = pts.filter((p, i) => {
-      if(!isFirstLeg && i === 0) return false; // 避免与上一段终点（经停机场）重复
-      if(legDist <= 60){
+    let filtered = pts.filter((pt, i) => {
+      if(!isFirstLeg && i === 0) return false;
+      if(legDist <= 55){
         if(isFirstLeg && i === 0) return false;
         if(isLastLeg && i === pts.length - 1) return false;
-        return true;
+        return i === Math.floor(pts.length / 2) || (!isLastLeg && i === pts.length - 1);
       }
-      let ptObj = {lat: p[0], lon: p[1]};
+      let ptObj = {lat: pt[0], lon: pt[1]};
       if(isFirstLeg && distance(l.dep, ptObj) < 25) return false;
       if(isLastLeg && distance(ptObj, l.arr) < 25) return false;
       return true;
     });
 
+    if(legDist > 55){
+      if(isFirstLeg){
+        let firstPt = filtered[0];
+        if(!firstPt || distance(l.dep, {lat: firstPt[0], lon: firstPt[1]}) > 40){
+          filtered.unshift(pointAlongGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, BOUNDARY_NM / legDist));
+        }
+      }
+      if(isLastLeg){
+        let lastPt = filtered[filtered.length - 1];
+        if(!lastPt || distance({lat: lastPt[0], lon: lastPt[1]}, l.arr) > 40){
+          filtered.push(pointAlongGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, 1 - BOUNDARY_NM / legDist));
+        }
+      }
+    }
+
     if(!filtered.length && pts.length > 2) filtered = [pts[Math.floor(pts.length / 2)]];
     else if(!filtered.length && pts.length) filtered = [pts[0]];
 
-    filtered.forEach(p => {
-      coordLines.push(`${p[1].toFixed(5)},${p[0].toFixed(5)},${altMeters}`);
+    let legAltMeters=Math.round((Number(l.cruiseAlt)||p.cruiseAlt)*FT_TO_M);
+    filtered.forEach(pt => {
+      coordLines.push(`${pt[1].toFixed(5)},${pt[0].toFixed(5)},${legAltMeters}`);
     });
   });
 
@@ -1464,6 +2296,7 @@ function exportKML(){
 <Placemark>
 <name>${escXML(firstDep)} to ${escXML(lastArr)}</name>
 <LineString>
+<altitudeMode>absolute</altitudeMode>
 <coordinates>
 ${coordLines.join("\n")}
 </coordinates>
@@ -1475,11 +2308,30 @@ ${coordLines.join("\n")}
   triggerDownload(new Blob([kml], {type: "application/vnd.google-earth.kml+xml"}), fileName);
 }
 
+function fallbackCopyText(text){
+  let ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  alert(ok ? fmt("copied") : fmt("copyManual"));
+}
+
 function copyPlan(){
   if(!calculate(false)) return;
-  navigator.clipboard?.writeText(planText)
-    .then(() => alert("最新双单位放行单已复制到剪贴板！"))
-    .catch(() => alert("当前浏览器限制自动复制，请长按下方放行单文本框手动全选复制。"));
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(planText)
+      .then(() => alert(fmt("copied")))
+      .catch(() => fallbackCopyText(planText));
+  } else {
+    fallbackCopyText(planText);
+  }
 }
 
 function downloadTXT(){
@@ -1496,7 +2348,8 @@ function getProjectSnapshot(){
     if(el) params[k] = el.value;
   });
   return {
-    version: "3.6",
+    version: "4.0-premium",
+    alternate: document.getElementById("alternateInput").value,
     callsign: document.getElementById("callsign").value,
     aircraftModel: document.getElementById("aircraft").value,
     params,
@@ -1508,9 +2361,36 @@ function applyProjectSnapshot(snap){
   if(!snap) return;
   let legList = Array.isArray(snap) ? snap : snap.legs;
   if(Array.isArray(legList)){
-    legs = legList.map(item => ({dep: enrichAirport(item.dep), arr: enrichAirport(item.arr)}));
+    legs = legList
+      .slice(0, 20)
+      .filter(item => {
+        if(!item || !item.dep || !item.arr) return false;
+        let dLat = item.dep.lat ?? item.dep.latitude_deg;
+        let dLon = item.dep.lon ?? item.dep.longitude_deg;
+        let aLat = item.arr.lat ?? item.arr.latitude_deg;
+        let aLon = item.arr.lon ?? item.arr.longitude_deg;
+        return isValidCoord(dLat) && isValidCoord(dLon) && isValidCoord(aLat) && isValidCoord(aLon);
+      })
+      .map(item => ({dep: enrichAirport(item.dep), arr: enrichAirport(item.arr)}))
+      .filter(l => l.dep.ident && l.arr.ident && l.dep.ident !== l.arr.ident && Math.abs(l.dep.lat) <= 90 && Math.abs(l.arr.lat) <= 90 && Math.abs(l.dep.lon) <= 180 && Math.abs(l.arr.lon) <= 180);
+  }
+  clearTimeout(searchTimers.dep);
+  clearTimeout(searchTimers.arr);
+  document.getElementById("depResults").innerHTML = "";
+  document.getElementById("arrResults").innerHTML = "";
+  if(legs.length){
+    dep = legs[legs.length - 1].arr;
+    arr = null;
+    depInputEl.value = dep.ident;
+    arrInputEl.value = "";
+  } else {
+    dep = null;
+    arr = null;
+    depInputEl.value = "";
+    arrInputEl.value = "";
   }
   if(!Array.isArray(snap)){
+    if(typeof snap.alternate === "string") document.getElementById("alternateInput").value=snap.alternate;
     if(typeof snap.callsign === "string"){
       document.getElementById("callsign").value = normalizeText(snap.callsign).slice(0, 20);
     }
@@ -1518,6 +2398,7 @@ function applyProjectSnapshot(snap){
       document.getElementById("maker").value = "All";
       renderFamilies(false);
       document.getElementById("aircraft").value = snap.aircraftModel;
+      customSelectMarkup("aircraft");
       showAircraft(false);
     }
     if(snap.params && typeof snap.params === "object"){
@@ -1528,6 +2409,7 @@ function applyProjectSnapshot(snap){
           if(el && Number.isFinite(num)) el.value = num;
         }
       });
+      sanitizeNumericInputs(true);
     }
   }
   renderLegs();
@@ -1535,7 +2417,8 @@ function applyProjectSnapshot(snap){
 }
 
 function exportJSON(){
-  if(!legs.length){ alert("当前没有可导出的航段！"); return; }
+  if(!legs.length){ alert(fmt("jsonNoLegs")); return; }
+  sanitizeNumericInputs(true);
   let firstDep = safeFileToken(legs[0].dep.ident, "DEP");
   let lastArr = safeFileToken(legs[legs.length - 1].arr.ident, "ARR");
   triggerDownload(new Blob([JSON.stringify(getProjectSnapshot(), null, 2)], {type: "application/json"}), `${firstDep}-${lastArr}_Plan.json`);
@@ -1549,32 +2432,37 @@ function importJSON(event){
     try{
       let data = JSON.parse(e.target.result);
       let rawLegs = Array.isArray(data) ? data : data?.legs;
-      if(!Array.isArray(rawLegs) || !rawLegs.length) throw new Error("未检测到有效航段数据");
+      if(!Array.isArray(rawLegs) || !rawLegs.length) throw new Error(fmt("jsonNoData"));
+      if(rawLegs.length > 20) throw new Error(fmt("jsonTooMany"));
       rawLegs.forEach(item => {
-        if(!item?.dep || !item?.arr) throw new Error("缺少起降机场字段");
-        if(!isValidCoord(item.dep.lat) || !isValidCoord(item.dep.lon) || !isValidCoord(item.arr.lat) || !isValidCoord(item.arr.lon)){
-          throw new Error("经纬度字段为空或格式非法");
+        if(!item || typeof item !== "object" || !item.dep || !item.arr) throw new Error(fmt("jsonMissing"));
+        let dLat = item.dep.lat ?? item.dep.latitude_deg;
+        let dLon = item.dep.lon ?? item.dep.longitude_deg;
+        let aLat = item.arr.lat ?? item.arr.latitude_deg;
+        let aLon = item.arr.lon ?? item.arr.longitude_deg;
+        if(!isValidCoord(dLat) || !isValidCoord(dLon) || !isValidCoord(aLat) || !isValidCoord(aLon)){
+          throw new Error(fmt("jsonBadCoords"));
         }
         let d = enrichAirport(item.dep), a = enrichAirport(item.arr);
         if(!d.ident || !a.ident || !Number.isFinite(d.lat) || !Number.isFinite(d.lon) || !Number.isFinite(a.lat) || !Number.isFinite(a.lon)){
-          throw new Error("机场代码或坐标非法");
+          throw new Error(fmt("jsonBadAirport"));
         }
-        if(d.ident === a.ident) throw new Error("存在起降机场相同的无效航段");
+        if(d.ident === a.ident) throw new Error(fmt("jsonSame"));
         if(Math.abs(d.lat) > 90 || Math.abs(a.lat) > 90 || Math.abs(d.lon) > 180 || Math.abs(a.lon) > 180){
-          throw new Error("坐标超出经纬度范围");
+          throw new Error(fmt("jsonBounds"));
         }
       });
       applyProjectSnapshot(data);
       saveDraft();
       calculate(true);
-      alert(`成功导入完整工程（共 ${legs.length} 段航线及机型参数）！`);
+      alert(fmt("importDone", legs.length));
     }catch(err){
-      alert("JSON 文件导入失败：" + err.message);
+      alert(fmt("importFail") + err.message);
     }
     event.target.value = "";
   };
   reader.onerror = () => {
-    alert("读取 JSON 文件失败，请检查文件权限或重新选择。");
+    alert(fmt("readFail"));
     event.target.value = "";
   };
   reader.readAsText(file);
@@ -1596,6 +2484,10 @@ function loadDraft(){
 }
 
 initMakers();
+initializeLanguage();
+renderFavorites();
+updateAirportFilterButtons();
+initDisclaimerGate();
 loadLeafletAsync();
 loadDraft();
 loadAirports();
@@ -1606,4 +2498,3 @@ window.addEventListener("load", () => {
 </script>
 </body>
 </html>
-
