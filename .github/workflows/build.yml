@@ -64,7 +64,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish V4.0 Release
+    name: Publish V4.0.6 Release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [web, android, windows]
     runs-on: ubuntu-latest
@@ -89,7 +89,7 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: RFS 航线大师 V4.0 Premium
           body: |
-            RFS 航线大师 V4.0 Premium v4.0.5 维护更新：修复 Android WebView 中 Google 公开卫星瓦片因跨域属性导致的黑屏，并将底图健康检查超时缩短至 3.5 秒；失败时自动切换至 Esri 卫星、Esri 地形、OpenStreetMap 或离线 Canvas。Google 官方 Map Tiles API 需使用者自行配置 API 密钥与会话凭证。仅供 RFS 模拟娱乐参考，严禁用于真实飞行或航空决策。
+            RFS 航线大师 v4.0.6 发布说明：请勿继续使用 v4.0.0 至 v4.0.5 的旧版网页、独立 HTML、Android APK 或 Windows 资源；这些版本存在重大地图渲染兼容性风险，可能在 Android WebView 中造成 Google 卫星瓦片黑屏或地图不可用。v4.0.6 融合稳定旧版 Google 瓦片加载方式与新版 Esri 卫星、Esri 地形、OpenStreetMap、Canvas 离线模式及失败回退逻辑。Google 公开瓦片不等同于官方 Map Tiles API，是否可用仍取决于网络和第三方服务。仅供 RFS 模拟娱乐参考，严禁用于真实飞行或航空决策。
           files: |
             publish/RFS-Route-Master-V4.0-Premium.html
             publish/RFS-Route-Master-V4.0-Premium.apk
