@@ -151,10 +151,10 @@ button:active{transform:scale(.98)}
   <ul>
    <li><b>本程序仅用于 RFS 等飞行模拟游戏、娱乐及航空爱好者学习参考，不构成真实航空运行、训练或签派工具。</b></li>
    <li><b>严禁将本程序及其生成的航线、坐标、性能、燃油、气象或放行数据用于真实飞行、导航、飞行计划或任何现实航空决策。</b>所有结果均可能不准确、不完整或过时。</li>
-   <li><b>本程序不涉及、代表或宣传任何宗教或政治立场</b>；机场、地名及地图数据仅为地理/模拟用途，不表达任何立场。</li>
+   <li><b>本程序不表达任何宗教或政治立场。</b>国旗/地区旗仅用于机场地理识别，不表示对任何地区主权或政治地位的认可、否定或判断。</li>
    <li>你须自行承担模拟用途之外使用本程序的全部风险。若不同意，请勿继续使用。</li>
   </ul>
-  <p>By continuing, you confirm that this tool is for flight simulation and educational entertainment only, never for real-world flight or aviation decisions, and that it does not express religious or political positions. Your acceptance is stored locally on this device.</p>
+  <p>By continuing, you confirm this tool is for flight-simulation entertainment only, never for real-world aviation decisions. Flags and regional symbols identify airport locations only and do not express religious or political positions or judgments about sovereignty or political status. Acceptance is stored locally on this device.</p>
   <div class="gate-actions"><button id="gateAccept" onclick="acceptDisclaimer()">我已阅读并同意，继续使用</button><button id="gateDecline" onclick="declineDisclaimer()">不同意 / 退出</button></div>
  </section>
 </div>
@@ -259,7 +259,8 @@ button:active{transform:scale(.98)}
   <b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>
   1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>
   2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>
-  3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 Esri 所有。
+  3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 Esri 所有。<br>
+  4. 本工具不表达任何宗教或政治立场；国旗/地区旗仅用于地理识别，不代表任何主权或政治地位判断。
  </div>
 </aside>
 
@@ -395,7 +396,8 @@ const T = {
   "tankLine":["机型油箱上限: {0} kg ({1} lbs)","Capacità serbatoio: {0} kg ({1} lbs)","Aircraft tank capacity: {0} kg ({1} lbs)","Aircraft tank capacity: {0} kg ({1} lbs)"],
   "legLine":["航段 {0}: {1} -> {2} | 航向 {3}° | 耗时 {4}h{5}m","Tratta {0}: {1} -> {2} | Rotta {3}° | Durata {4}h{5}m","Leg {0}: {1} -> {2} | Heading {3}° | Time {4}h{5}m","Leg {0}: {1} -> {2} | Heading {3}° | Time {4}h{5}m"],
   "legDistanceFuel":["   距离: {0} NM ({1} km) | 油量: {2} kg ({3} lbs)","   Distanza: {0} NM ({1} km) | Carburante: {2} kg ({3} lbs)","   Distance: {0} NM ({1} km) | Fuel: {2} kg ({3} lbs)","   Distance: {0} NM ({1} km) | Fuel: {2} kg ({3} lbs)"],
-  "disclaimerPlan":["免责声明: 本放行单仅供 RFS 模拟飞行娱乐参考，严禁用于真实航空运行。","Avvertenza: piano solo per la simulazione RFS; vietato l’uso per operazioni aeronautiche reali.","Disclaimer: This plan is for RFS simulation only; never use it for real-world aviation operations.","Disclaimer: This plan is for RFS simulation only; never use it for real-world aviation operations."],
+  "disclaimerPlan":["免责声明：本文件仅供 RFS 模拟飞行娱乐与学习参考，严禁用于真实航空运行、导航或签派决策；旗帜/地区标识仅用于地理识别，不表达任何宗教或政治立场，也不构成主权或政治地位判断。","Avvertenza: questo documento è solo per la simulazione RFS e non va usato per operazioni, navigazione o decisioni aeronautiche reali. Bandiere e simboli regionali servono solo a identificare la posizione e non esprimono posizioni religiose, politiche o sulla sovranità.","Disclaimer: This file is for RFS simulation and entertainment only, never for real-world aviation, navigation or dispatch. Flags and regional symbols identify locations only and express no religious or political position or judgment about sovereignty or political status.","Disclaimer: This file is for RFS simulation and entertainment only, never for real-world aviation, navigation or dispatch. Flags and regional symbols identify locations only and express no religious or political position or judgment about sovereignty or political status."],
+  "dispatchDisclaimer":["仅供 RFS 模拟娱乐与学习参考，严禁用于真实航空决策。旗帜/地区标识仅作地理识别，不表达宗教或政治立场，也不判断主权地位。","Solo per simulazione e studio RFS; vietato l’uso per decisioni aeronautiche reali. Bandiere e simboli regionali identificano solo la posizione e non esprimono posizioni religiose, politiche o sulla sovranità.","For RFS simulation and learning only; never use for real-world aviation decisions. Flags and regional symbols identify locations only and express no religious or political position or judgment about sovereignty.","For RFS simulation and learning only; never use for real-world aviation decisions. Flags and regional symbols identify locations only and express no religious or political position or judgment about sovereignty."],
   "copied":["最新双单位放行单已复制到剪贴板！","Piano di volo aggiornato copiato negli appunti!","Latest flight plan copied to clipboard!","Latest flight plan copied to clipboard!"],
   "copyManual":["当前浏览器限制自动复制，请长按下方放行单文本框手动全选复制。","Il browser blocca la copia automatica. Tieni premuto sul piano qui sotto e scegli Copia.","Your browser blocks automatic copying. Long-press the plan below and select Copy.","Your browser blocks automatic copying. Long-press the plan below and select Copy."],
   "jsonNoLegs":["当前没有可导出的航段！","Nessuna tratta da esportare!","No legs to export!","No legs to export!"],
@@ -408,7 +410,11 @@ const T = {
   "jsonBounds":["坐标超出经纬度范围","Coordinate fuori dai limiti di latitudine/longitudine","Coordinates out of latitude/longitude bounds","Coordinates out of latitude/longitude bounds"],
   "importDone":["成功导入完整工程（共 {0} 段航线及机型参数）！","Progetto importato ({0} tratte e parametri aeromobile)!","Project imported ({0} legs and aircraft settings)!","Project imported ({0} legs and aircraft settings)!"],
   "importFail":["JSON 文件导入失败：","Importazione del file JSON non riuscita: ","JSON file import failed: ","JSON file import failed: "],
-  "readFail":["读取 JSON 文件失败，请检查文件权限或重新选择。","Lettura del file JSON non riuscita. Controlla i permessi o seleziona di nuovo il file.","Could not read the JSON file. Check file permissions or select it again.","Could not read the JSON file. Check file permissions or select it again."]
+  "readFail":["读取 JSON 文件失败，请检查文件权限或重新选择。","Lettura del file JSON non riuscita. Controlla i permessi o seleziona di nuovo il file.","Could not read the JSON file. Check file permissions or select it again.","Could not read the JSON file. Check file permissions or select it again."],
+  "downloadSaved":["系统分享面板已关闭；若已选择目标应用，请在其中完成保存：{0}","Pannello di condivisione chiuso; se hai scelto un'app, completa lì il salvataggio: {0}","The system share panel has closed; if you selected a target app, complete the save there: {0}","The system share panel has closed; if you selected a target app, complete the save there: {0}"],
+  "downloadFailed":["保存到手机失败：{0}","Salvataggio sul dispositivo non riuscito: {0}","Could not save to the device: {0}","Could not save to the device: {0}"],
+  "desktopSaved":["已保存到所选位置：{0}","Salvato nella posizione selezionata: {0}","Saved to the selected location: {0}","Saved to the selected location: {0}"],
+  "desktopSaveFailed":["Windows 文件保存失败：{0}","Salvataggio file non riuscito: {0}","Could not save the file: {0}","Could not save the file: {0}"]
 };
 
 function langIndex(){ return Math.max(0, LANGS.indexOf(currentLanguage)); }
@@ -480,10 +486,10 @@ function applyLanguage(){
 
   const disclaimer = document.querySelector(".disclaimer");
   const disclaimerHTML = [
-    '<b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 Esri 所有。',
-    '<b>⚠️ Avvertenza per la simulazione:</b><br>1. Questo strumento è progettato per <i>Real Flight Simulator (RFS)</i> e per lo studio degli appassionati di aviazione. Prestazioni, rotte ortodromiche e stime del carburante sono <b>approssimazioni per simulazione</b>.<br>2. <b>È severamente vietato usare dati, rotte o piani generati da questo strumento per voli, navigazione o decisioni operative reali.</b><br>3. Le coordinate aeroportuali provengono dal progetto open source OurAirports; le mappe online sono di Google e Esri.',
-    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map tiles are © Google and Esri.',
-    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map tiles are © Google and Esri.'
+    '<b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>3. 全球机场基础坐标引用自开源项目 OurAirports，在线卫星及电子底图版权归属 Google 与 Esri 所有。<br>4. 本工具不表达任何宗教或政治立场；国旗/地区旗仅用于地理识别，不代表任何主权或政治地位判断。',
+    '<b>⚠️ Avvertenza per la simulazione:</b><br>1. Questo strumento è progettato per <i>Real Flight Simulator (RFS)</i> e per lo studio degli appassionati di aviazione. Prestazioni, rotte ortodromiche e stime del carburante sono <b>approssimazioni per simulazione</b>.<br>2. <b>È severamente vietato usare dati, rotte o piani generati da questo strumento per voli, navigazione o decisioni operative reali.</b><br>3. Le coordinate aeroportuali provengono dal progetto open source OurAirports; le mappe online sono di Google e Esri.<br>4. Nessuna posizione religiosa o politica è espressa; le bandiere e i simboli regionali servono solo per l’identificazione geografica e non giudicano sovranità o status politico.',
+    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map tiles are © Google and Esri.<br>4. No religious or political position is expressed; flags and regional symbols are for geographic identification only and do not judge sovereignty or political status.',
+    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map tiles are © Google and Esri.<br>4. No religious or political position is expressed; flags and regional symbols are for geographic identification only and do not judge sovereignty or political status.'
   ];
   disclaimer.innerHTML = disclaimerHTML[langIndex()];
 
@@ -754,6 +760,29 @@ function isValidCoord(v){
   return v !== null && v !== undefined && v !== "" && typeof v !== "boolean" && Number.isFinite(Number(v));
 }
 
+const ICAO_COUNTRY_PREFIXES = {
+  ZK:"KP", Z:"CN", VH:"HK", VM:"MO", RC:"TW", RJ:"JP", RO:"JP", RK:"KR", RP:"PH",
+  WS:"SG", WM:"MY", WB:"MY", WI:"ID", WA:"ID", VT:"TH", VV:"VN", VN:"NP",
+  OM:"AE", OT:"QA", OE:"SA", OJ:"JO", OI:"IR", OB:"BH", OL:"LB", OK:"KW", OO:"OM", OR:"IQ", OS:"SY", OP:"PK",
+  EG:"GB", LF:"FR", ED:"DE", EH:"NL", LE:"ES", LI:"IT", LS:"CH", LO:"AT", LT:"TR", EK:"DK", EN:"NO", EF:"FI", ES:"SE", EP:"PL", EV:"LV", EY:"LT",
+  UU:"RU", UK:"UA", UA:"KZ", UB:"AZ", UD:"AM", UG:"GE", UT:"UZ",
+  SB:"BR", SA:"AR", SC:"CL", SE:"EC", SK:"CO", SP:"PE", SU:"UY", SV:"VE",
+  MM:"MX", MP:"PA", MR:"CR", MU:"CU", MT:"HT", MD:"DO", MZ:"BZ",
+  K:"US", C:"CA", Y:"AU", NZ:"NZ", U:"RU"
+};
+
+function inferCountryCodeFromICAO(ident){
+  const code = normalizeText(ident).toUpperCase();
+  return ICAO_COUNTRY_PREFIXES[code.slice(0, 2)] || ICAO_COUNTRY_PREFIXES[code[0]] || "";
+}
+
+function airportRegionFlag(airport){
+  const countryCode = String(airport?.countryCode || airport?.iso_country || inferCountryCodeFromICAO(airport?.ident) || "").toUpperCase();
+  if(countryCode === "TW") return "🇹🇼";
+  if(!/^[A-Z]{2}$/.test(countryCode)) return "🌐";
+  return String.fromCodePoint(...[...countryCode].map(char => 0x1F1E6 + char.charCodeAt(0) - 65));
+}
+
 function enrichAirport(a){
   let rawLat = a.lat ?? a.latitude_deg;
   let rawLon = a.lon ?? a.longitude_deg;
@@ -763,9 +792,10 @@ function enrichAirport(a){
   let iata = normalizeText(a.iata || a.iata_code).toUpperCase();
   let name = String(a.name || "").replace(/[\u0000-\u001F\u007F]/g, " ").trim();
   let type = String(a.type || "medium_airport").trim();
+  let countryCode = normalizeText(a.countryCode || a.iso_country || "").toUpperCase() || inferCountryCodeFromICAO(ident);
   let rank = type === "large_airport" ? 1 : (type === "medium_airport" ? 2 : 3);
   return {
-    ident, iata, name, type, rank, lat, lon,
+    ident, iata, name, type, rank, lat, lon, countryCode,
     customNew: Boolean(a.customNew),
     _key: normalizeText(`${ident} ${iata} ${name}`).toLowerCase()
   };
@@ -837,7 +867,7 @@ function setMobileView(mode){
   });
 }
 
-const DISCLAIMER_ACCEPT_KEY = "rfs_master_disclaimer_accept_v1";
+const DISCLAIMER_ACCEPT_KEY = "rfs_master_disclaimer_accept_v2";
 const AIRPORT_FILTER_KEY = "rfs_master_airport_filters_v1";
 let airportFilters = {hideHubs:false, hideSmall:false, highlightNew:true};
 let airportOrderSource = null, airportPriorityOrder = [];
@@ -862,11 +892,11 @@ function toggleAirportFilter(which){
 }
 function initDisclaimerGate(){
   let accepted = false;
-  try{ accepted = window.__rfsDisclaimerAccepted === true || localStorage.getItem(DISCLAIMER_ACCEPT_KEY) === "accepted-v1" || sessionStorage.getItem(DISCLAIMER_ACCEPT_KEY) === "accepted-v1"; }catch(e){accepted=window.__rfsDisclaimerAccepted===true;}
+  try{ accepted = window.__rfsDisclaimerAccepted === true || localStorage.getItem(DISCLAIMER_ACCEPT_KEY) === "accepted-v2" || sessionStorage.getItem(DISCLAIMER_ACCEPT_KEY) === "accepted-v2"; }catch(e){accepted=window.__rfsDisclaimerAccepted===true;}
   if(!accepted){ document.getElementById("disclaimerGate").classList.add("visible"); document.body.style.overflow="hidden"; }
 }
 function acceptDisclaimer(){
-  try{ localStorage.setItem(DISCLAIMER_ACCEPT_KEY, "accepted-v1"); }catch(e){ try{sessionStorage.setItem(DISCLAIMER_ACCEPT_KEY,"accepted-v1")}catch(e2){window.__rfsDisclaimerAccepted=true;} }
+  try{ localStorage.setItem(DISCLAIMER_ACCEPT_KEY, "accepted-v2"); }catch(e){ try{sessionStorage.setItem(DISCLAIMER_ACCEPT_KEY,"accepted-v2")}catch(e2){window.__rfsDisclaimerAccepted=true;} }
   document.getElementById("disclaimerGate").classList.remove("visible"); document.body.style.overflow="";
 }
 function declineDisclaimer(){
@@ -1281,9 +1311,9 @@ function parseCSV(text){
   if(!head || !head.length) return [];
   let idxIdent = head.indexOf("ident"), idxIata = head.indexOf("iata_code"),
       idxName = head.indexOf("name"), idxType = head.indexOf("type"),
-      idxLat = head.indexOf("latitude_deg"), idxLon = head.indexOf("longitude_deg");
+      idxLat = head.indexOf("latitude_deg"), idxLon = head.indexOf("longitude_deg"), idxCountry = head.indexOf("iso_country");
   if(idxIdent < 0 || idxLat < 0 || idxLon < 0) return [];
-  let maxCoordIdx = Math.max(idxIdent, idxLat, idxLon);
+  let maxCoordIdx = Math.max(idxIdent, idxLat, idxLon, idxCountry);
 
   let list = [], parts;
   while((parts = nextRow()) !== null){
@@ -1299,6 +1329,7 @@ function parseCSV(text){
       ident,
       iata: idxIata >= 0 ? parts[idxIata] : "",
       name: idxName >= 0 ? parts[idxName] : "",
+      iso_country: idxCountry >= 0 ? parts[idxCountry] : "",
       type, lat, lon
     }));
   }
@@ -1347,7 +1378,7 @@ async function syncAirportsNow(isInitial = false){
         dbSyncPhase = "synced";
         refreshStatusText();
         let compact = remoteAirports.map(a => ({
-          ident: a.ident, iata: a.iata, name: a.name, type: a.type, lat: a.lat, lon: a.lon
+          ident: a.ident, iata: a.iata, name: a.name, type: a.type, lat: a.lat, lon: a.lon, countryCode: a.countryCode
         }));
         idbSaveAirports(compact);
         renderMapAirports();
@@ -1430,7 +1461,7 @@ function renderMapAirports(){
         });
         let popDiv = document.createElement("div");
         if(window.L?.DomEvent) L.DomEvent.disableClickPropagation(popDiv);
-        popDiv.innerHTML = `<b>${escXML(a.ident)}</b> ${a.iata ? `(${escXML(a.iata)})` : ""}<br><span style="color:#b7cad9">${escXML(a.name)}</span><br>`;
+        popDiv.innerHTML = `<b>${airportRegionFlag(a)} ${escXML(a.ident)}</b> ${a.iata ? `(${escXML(a.iata)})` : ""}<br><span style="color:#b7cad9">${escXML(a.name)}</span><br>`;
         let btn = document.createElement("button");
         btn.textContent = fmt("airportButton");
         btn.style.cssText = "margin-top:6px;padding:5px 10px;min-height:32px;background:#176da7;color:#fff;border:0;border-radius:5px;cursor:pointer;font-size:12px";
@@ -1488,7 +1519,7 @@ function searchAirports(q, boxId, which){
       d.className = "result";
       let codeSpan = document.createElement("span");
       codeSpan.className = "code";
-      codeSpan.textContent = a.iata ? `${a.ident} / ${a.iata}` : a.ident;
+      codeSpan.textContent = `${airportRegionFlag(a)} ${a.iata ? `${a.ident} / ${a.iata}` : a.ident}`;
       let nameSpan = document.createElement("span");
       nameSpan.className = "subname";
       nameSpan.textContent = a.name;
@@ -1626,7 +1657,7 @@ function renderLegs(){
     let distNm = Math.round(distance(l.dep, l.arr));
     let distKm = Math.round(distNm * NM_TO_KM);
     let brg = formatHeading(initialBearing(l.dep, l.arr));
-    span.innerHTML = `<b>${i+1}.</b> ${escXML(l.dep.ident)} → ${escXML(l.arr.ident)} <span class="muted">(${distNm} NM / ${distKm} km · HDG ${brg}°)</span>`;
+    span.innerHTML = `<b>${i+1}.</b> ${airportRegionFlag(l.dep)} ${escXML(l.dep.ident)} → ${airportRegionFlag(l.arr)} ${escXML(l.arr.ident)} <span class="muted">(${distNm} NM / ${distKm} km · HDG ${brg}°)</span>`;
     let btn = document.createElement("button");
     btn.className = "red";
     btn.textContent = "×";
@@ -1770,8 +1801,8 @@ function drawLeafletRoute(){
 
   let {legRenderData} = buildContinuousLeafletSegments();
   legRenderData.forEach(item => {
-    L.marker(item.start).bindPopup(`<b>${escXML(item.dep.ident)}</b><br>${escXML(item.dep.name)}`).addTo(routeLayer);
-    L.marker(item.end).bindPopup(`<b>${escXML(item.arr.ident)}</b><br>${escXML(item.arr.name)}`).addTo(routeLayer);
+    L.marker(item.start).bindPopup(`<b>${airportRegionFlag(item.dep)} ${escXML(item.dep.ident)}</b><br>${escXML(item.dep.name)}`).addTo(routeLayer);
+    L.marker(item.end).bindPopup(`<b>${airportRegionFlag(item.arr)} ${escXML(item.arr.ident)}</b><br>${escXML(item.arr.name)}`).addTo(routeLayer);
     L.polyline(item.line, {color: "#36b5ff", weight: 3.5, dashArray: "7 6"}).addTo(routeLayer);
   });
 }
@@ -2122,9 +2153,9 @@ function exportDispatchCard(){
   // Separate reserved footer: watermark is behind; legal notice is never laid over a data row.
   const footerY=H-78;x.fillStyle="#07101a";x.fillRect(0,footerY,W,H-footerY);x.fillStyle=C.line;x.fillRect(56,footerY,W-112,1);
   text("SIMULATION DISCLAIMER",56,footerY+23,12,C.gold,800);
-  wrap("仅供 RFS 飞行模拟、娱乐与学习参考。严禁用于真实飞行、导航、签派或任何现实航空决策；性能与油量均为近似估算。",56,footerY+39,W-112,18,14,C.muted,500,2);
+  wrap(fmt("dispatchDisclaimer"),56,footerY+39,W-112,18,14,C.muted,500,2);
   const done=blob=>{if(blob)triggerDownload(blob,cardFileName);else alert("签派卡导出失败，请尝试更新浏览器")};
-  if(c.toBlob)c.toBlob(done,"image/png");else{try{let u=c.toDataURL("image/png"),a=document.createElement("a");a.href=u;a.download=cardFileName;a.click()}catch(e){alert("签派卡导出失败："+e.message)}}
+  if(c.toBlob){c.toBlob(done,"image/png")}else{try{const dataUrl=c.toDataURL("image/png"),comma=dataUrl.indexOf(","),binary=atob(dataUrl.slice(comma+1)),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);done(new Blob([bytes],{type:"image/png"}))}catch(e){alert("签派卡导出失败："+e.message)}}
 }
 let importedKmlPoints=[];
 function importKML(event){let f=event.target.files?.[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let doc=new DOMParser().parseFromString(rd.result,"application/xml");if(doc.querySelector("parsererror"))throw Error("KML 解析错误");let cs=[...doc.querySelectorAll("LineString coordinates")].flatMap(n=>n.textContent.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1])).map(v=>({lat:v[1],lon:v[0]})));if(cs.length<2)throw Error("找不到有效 LineString 坐标");let nm=0;for(let i=1;i<cs.length;i++)nm+=distance(cs[i-1],cs[i]);let ac=selectedAircraft(),fuel=Math.round((nm/Number(document.getElementById("cruiseSpeed").value))*ac.burn);importedKmlPoints=cs;if(importedKmlLayer&&map)map.removeLayer(importedKmlLayer);if(map){importedKmlLayer=L.polyline(cs.map(p=>[p.lat,p.lon]),{color:"#ffb84a",weight:5,dashArray:"4 7"}).addTo(map);map.fitBounds(importedKmlLayer.getBounds())}else resizeCanvas();document.getElementById("weatherOutput").textContent=`导入 KML 预览：${cs.length} 点 · ${Math.round(nm)} NM · 粗估巡航油量 ${fuel.toLocaleString()} kg（不含备份油/风/爬降）`;alert("KML 航迹已解析并预览；估算值仅供模拟。")}catch(e){alert("KML 导入失败："+e.message)}event.target.value=""};rd.readAsText(f)}
@@ -2240,7 +2271,46 @@ function calculate(silent = false){
   return true;
 }
 
-function triggerDownload(blob, fileName){
+function blobToBase64(blob){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error || new Error("Could not read exported file"));
+    reader.onload = () => {
+      const dataUrl = String(reader.result || "");
+      const comma = dataUrl.indexOf(",");
+      if(comma < 0) reject(new Error("Could not encode exported file"));
+      else resolve(dataUrl.slice(comma + 1));
+    };
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function triggerDownload(blob, fileName){
+  if(window.rfsDesktop?.saveFile){
+    try{
+      const result = await window.rfsDesktop.saveFile({
+        fileName,
+        mimeType: blob.type || "application/octet-stream",
+        base64: await blobToBase64(blob)
+      });
+      if(result?.saved) alert(fmt("desktopSaved", fileName));
+    }catch(error){
+      console.error("Desktop file export failed", error);
+      alert(fmt("desktopSaveFailed", error?.message || String(error)));
+    }
+    return;
+  }
+  if(window.Capacitor?.getPlatform?.() === "android"){
+    try{
+      const { shareBlobForExport } = await import("./native-download.js");
+      await shareBlobForExport(blob, fileName);
+      alert(fmt("downloadSaved", fileName));
+    }catch(error){
+      console.error("Android file export failed", error);
+      alert(fmt("downloadFailed", error?.message || String(error)));
+    }
+    return;
+  }
   let url = URL.createObjectURL(blob);
   let a = document.createElement("a");
   a.style.display = "none";
@@ -2316,6 +2386,7 @@ function exportKML(){
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
 <name>${escXML(callsign)} (${escXML(firstDep)}-${escXML(lastArr)})</name>
+<description>${escXML(fmt("disclaimerPlan"))}</description>
 <Placemark>
 <name>${escXML(firstDep)} to ${escXML(lastArr)}</name>
 <LineString>
@@ -2444,7 +2515,9 @@ function exportJSON(){
   sanitizeNumericInputs(true);
   let firstDep = safeFileToken(legs[0].dep.ident, "DEP");
   let lastArr = safeFileToken(legs[legs.length - 1].arr.ident, "ARR");
-  triggerDownload(new Blob([JSON.stringify(getProjectSnapshot(), null, 2)], {type: "application/json"}), `${firstDep}-${lastArr}_Plan.json`);
+  let project = getProjectSnapshot();
+  project.disclaimer = fmt("disclaimerPlan");
+  triggerDownload(new Blob([JSON.stringify(project, null, 2)], {type: "application/json"}), `${firstDep}-${lastArr}_Plan.json`);
 }
 
 function importJSON(event){

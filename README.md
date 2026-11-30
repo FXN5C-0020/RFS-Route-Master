@@ -9,6 +9,7 @@
 使用大圆航线算法估算航段距离与初始航向，并在地图上绘制航线；可添加自定义经纬度航路点、从地图选择机场、定位航线和全屏显示。
 支持从外部 KML 导入航迹进行地图预览，并粗略估算航程与巡航油量；也可导出 KML 航迹。
 地图工具栏提供“大型枢纽隐藏”和“小型机场隐藏”两个独立开关，并可高亮预开业新机场，便于在机场密集或缩小地图时控制标记显示。
+机场搜索建议、地图机场弹窗和航段列表会在 ICAO 前显示机场所在国家/地区旗标；台湾使用 🇹🇼，香港和澳门分别使用 🇭🇰/🇲🇴，中国大陆使用 🇨🇳。其余机场优先使用数据库国家码，离线内置机场使用 ICAO 前缀作回退识别。
 移动端提供分屏、航线参数和全屏地图视图。RFS 单次计划参考上限为 5 段；超过时会显示提示，但不会强制阻止继续添加或计算。
 
 2. 多种地图模式
@@ -48,10 +49,11 @@ JSON：导出或导入航线、机场坐标、机型和参数工程数据。
 KML：导出采样的大圆航线，也可导入外部 KML 航迹进行预览和粗略估算。
 PNG：生成可视化签派卡图片，下载文件名使用航线首尾机场 ICAO 代码（ICAO-ICAO）。
 KML 航迹会对首尾机场附近的长航段进行近场裁切，以便配合 RFS 的离场 / 进场处理；具体导入效果取决于目标软件。导入 KML 后的航程和油量为粗略估算，不代表飞行计划数据。
+Windows Electron 客户端通过系统“另存为”对话框保存 PNG、KML、JSON 和 TXT；Android 客户端通过系统分享/保存面板交给用户选择目标应用。网页版和独立 HTML 仍使用浏览器下载。
 
 7. 启动免责声明确认
 首次打开程序时必须确认免责声明后方可继续使用。确认状态会保存在本地浏览器存储中，供之后打开时记忆；清除浏览器存储或更换浏览器后可能需要重新确认。
-免责声明明确本程序仅用于 RFS 游戏模拟，不涉及或表达任何宗教、政治立场，并禁止将本程序及其输出用于真实飞行或现实航空运行决策。
+免责声明明确本程序仅用于 RFS 游戏模拟，不表达任何宗教或政治立场；国旗/地区旗只作机场地理识别，不表示对任何地区主权或政治地位的认可、否定或判断，并禁止将本程序及其输出用于真实飞行或现实航空运行决策。
 
 🚀 使用方法
 访问 GitHub Pages 在线使用：
@@ -61,14 +63,14 @@ https://fxn5c-0020.github.io/RFS-Route-Master/
 
 📦 下载与构建
 V4.0 Premium GitHub Release：
-https://github.com/FXN5C-0020/RFS-Route-Master/releases/tag/v4.0.0
+https://github.com/FXN5C-0020/RFS-Route-Master/releases/tag/v4.0.1
 
 Release 提供以下三个发布资源：
 `RFS-Route-Master-V4.0-Premium.html`：可直接在现代浏览器中打开的独立网页版本。
-`RFS-Route-Master-V4.0-Premium.apk`：Android 测试安装包，采用 debug 签名，不是 Google Play 发布签名版本。
+`RFS-Route-Master-V4.0-Premium.apk`：Android 测试安装包，采用 debug 签名，不是 Google Play 发布签名版本。Android 导出会调起系统分享/保存面板；需要选择文件管理器或其他目标完成保存。
 `RFS-Route-Master-V4.0-Premium.exe`：Windows 安装版，当前构建未进行代码签名，Windows 可能显示未知发布者提示。
 
-GitHub Actions 工作流位于 `.github/workflows/build.yml`。推送到 `main` 或手动触发时会构建网页、Android 和 Windows 版本；推送 `v4.0.0` 标签时会创建对应 GitHub Release。工作流构建产物也可从 GitHub Actions 对应运行记录的 Artifacts 下载。
+GitHub Actions 工作流位于 `.github/workflows/build.yml`。推送到 `main` 或手动触发时会构建网页、Android 和 Windows 版本；推送 `v4.*` 标签时会创建对应 GitHub Release。工作流构建产物也可从 GitHub Actions 对应运行记录的 Artifacts 下载。
 
 本地开发需要 Node.js 22 或更新版本。网页构建命令：
 ```bash
@@ -81,16 +83,24 @@ npm run build:windows
 ```
 Android 项目由 Actions 在构建时通过 Capacitor 生成并同步，然后执行 debug 构建。项目未包含面向应用商店发布的 Android release keystore 或 Windows 代码签名证书。
 
+🆕 V4.0 Premium 维护更新说明（v4.0.1）
+1. 修复 Windows/Electron 本地客户端导出：PNG、KML、JSON 和 TXT 使用安全的系统另存为对话框。
+2. 修复 Android 本地客户端导出：文件经应用缓存交给系统分享/保存面板，不依赖公共 Documents 目录权限。
+3. 在机场搜索、地图弹窗和航段代码前增加国家/地区旗标；读取机场 ISO 国家码，并为旧缓存和内置机场提供 ICAO 前缀回退。
+4. 更新中英意免责声明和导出文件说明，明确旗帜仅作地理识别、不表达宗教政治立场或主权判断；本工具严禁用于真实航空运行。
+
 ⚠️ 已知限制
 航线距离、航向、时间、油量、备降油量、TOD / TOC 与 RVSM 提示均为模拟用途的简化估算，结果可能与 RFS 实际表现或其他数据源不同。
 机场数据库、在线地图、天气查询等联网功能受第三方服务可用性、网络连接和数据更新影响；离线 Canvas 地图不呈现真实地理与航空信息。
 导入的 KML 只用于航迹预览与粗略计算，不会自动转换为经认证的航路、程序或导航数据。
 Android APK 使用 debug 签名，Windows 安装版未签名；安装或运行时可能出现系统安全提示。
+Android 分享面板需要用户选择接收或保存目标；若关闭面板且未选择目标，本次文件不会保存，请重新导出。
 
 🛠️ 技术栈
 HTML、CSS、JavaScript：单文件网页应用。
 Leaflet：在线交互地图；Canvas：备用简化地图。
 Capacitor：Android 应用封装。
+`@capacitor/filesystem` 与 `@capacitor/share`：Android 缓存文件及原生分享/保存面板。
 Electron 与 electron-builder：Windows 桌面应用及安装包构建。
 GitHub Actions：自动构建、保存工作流产物及发布 GitHub Release。
 
@@ -100,20 +110,25 @@ RFS-Route-Master/
 ├── index.html                  # 核心网页应用
 ├── package.json                # 构建脚本与依赖配置
 ├── capacitor.config.json       # Android 应用配置
-├── electron/                   # Electron 主进程与 Windows 构建配置
+├── electron/                   # Electron 主进程、受限 preload 与 Windows 构建配置
+│   ├── main.cjs                # 安全 IPC、另存为对话框和窗口生命周期
+│   └── preload.cjs             # 仅暴露导出接口
+├── scripts/                    # Web 打包及 Android 原生导出桥接
+│   ├── build-web.mjs
+│   └── native-download.js
 ├── .github/workflows/build.yml # GitHub Actions 构建与发布流程
 └── README.md                   # 项目说明文档
 ```
 
 ⚖️ 免责声明
-本程序仅供 Real Flight Simulator（RFS）游戏及娱乐性质的模拟飞行使用，不涉及、表达或代表任何宗教或政治立场，也不与 RFS 官方或其开发商存在隶属、授权或合作关系。
+本程序仅供 Real Flight Simulator（RFS）游戏及娱乐性质的模拟飞行使用，不涉及、表达或代表任何宗教或政治立场，也不与 RFS 官方或其开发商存在隶属、授权或合作关系。国旗/地区旗仅用于机场所在地区的地理识别，不表示对任何地区主权或政治地位的认可、否定或判断。
 严禁将本程序及其生成的航线、距离、航向、油量、时间、天气信息、KML 航迹或签派卡用于真实飞行、真实导航、航空签派、飞行训练，或任何现实航空运行与安全决策。
 本程序提供的机场、地图、天气及机型信息可能不完整、延迟或存在误差；所有性能与计算结果均为未经认证的模拟估算。使用者应自行遵守第三方数据与服务的适用条款，并对使用本程序产生的后果承担责任。
 
 📌 当前版本
-V4.0 Premium
+V4.0 Premium（维护版本 v4.0.1）
 GitHub Pages：https://fxn5c-0020.github.io/RFS-Route-Master/
-GitHub Release：v4.0.0
+GitHub Release：v4.0.1
 
 💬 反馈与贡献
 欢迎通过 GitHub Issues 提交问题、建议或改进意见：

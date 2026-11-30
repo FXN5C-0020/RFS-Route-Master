@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     tags:
-      - v4.0.0
+      - 'v4.*'
   workflow_dispatch:
 
 permissions:
@@ -53,8 +53,8 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - run: npm ci
       - run: npm run build:web
-      - run: npx cap add android
-      - run: npx cap sync android
+      - run: npm run cap:add:android
+      - run: npm run cap:sync
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
@@ -89,7 +89,7 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: RFS 航线大师 V4.0 Premium
           body: |
-            RFS 航线大师 V4.0 Premium 面向 RFS 模拟飞行玩家，提供机场检索、多段航线规划、地图显示、机型参考及航程、时间、燃油估算，支持 TXT、JSON、KML 导入导出和签派卡 PNG。新增免责声明确认记忆、机场筛选、TOD/TOC、RVSM 提示。发布资源含 HTML、Android 测试 APK、Windows 安装版 EXE。所有数据仅供游戏模拟参考，与 RFS 官方无关；严禁用于真实飞行、导航、签派或航空运行决策。
+            RFS 航线大师 V4.0 Premium v4.0.1 维护更新：修复 Windows/Electron 与 Android 本地客户端的 PNG、KML、JSON、TXT 文件导出；Windows 使用系统另存为对话框，Android 使用系统分享/保存面板。机场搜索建议、地图弹窗和航段列表在 ICAO 前显示国家/地区旗标，机场国家码由数据源读取并为旧缓存提供 ICAO 前缀回退。免责声明已更新：旗帜/地区标识仅用于地理识别，不表达宗教或政治立场，也不判断主权或政治地位。资源包括独立 HTML、debug 签名 Android APK 和未签名 Windows EXE。所有计算仅供 RFS 模拟娱乐参考，严禁用于真实飞行、导航、签派或现实航空决策。
           files: |
             publish/RFS-Route-Master-V4.0-Premium.html
             publish/RFS-Route-Master-V4.0-Premium.apk
