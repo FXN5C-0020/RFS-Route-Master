@@ -89,7 +89,7 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: RFS 航线大师 V4.0 Premium
           body: |
-            RFS 航线大师 V4.0 Premium v4.0.3 维护更新：新增 Esri World Imagery 卫星影像备用图层，并加入 OpenStreetMap 街道图作为独立在线备份，Google 仍为默认卫星图层。在线瓦片连续失败或挂起时按 Google 卫星、Esri 卫星、Esri 地形、OpenStreetMap、离线 Canvas 顺序自动回退；在线地图可用性取决于用户网络与第三方服务，OpenStreetMap 备用图层不是卫星影像。资源含独立 HTML、debug 签名 Android APK、未签名 Windows EXE。仅供 RFS 模拟娱乐参考，严禁用于真实飞行、导航、签派或航空决策。
+            RFS 航线大师 V4.0 Premium v4.0.4 维护更新：修复 Google 瓦片黑屏漏判，按图像像素验证并监测 7 秒超时，失败时自动同步切换至 Esri 卫星、Esri 地形、OpenStreetMap 或离线 Canvas；保留五种地图模式。Google 官方 Map Tiles API 需使用者自行配置 API 密钥与会话凭证。仅供 RFS 模拟娱乐参考，严禁用于真实飞行或航空决策。
           files: |
             publish/RFS-Route-Master-V4.0-Premium.html
             publish/RFS-Route-Master-V4.0-Premium.apk

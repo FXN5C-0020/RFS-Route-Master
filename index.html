@@ -92,6 +92,9 @@ button:active{transform:scale(.98)}
 .map-tools label{margin-top:0}
 .map-tools select{font-size:13px;padding:7px 9px;min-height:38px}
 .map-tools .actions button{padding:7px 6px;min-height:36px;font-size:11.5px;min-width:66px}
+.map-source-status{margin-top:5px;min-height:16px;font-size:10px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.map-source-status[data-state="failed"]{color:var(--amber)}
+.map-source-status[data-state="loaded"]{color:var(--green)}
 
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#142333;color:#eef5fa}
 .leaflet-popup-content{font-size:13px;line-height:1.5}
@@ -276,6 +279,7 @@ button:active{transform:scale(.98)}
    <option value="osmStreet">🧭 街道地图备用 · OpenStreetMap</option>
    <option value="canvasOffline">⚡ 纯净矢量雷达 (零流量离线)</option>
   </select>
+  <div id="mapSourceStatus" class="map-source-status" data-state="checking" role="status" aria-live="polite">正在检查底图瓦片 / Checking map tiles…</div>
   <div class="map-filter-buttons" aria-label="机场显示筛选">
     <button id="hideHubsBtn" type="button" onclick="toggleAirportFilter('hubs')">隐藏大型枢纽：关</button>
     <button id="hideSmallBtn" type="button" onclick="toggleAirportFilter('small')">隐藏小型机场：关</button>
@@ -909,22 +913,106 @@ function declineDisclaimer(){
 let hasLeaflet = (typeof window.L !== "undefined");
 let map = null, leafletLayers = {}, currentLeafletLayer = null, routeLayer = null, airportMarkersLayer = null;
 let mapLayerWatchdogToken = 0;
+let mapTileProbeCanvas = null;
+let mapTileHealth = {layerValue: "", good: 0, blank: 0, errors: 0};
+let mapLayerFallbackNotice = "";
+const MAP_LAYER_FALLBACK = {googleSat: "esriSat", esriSat: "topoExplore", topoExplore: "osmStreet", osmStreet: "canvasOffline"};
+const MAP_LAYER_NAMES = {
+  googleSat: "Google 卫星 / Google satellite",
+  esriSat: "Esri 卫星 / Esri imagery",
+  topoExplore: "Esri 地形 / Esri topo",
+  osmStreet: "OpenStreetMap 街道图 / OpenStreetMap streets",
+  canvasOffline: "离线 Canvas / offline Canvas"
+};
+
+function setMapSourceStatus(text, state="checking"){
+  const el = document.getElementById("mapSourceStatus");
+  if(!el) return;
+  el.dataset.state = state;
+  el.textContent = text;
+}
+
+function mapTileHasVisiblePixels(tile){
+  if(!tile || !tile.complete || tile.naturalWidth < 16 || tile.naturalHeight < 16) return false;
+  try{
+    if(!mapTileProbeCanvas) mapTileProbeCanvas = document.createElement("canvas");
+    mapTileProbeCanvas.width = 8;
+    mapTileProbeCanvas.height = 8;
+    const ctx = mapTileProbeCanvas.getContext("2d", {willReadFrequently: true});
+    if(!ctx) return false;
+    ctx.clearRect(0, 0, 8, 8);
+    ctx.drawImage(tile, 0, 0, 8, 8);
+    const pixels = ctx.getImageData(0, 0, 8, 8).data;
+    let visible = 0;
+    for(let i=0; i<pixels.length; i+=4){
+      if(pixels[i+3] > 64 && pixels[i] + pixels[i+1] + pixels[i+2] > 45) visible++;
+    }
+    return visible >= 4;
+  }catch(e){
+    return false;
+  }
+}
+
+function getVisibleMapTileHealth(layer){
+  const entries = Object.values(layer?._tiles || {}).filter(entry => entry?.el && entry.current !== false);
+  const loaded = entries.filter(entry => entry.el.complete && entry.el.naturalWidth > 0);
+  const good = loaded.filter(entry => mapTileHasVisiblePixels(entry.el)).length;
+  return {total: entries.length, loaded: loaded.length, good, required: Math.min(2, Math.max(1, Math.ceil(Math.max(1, entries.length) * 0.25)))};
+}
+
+function fallbackMapLayer(layerValue, reason){
+  const selector = document.getElementById("mapLayer");
+  if(!selector || selector.value !== layerValue || currentLeafletLayer !== leafletLayers[layerValue]) return;
+  const next = MAP_LAYER_FALLBACK[layerValue];
+  if(!next){
+    setMapSourceStatus(`${MAP_LAYER_NAMES[layerValue] || layerValue} 未显示有效图像 / No visible map imagery`, "failed");
+    return;
+  }
+  const reasonText = reason === "blank" ? "空白或全黑图块" : reason === "error" ? "瓦片请求失败" : "等待超时仍无有效图像";
+  mapLayerFallbackNotice = `${MAP_LAYER_NAMES[layerValue]}：${reasonText}，自动切换至 ${MAP_LAYER_NAMES[next]} / ${MAP_LAYER_NAMES[layerValue]}: ${reasonText}; switching to ${MAP_LAYER_NAMES[next]}`;
+  selector.value = next;
+  changeLayer();
+}
+
+function bindMapLayerHealth(layerValue, layer){
+  layer.on("tileload", event => {
+    if(currentLeafletLayer !== layer || mapTileHealth.layerValue !== layerValue) return;
+    if(mapTileHasVisiblePixels(event.tile)){
+      mapTileHealth.good++;
+      if(mapTileHealth.good === 1) setMapSourceStatus(`${MAP_LAYER_NAMES[layerValue]} 已检测到可见瓦片 / Visible tiles detected`, "loaded");
+    }else{
+      mapTileHealth.blank++;
+      if(mapTileHealth.good === 0 && mapTileHealth.blank >= 3) fallbackMapLayer(layerValue, "blank");
+    }
+  });
+  layer.on("tileerror", () => {
+    if(currentLeafletLayer !== layer || mapTileHealth.layerValue !== layerValue) return;
+    mapTileHealth.errors++;
+    if(mapTileHealth.good === 0 && mapTileHealth.errors >= 4) fallbackMapLayer(layerValue, "error");
+  });
+}
 
 function watchLayerTiles(layerValue){
   const token = ++mapLayerWatchdogToken;
-  if(layerValue === "canvasOffline") return;
+  mapTileHealth = {layerValue, good: 0, blank: 0, errors: 0};
+  if(layerValue === "canvasOffline"){
+    mapLayerFallbackNotice = "";
+    setMapSourceStatus("离线 Canvas 已启用（不含真实地形） / Offline Canvas active (no real imagery)", "loaded");
+    return;
+  }
+  const notice = mapLayerFallbackNotice;
+  mapLayerFallbackNotice = "";
+  setMapSourceStatus(`${notice ? notice + " · " : ""}正在检查 ${MAP_LAYER_NAMES[layerValue]} / Checking ${MAP_LAYER_NAMES[layerValue]}…`, "checking");
   setTimeout(() => {
     const selector = document.getElementById("mapLayer");
     if(token !== mapLayerWatchdogToken || !map || !selector || selector.value !== layerValue || currentLeafletLayer !== leafletLayers[layerValue]) return;
-    const hasLoadedTile = Array.from(document.querySelectorAll("#map img.leaflet-tile")).some(tile => tile.complete && tile.naturalWidth > 0);
-    if(!hasLoadedTile){
-      const fallback = {googleSat: "esriSat", esriSat: "topoExplore", topoExplore: "osmStreet", osmStreet: "canvasOffline"}[layerValue];
-      if(fallback){
-        selector.value = fallback;
-        changeLayer();
-      }
+    const health = getVisibleMapTileHealth(leafletLayers[layerValue]);
+    if(health.good >= health.required){
+      setMapSourceStatus(`${MAP_LAYER_NAMES[layerValue]} 已显示 ${health.good} 个有效瓦片 / ${health.good} valid tiles visible`, "loaded");
+    }else{
+      fallbackMapLayer(layerValue, health.loaded > 0 ? "blank" : "timeout");
     }
-  }, 10000);
+  }, 7000);
 }
 
 function initLeafletMap(){
@@ -958,61 +1046,20 @@ function initLeafletMap(){
     });
 
     const satLayer = L.tileLayer("https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
-      maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'], attribution: '&copy; Google Maps'
+      maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'], crossOrigin: true, attribution: '&copy; Google Maps'
     });
     const esriSatLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+      maxZoom: 19, crossOrigin: true, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
     });
     const topoLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 18, attribution: '&copy; Esri, USGS, NOAA'
+      maxZoom: 18, crossOrigin: true, attribution: '&copy; Esri, USGS, NOAA'
     });
     const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+      maxZoom: 19, crossOrigin: true, attribution: '&copy; OpenStreetMap contributors'
     });
 
-    let satOk = 0, satErr = 0, satFallback = false;
-    satLayer.on("tileload", () => { satOk++; });
-    satLayer.on("tileerror", () => {
-      satErr++;
-      if(!satFallback && satOk === 0 && satErr >= 4 && document.getElementById("mapLayer").value === "googleSat"){
-        satFallback = true;
-        document.getElementById("mapLayer").value = "esriSat";
-        changeLayer();
-      }
-    });
-
-    let esriSatOk = 0, esriSatErr = 0, esriSatFallback = false;
-    esriSatLayer.on("tileload", () => { esriSatOk++; });
-    esriSatLayer.on("tileerror", () => {
-      esriSatErr++;
-      if(!esriSatFallback && esriSatOk === 0 && esriSatErr >= 4 && document.getElementById("mapLayer").value === "esriSat"){
-        esriSatFallback = true;
-        document.getElementById("mapLayer").value = "topoExplore";
-        changeLayer();
-      }
-    });
-
-    let topoOk = 0, topoErr = 0, topoFallback = false;
-    topoLayer.on("tileload", () => { topoOk++; });
-    topoLayer.on("tileerror", () => {
-      topoErr++;
-      if(!topoFallback && topoOk === 0 && topoErr >= 4 && document.getElementById("mapLayer").value === "topoExplore"){
-        topoFallback = true;
-        document.getElementById("mapLayer").value = "osmStreet";
-        changeLayer();
-      }
-    });
-
-    let osmOk = 0, osmErr = 0, osmFallback = false;
-    osmLayer.on("tileload", () => { osmOk++; });
-    osmLayer.on("tileerror", () => {
-      osmErr++;
-      if(!osmFallback && osmOk === 0 && osmErr >= 4 && document.getElementById("mapLayer").value === "osmStreet"){
-        osmFallback = true;
-        document.getElementById("mapLayer").value = "canvasOffline";
-        changeLayer();
-      }
-    });
+    const onlineMapLayers = {googleSat: satLayer, esriSat: esriSatLayer, topoExplore: topoLayer, osmStreet: osmLayer};
+    for(const [layerValue, layer] of Object.entries(onlineMapLayers)) bindMapLayerHealth(layerValue, layer);
 
     leafletLayers = {
       googleSat: satLayer,
