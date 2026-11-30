@@ -87,6 +87,11 @@ npm run build:windows
 ```
 Android 项目由 Actions 在构建时通过 Capacitor 生成并同步，然后执行 debug 构建。项目未包含面向应用商店发布的 Android release keystore 或 Windows 代码签名证书。
 
+🆕 V4.0 Premium 维护更新说明（v4.0.5）
+1. 修复 Android WebView 中 Google 公开卫星瓦片因 `crossorigin` 属性导致的纯黑地图：Google 图层不再强制跨域 Canvas 读像素，同时保留瓦片加载失败时的自动回退。
+2. 将底图健康检查超时从 7 秒缩短到 3.5 秒；当 Google 网络不可用时，会更快切换到 Esri 卫星、Esri 地形、OpenStreetMap 或离线 Canvas。
+3. 网页、独立 HTML、Android APK 和 Windows 客户端均从同一份 `index.html` 构建，推送新版本标签后会同步生成修复后的配套资源。
+
 🆕 V4.0 Premium 维护更新说明（v4.0.4）
 1. 修复 Android 本地客户端黑屏漏判：不再把单纯的 `naturalWidth > 0` 当作图像正常，而是抽样检查当前活动瓦片像素；全黑/空白图块、跨域读取失败、连续请求失败或 7 秒内未得到足量有效瓦片时自动回退。
 2. 地图菜单选择与实际活动图层保持同步，并在地图工具栏显示检测、有效瓦片及自动回退状态。

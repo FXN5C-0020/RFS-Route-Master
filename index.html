@@ -932,7 +932,7 @@ function setMapSourceStatus(text, state="checking"){
   el.textContent = text;
 }
 
-function mapTileHasVisiblePixels(tile){
+function mapTileHasVisiblePixels(tile, layerValue=""){
   if(!tile || !tile.complete || tile.naturalWidth < 16 || tile.naturalHeight < 16) return false;
   try{
     if(!mapTileProbeCanvas) mapTileProbeCanvas = document.createElement("canvas");
@@ -949,14 +949,16 @@ function mapTileHasVisiblePixels(tile){
     }
     return visible >= 4;
   }catch(e){
-    return false;
+    // Google 的公开瓦片在部分 Android WebView 中可以正常显示，但不允许
+    // Canvas 读取像素。不要把这种“可显示但不可读”的图片误判成黑屏。
+    return layerValue === "googleSat" && tile.complete && tile.naturalWidth >= 16;
   }
 }
 
 function getVisibleMapTileHealth(layer){
   const entries = Object.values(layer?._tiles || {}).filter(entry => entry?.el && entry.current !== false);
   const loaded = entries.filter(entry => entry.el.complete && entry.el.naturalWidth > 0);
-  const good = loaded.filter(entry => mapTileHasVisiblePixels(entry.el)).length;
+  const good = loaded.filter(entry => mapTileHasVisiblePixels(entry.el, layer?._rfsLayerValue || "")).length;
   return {total: entries.length, loaded: loaded.length, good, required: Math.min(2, Math.max(1, Math.ceil(Math.max(1, entries.length) * 0.25)))};
 }
 
@@ -977,7 +979,7 @@ function fallbackMapLayer(layerValue, reason){
 function bindMapLayerHealth(layerValue, layer){
   layer.on("tileload", event => {
     if(currentLeafletLayer !== layer || mapTileHealth.layerValue !== layerValue) return;
-    if(mapTileHasVisiblePixels(event.tile)){
+    if(mapTileHasVisiblePixels(event.tile, layerValue)){
       mapTileHealth.good++;
       if(mapTileHealth.good === 1) setMapSourceStatus(`${MAP_LAYER_NAMES[layerValue]} 已检测到可见瓦片 / Visible tiles detected`, "loaded");
     }else{
@@ -1012,7 +1014,7 @@ function watchLayerTiles(layerValue){
     }else{
       fallbackMapLayer(layerValue, health.loaded > 0 ? "blank" : "timeout");
     }
-  }, 7000);
+  }, 3500);
 }
 
 function initLeafletMap(){
@@ -1045,8 +1047,12 @@ function initLeafletMap(){
       }
     });
 
-    const satLayer = L.tileLayer("https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
-      maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'], crossOrigin: true, attribution: '&copy; Google Maps'
+    const satLayer = L.tileLayer("https://{s}.google.com/vt/lyrs=s&hl=en&x={x}&y={y}&z={z}", {
+      maxZoom: 20,
+      subdomains: ['mt0','mt1','mt2','mt3'],
+      // 不给 Google 公开瓦片附加 crossorigin 属性。部分 Android WebView
+      // 会因此阻止图片绘制，表现为地图容器纯黑；地图显示不需要读 Canvas。
+      attribution: '&copy; Google Maps'
     });
     const esriSatLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19, crossOrigin: true, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
@@ -1059,6 +1065,7 @@ function initLeafletMap(){
     });
 
     const onlineMapLayers = {googleSat: satLayer, esriSat: esriSatLayer, topoExplore: topoLayer, osmStreet: osmLayer};
+    for(const [layerValue, layer] of Object.entries(onlineMapLayers)) layer._rfsLayerValue = layerValue;
     for(const [layerValue, layer] of Object.entries(onlineMapLayers)) bindMapLayerHealth(layerValue, layer);
 
     leafletLayers = {
