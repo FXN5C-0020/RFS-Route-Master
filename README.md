@@ -63,7 +63,7 @@ https://fxn5c-0020.github.io/RFS-Route-Master/
 
 📦 下载与构建
 V4.0 Premium GitHub Release：
-https://github.com/FXN5C-0020/RFS-Route-Master/releases/tag/v4.0.1
+https://github.com/FXN5C-0020/RFS-Route-Master/releases/tag/v4.0.2
 
 Release 提供以下三个发布资源：
 `RFS-Route-Master-V4.0-Premium.html`：可直接在现代浏览器中打开的独立网页版本。
@@ -83,11 +83,12 @@ npm run build:windows
 ```
 Android 项目由 Actions 在构建时通过 Capacitor 生成并同步，然后执行 debug 构建。项目未包含面向应用商店发布的 Android release keystore 或 Windows 代码签名证书。
 
-🆕 V4.0 Premium 维护更新说明（v4.0.1）
-1. 修复 Windows/Electron 本地客户端导出：PNG、KML、JSON 和 TXT 使用安全的系统另存为对话框。
-2. 修复 Android 本地客户端导出：文件经应用缓存交给系统分享/保存面板，不依赖公共 Documents 目录权限。
-3. 在机场搜索、地图弹窗和航段代码前增加国家/地区旗标；读取机场 ISO 国家码，并为旧缓存和内置机场提供 ICAO 前缀回退。
-4. 更新中英意免责声明和导出文件说明，明确旗帜仅作地理识别、不表达宗教政治立场或主权判断；本工具严禁用于真实航空运行。
+🆕 V4.0 Premium 维护更新说明（v4.0.2）
+1. 修复启动时 ICAO 国家/地区代码映射表初始化顺序错误，避免主脚本中断导致 Android 与 GitHub Pages 停留在“正在初始化…”且机型控件未填充。
+2. 修复 Windows/Electron 本地客户端导出：PNG、KML、JSON 和 TXT 使用安全的系统另存为对话框。
+3. 修复 Android 本地客户端导出：文件经应用缓存交给系统分享/保存面板，不依赖公共 Documents 目录权限。
+4. 在机场搜索、地图弹窗和航段代码前增加国家/地区旗标；读取机场 ISO 国家码，并为旧缓存和内置机场提供 ICAO 前缀回退。
+5. 更新中英意免责声明和导出文件说明，明确旗帜仅作地理识别、不表达宗教政治立场或主权判断；本工具严禁用于真实航空运行。
 
 ⚠️ 已知限制
 航线距离、航向、时间、油量、备降油量、TOD / TOC 与 RVSM 提示均为模拟用途的简化估算，结果可能与 RFS 实际表现或其他数据源不同。
@@ -126,9 +127,9 @@ RFS-Route-Master/
 本程序提供的机场、地图、天气及机型信息可能不完整、延迟或存在误差；所有性能与计算结果均为未经认证的模拟估算。使用者应自行遵守第三方数据与服务的适用条款，并对使用本程序产生的后果承担责任。
 
 📌 当前版本
-V4.0 Premium（维护版本 v4.0.1）
+V4.0 Premium（维护版本 v4.0.2）
 GitHub Pages：https://fxn5c-0020.github.io/RFS-Route-Master/
-GitHub Release：v4.0.1
+GitHub Release：v4.0.2
 
 💬 反馈与贡献
 欢迎通过 GitHub Issues 提交问题、建议或改进意见：

@@ -620,6 +620,17 @@ const AIRCRAFT = [
   ["Embraer","ERJ","ERJ-145",1550,430,1600,11700,50,37000]
 ].map(x=>({maker:x[0],family:x[1],model:x[2],range:x[3],speed:x[4],burn:x[5],fuel:x[6],pax:x[7],alt:x[8]}));
 
+const ICAO_COUNTRY_PREFIXES = {
+  ZK:"KP", Z:"CN", VH:"HK", VM:"MO", RC:"TW", RJ:"JP", RO:"JP", RK:"KR", RP:"PH",
+  WS:"SG", WM:"MY", WB:"MY", WI:"ID", WA:"ID", VT:"TH", VV:"VN", VN:"NP",
+  OM:"AE", OT:"QA", OE:"SA", OJ:"JO", OI:"IR", OB:"BH", OL:"LB", OK:"KW", OO:"OM", OR:"IQ", OS:"SY", OP:"PK",
+  EG:"GB", LF:"FR", ED:"DE", EH:"NL", LE:"ES", LI:"IT", LS:"CH", LO:"AT", LT:"TR", EK:"DK", EN:"NO", EF:"FI", ES:"SE", EP:"PL", EV:"LV", EY:"LT",
+  UU:"RU", UK:"UA", UA:"KZ", UB:"AZ", UD:"AM", UG:"GE", UT:"UZ",
+  SB:"BR", SA:"AR", SC:"CL", SE:"EC", SK:"CO", SP:"PE", SU:"UY", SV:"VE",
+  MM:"MX", MP:"PA", MR:"CR", MU:"CU", MT:"HT", MD:"DO", MZ:"BZ",
+  K:"US", C:"CA", Y:"AU", NZ:"NZ", U:"RU"
+};
+
 // 内置 102 座国内外核心大机场 + 正在改造/预开业新机场（现役机场排在同 IATA 新机场之前，回车默认命中现役机场）
 const EMBEDDED_AIRPORTS = [
   // --- 中国内地核心干线与重点机场 ---
@@ -759,17 +770,6 @@ function escXML(s){
 function isValidCoord(v){
   return v !== null && v !== undefined && v !== "" && typeof v !== "boolean" && Number.isFinite(Number(v));
 }
-
-const ICAO_COUNTRY_PREFIXES = {
-  ZK:"KP", Z:"CN", VH:"HK", VM:"MO", RC:"TW", RJ:"JP", RO:"JP", RK:"KR", RP:"PH",
-  WS:"SG", WM:"MY", WB:"MY", WI:"ID", WA:"ID", VT:"TH", VV:"VN", VN:"NP",
-  OM:"AE", OT:"QA", OE:"SA", OJ:"JO", OI:"IR", OB:"BH", OL:"LB", OK:"KW", OO:"OM", OR:"IQ", OS:"SY", OP:"PK",
-  EG:"GB", LF:"FR", ED:"DE", EH:"NL", LE:"ES", LI:"IT", LS:"CH", LO:"AT", LT:"TR", EK:"DK", EN:"NO", EF:"FI", ES:"SE", EP:"PL", EV:"LV", EY:"LT",
-  UU:"RU", UK:"UA", UA:"KZ", UB:"AZ", UD:"AM", UG:"GE", UT:"UZ",
-  SB:"BR", SA:"AR", SC:"CL", SE:"EC", SK:"CO", SP:"PE", SU:"UY", SV:"VE",
-  MM:"MX", MP:"PA", MR:"CR", MU:"CU", MT:"HT", MD:"DO", MZ:"BZ",
-  K:"US", C:"CA", Y:"AU", NZ:"NZ", U:"RU"
-};
 
 function inferCountryCodeFromICAO(ident){
   const code = normalizeText(ident).toUpperCase();
