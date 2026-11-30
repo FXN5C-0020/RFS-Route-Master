@@ -13,11 +13,13 @@
 移动端提供分屏、航线参数和全屏地图视图。RFS 单次计划参考上限为 5 段；超过时会显示提示，但不会强制阻止继续添加或计算。
 
 2. 多种地图模式
-目前提供三种地图显示模式：
-Google 卫星地图：在线卫星影像。
-CARTO 暗色地图：在线暗色风格底图。
+目前提供五种地图显示模式：
+Google 卫星地图：默认在线卫星影像。
+Esri World Imagery：在线卫星影像备用源，可在图层菜单中手动选择。
+Esri World Topo：在线地形与道路底图。
+OpenStreetMap：独立在线街道地图备用源，提供道路和地名，但不是卫星影像。
 Canvas 离线矢量地图：使用 Canvas 绘制简化经纬网和机场位置，不加载在线地图底图。
-Leaflet、在线机场数据以及 Google / CARTO 地图图块需要网络连接。Leaflet 资源加载失败时，页面会切换到 Canvas 交互画布作为备用地图。离线模式仅提供简化示意图，不包含真实地形、国界、空域或导航设施信息。
+Leaflet、在线机场数据以及 Google / Esri / OpenStreetMap 在线瓦片需要网络连接。当前在线图层连续加载失败，或等待 10 秒仍没有成功瓦片时，会依次切换：Google 卫星 → Esri 卫星影像 → Esri 地形 → OpenStreetMap → Canvas。Leaflet 资源加载失败时也会使用 Canvas。在线图源是否可用取决于设备网络、网络区域和第三方服务状态。Canvas 离线模式仅提供简化示意图，不包含真实地形、国界、空域或导航设施信息。
 
 3. 飞机数据库
 内置适用于 RFS 模拟规划的多制造商机型参考库，可按制造商与系列筛选，并根据航段需求提供基础机型推荐。
@@ -63,7 +65,7 @@ https://fxn5c-0020.github.io/RFS-Route-Master/
 
 📦 下载与构建
 V4.0 Premium GitHub Release：
-https://github.com/FXN5C-0020/RFS-Route-Master/releases/tag/v4.0.2
+https://github.com/FXN5C-0020/RFS-Route-Master/releases/tag/v4.0.3
 
 Release 提供以下三个发布资源：
 `RFS-Route-Master-V4.0-Premium.html`：可直接在现代浏览器中打开的独立网页版本。
@@ -82,6 +84,12 @@ Windows 安装包可在 Windows 环境中构建：
 npm run build:windows
 ```
 Android 项目由 Actions 在构建时通过 Capacitor 生成并同步，然后执行 debug 构建。项目未包含面向应用商店发布的 Android release keystore 或 Windows 代码签名证书。
+
+🆕 V4.0 Premium 维护更新说明（v4.0.3）
+1. 增加 Esri World Imagery 卫星影像备用源，保留 Google 为默认卫星图层，并新增手动切换选项。
+2. 增加 OpenStreetMap 街道图层，作为独立于 Google 与 Esri 的在线地图备用；注明该图层不是卫星影像。
+3. 优化在线底图连续加载失败或瓦片请求挂起时的自动回退顺序：Google 卫星 → Esri 卫星影像 → Esri 地形 → OpenStreetMap → 离线 Canvas。
+4. 更新地图版权、来源和可用性说明；图源是否可访问仍取决于用户设备、网络区域与第三方服务状态。
 
 🆕 V4.0 Premium 维护更新说明（v4.0.2）
 1. 修复启动时 ICAO 国家/地区代码映射表初始化顺序错误，避免主脚本中断导致 Android 与 GitHub Pages 停留在“正在初始化…”且机型控件未填充。
@@ -127,9 +135,9 @@ RFS-Route-Master/
 本程序提供的机场、地图、天气及机型信息可能不完整、延迟或存在误差；所有性能与计算结果均为未经认证的模拟估算。使用者应自行遵守第三方数据与服务的适用条款，并对使用本程序产生的后果承担责任。
 
 📌 当前版本
-V4.0 Premium（维护版本 v4.0.2）
+V4.0 Premium（维护版本 v4.0.3）
 GitHub Pages：https://fxn5c-0020.github.io/RFS-Route-Master/
-GitHub Release：v4.0.2
+GitHub Release：v4.0.3
 
 💬 反馈与贡献
 欢迎通过 GitHub Issues 提交问题、建议或改进意见：
