@@ -64,7 +64,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish V4.0.6 Release
+    name: Publish V4.1.0 Release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [web, android, windows]
     runs-on: ubuntu-latest
@@ -78,22 +78,22 @@ jobs:
       - name: Rename release assets
         run: |
           mkdir -p publish
-          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.0-Premium.html
-          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.0-Premium.apk
+          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0-Premium.html
+          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0-Premium.apk
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
-          cp "$EXE" publish/RFS-Route-Master-V4.0-Premium.exe
+          cp "$EXE" publish/RFS-Route-Master-V4.1.0-Premium.exe
           sha256sum publish/*
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: RFS 航线大师 V4.0 Premium
+          name: RFS Route Master v4.1.0 Premium
           body: |
-            RFS 航线大师 v4.0.6 发布说明：请勿继续使用 v4.0.0 至 v4.0.5 的旧版网页、独立 HTML、Android APK 或 Windows 资源；这些版本存在重大地图渲染兼容性风险，可能在 Android WebView 中造成 Google 卫星瓦片黑屏或地图不可用。v4.0.6 融合稳定旧版 Google 瓦片加载方式与新版 Esri 卫星、Esri 地形、OpenStreetMap、Canvas 离线模式及失败回退逻辑。Google 公开瓦片不等同于官方 Map Tiles API，是否可用仍取决于网络和第三方服务。仅供 RFS 模拟娱乐参考，严禁用于真实飞行或航空决策。
+            RFS Route Master v4.1.0 release: bundled 49,355 global airport records, local-first startup, independent four-language help, stable map fallbacks, and removal of the temporary New Year test feature. Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
           files: |
-            publish/RFS-Route-Master-V4.0-Premium.html
-            publish/RFS-Route-Master-V4.0-Premium.apk
-            publish/RFS-Route-Master-V4.0-Premium.exe
+            publish/RFS-Route-Master-V4.1.0-Premium.html
+            publish/RFS-Route-Master-V4.1.0-Premium.apk
+            publish/RFS-Route-Master-V4.1.0-Premium.exe
           fail_on_unmatched_files: true
 
   windows:

@@ -1,0 +1,9 @@
+Documentazione di aiuto
+
+RFS Route Master v4.1.0 Premium
+
+Strumento locale per la pianificazione di rotte per i giocatori di Real Flight Simulator, destinato solo a simulazione e studio. Inserisci codici ICAO, IATA o nomi di aeroporti, quindi aggiungi le tratte. Sono disponibili tratte multiple, inversione, ritorno, preferiti, cronologia, waypoint sulla mappa, selezione degli aeromobili, suggerimenti, stime del carburante, METAR, vento in quota e file TXT, JSON, KML e PNG.
+
+Questa versione incorpora 49.355 aeroporti globali nel file HTML e usa i dati locali all'avvio e nella ricerca. Le mappe online e i servizi meteorologici possono richiedere la rete. Il pulsante Help apre la pagina di aiuto; il selettore Languages supporta cinese semplificato, italiano, English (US) ed English (UK).
+
+Importante: tutti i risultati sono stime per simulazione e non devono essere usati per voli reali, navigazione, dispatch, addestramento o decisioni di sicurezza aeronautica.

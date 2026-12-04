@@ -1,0 +1,27 @@
+# RFS Route Master v4.1.0 Update Notes
+
+## Release summary
+
+Version 4.1.0 promotes the local full-database build to the main application while preserving the stable map behavior and core route-planning features from v4.0.6. The temporary Global New Year test experience is intentionally excluded from this release.
+
+## Changes
+
+- Bundled 49,355 global airport records inside `index.html`.
+- Made airport search, map markers and route planning local-first at startup.
+- Preserved Google Satellite loading, Esri Satellite, Esri Topo, OpenStreetMap and offline Canvas fallback modes.
+- Added an independent Help page with a return-to-main-page action.
+- Added Simplified Chinese, Italian, English (US) and English (UK) help content.
+- Added the visible `Languages` label beside the language selector.
+- Added four language-specific plain-text help files under `resources/help/`.
+- Preserved favourites, route history, aircraft selection, smart recommendations, fuel estimates, METAR, upper-air wind and JSON/KML/TXT/PNG file operations.
+- Removed the New Year card, random New Year route generator and New Year-specific help paragraphs.
+- Rewrote the README and release notes in English.
+- No custom airport compatibility warning or runway-check logic was added; compatibility decisions remain with RFS.
+
+## Compatibility warning
+
+Versions v4.0.0 through v4.0.5 are legacy resources with known map-rendering compatibility risk in some Android WebView and network environments. Use v4.1.0 or later instead of mixing older HTML, APK or Windows resources with this release.
+
+## Scope and limitations
+
+This release remains a simulation-only planning aid. It does not provide certified aircraft performance, real flight dispatch, real navigation or aviation safety information. Online maps and weather services still require network access.
