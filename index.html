@@ -39,6 +39,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-
 header{height:56px;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#101a27;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1200}
 .brand{font-size:16px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
 .brand b{color:var(--blue)}
+.help-btn{flex-shrink:0;min-height:36px;padding:6px 10px;font-size:12px;white-space:nowrap;background:#176da7;border:1px solid #38a8ef;color:#fff;border-radius:8px;cursor:pointer}
+.help-btn:hover{background:#238acb}
 #languageSelect{width:auto;min-width:112px;padding:6px 8px;min-height:36px;font-size:12px;flex-shrink:0}
 #dbStatus{margin-left:auto;color:var(--muted);font-size:11px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -140,12 +142,13 @@ body.help-view #helpPage{display:block}
 #gateDecline{background:#35485b}
 
 @media(max-width:440px){
-  header{gap:5px;padding-left:9px;padding-right:9px}
-  .brand{font-size:13px;gap:4px;flex-shrink:1;min-width:0}
+  header{gap:5px;padding-left:9px;padding-right:9px;flex-wrap:wrap;height:auto;min-height:56px}
+  .brand{font-size:13px;gap:4px;flex:1 1 72px;min-width:72px}
   .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #languagesLabel{font-size:9px}
-  #languageSelect{min-width:94px;padding:5px;font-size:11px}
-  #dbStatus{max-width:86px;font-size:10px}
+  #languageSelect{min-width:88px;padding:5px;font-size:11px}
+  .help-btn{font-size:11px;padding:5px 7px}
+  #dbStatus{order:10;flex:1 0 100%;max-width:none;margin-left:0;text-align:left;font-size:10px;min-height:13px}
 }
 @media(max-width:900px){
   .mobile-tabs{display:flex}
