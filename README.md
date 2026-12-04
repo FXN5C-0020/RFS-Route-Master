@@ -6,7 +6,7 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 Use the latest release, **v4.1.0**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.1.0 keeps the stable Google tile-loading approach introduced in v4.0.6, retains Esri Satellite, Esri Topo, OpenStreetMap and the offline Canvas fallback, and adds a fully bundled local airport database with 49,355 records. The release also includes an independent four-language help page. It does not include the temporary New Year test feature.
+Version v4.1.0 keeps the stable Google tile-loading approach introduced in v4.0.6, retains Esri Satellite, Esri Topo, OpenStreetMap and the offline Canvas fallback, and adds an online-preferred airport database with an immediate bundled fallback of 49,355 records. The release also includes an independent four-language help page. It does not include the temporary New Year test feature.
 
 ## Current release
 
@@ -26,7 +26,7 @@ The planner estimates great-circle distance and initial bearing, supports per-le
 
 ### Bundled airport database
 
-The HTML file includes **49,355 global airport records**. Airport search, route planning and the map can start from this local dataset without waiting for an airport CDN. The application may still offer online synchronization or online services where configured, but the local bundled data remains available for offline and weak-network use.
+The HTML file includes **49,355 global airport records** as an immediate fallback. When a network is available, the application starts with the bundled data and then synchronises the full OurAirports database in the background, switching to the online dataset when it succeeds. With no network, the bundled local dataset remains available for airport search, route planning and map markers.
 
 ### Maps
 
@@ -64,7 +64,7 @@ Supported file operations include TXT dispatch-card export, JSON project export/
 
 ### Help and language switching
 
-The top-right **Help / 帮助文档** button opens an independent help page with a return button. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). Four matching plain-text help files are included under `resources/help/`.
+The top-right **Help / 帮助文档** button opens an independent help page with a return button. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). Common Chinese city aliases are also indexed for airport search, including 南京 / Nanjing and other major Chinese cities. Four matching plain-text help files are included under `resources/help/`.
 
 ## Platform resources
 
@@ -79,7 +79,7 @@ The web entry point remains `index.html`; the generated `www/` directory is a bu
 ## v4.1.0 update notes
 
 1. Promoted the local full-database build to the main application entry point.
-2. Bundled 49,355 global airport records for local-first startup and airport search.
+2. Bundled 49,355 global airport records for immediate startup and offline fallback; prefer the online full database when available.
 3. Added the independent four-language help page and a visible Languages label beside the selector.
 4. Preserved the stable map loading and fallback behavior from v4.0.6.
 5. Preserved route planning, aircraft selection, recommendations, fuel estimation, METAR, upper-air wind, favourites, history and file import/export.

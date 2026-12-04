@@ -6,17 +6,21 @@ Version 4.1.0 promotes the local full-database build to the main application whi
 
 ## Changes
 
-- Bundled 49,355 global airport records inside `index.html`.
-- Made airport search, map markers and route planning local-first at startup.
+- Bundled 49,355 global airport records inside `index.html` as the offline fallback, with background online synchronisation when network access is available.
+- Made airport search, map markers and route planning start immediately from the bundled data, then prefer the online full database when connectivity is available.
 - Preserved Google Satellite loading, Esri Satellite, Esri Topo, OpenStreetMap and offline Canvas fallback modes.
 - Added an independent Help page with a return-to-main-page action.
 - Added Simplified Chinese, Italian, English (US) and English (UK) help content.
-- Added the visible `Languages` label beside the language selector.
+- Added the visible `Languages` label beside the language selector and Chinese city aliases such as 南京 / Nanjing for airport search.
 - Added four language-specific plain-text help files under `resources/help/`.
 - Preserved favourites, route history, aircraft selection, smart recommendations, fuel estimates, METAR, upper-air wind and JSON/KML/TXT/PNG file operations.
 - Removed the New Year card, random New Year route generator and New Year-specific help paragraphs.
 - Rewrote the README and release notes in English.
 - No custom airport compatibility warning or runway-check logic was added; compatibility decisions remain with RFS.
+
+## Online database and offline fallback
+
+At startup the application immediately uses the bundled airport records. If the browser has network access, it tries multiple OurAirports mirrors in the background and switches to the merged online database after a successful download. If every source fails, the bundled records remain active.
 
 ## Compatibility warning
 
