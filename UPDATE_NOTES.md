@@ -11,7 +11,7 @@ Version 4.1.0 promotes the local full-database build to the main application whi
 - Preserved Google Satellite loading, Esri Satellite, Esri Topo, OpenStreetMap and offline Canvas fallback modes.
 - Added an independent Help page with a return-to-main-page action.
 - Added Simplified Chinese, Italian, English (US) and English (UK) help content.
-- Added the visible `Languages` label beside the language selector and Chinese city aliases such as 南京 / Nanjing for airport search.
+- Added a global city-alias index keyed by airport identifier, using OurAirports municipality names plus GeoNames Chinese and Italian alternate names where available. Examples include 洛杉矶 / Los Angeles / Los Ángeles, 南京 / Nanjing, Roma and Londra.
 - Added four language-specific plain-text help files under `resources/help/`.
 - Preserved favourites, route history, aircraft selection, smart recommendations, fuel estimates, METAR, upper-air wind and JSON/KML/TXT/PNG file operations.
 - Removed the New Year card, random New Year route generator and New Year-specific help paragraphs.

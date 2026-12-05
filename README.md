@@ -64,7 +64,7 @@ Supported file operations include TXT dispatch-card export, JSON project export/
 
 ### Help and language switching
 
-The top-right **Help / 帮助文档** button opens an independent help page with a return button. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). Common Chinese city aliases are also indexed for airport search, including 南京 / Nanjing and other major Chinese cities. Four matching plain-text help files are included under `resources/help/`.
+The top-right **Help / 帮助文档** button opens an independent help page with a return button. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files are included under `resources/help/`.
 
 ## Platform resources
 
@@ -79,7 +79,7 @@ The web entry point remains `index.html`; the generated `www/` directory is a bu
 ## v4.1.0 update notes
 
 1. Promoted the local full-database build to the main application entry point.
-2. Bundled 49,355 global airport records for immediate startup and offline fallback; prefer the online full database when available.
+2. Bundled 49,355 global airport records for immediate startup and offline fallback; prefer the online full database when available. Added a global city-alias index covering the online airport identifiers for English, Chinese and Italian search terms.
 3. Added the independent four-language help page and a visible Languages label beside the selector.
 4. Preserved the stable map loading and fallback behavior from v4.0.6.
 5. Preserved route planning, aircraft selection, recommendations, fuel estimation, METAR, upper-air wind, favourites, history and file import/export.
