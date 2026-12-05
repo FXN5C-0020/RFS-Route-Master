@@ -1,4 +1,13 @@
-# RFS Route Master v4.1.0.1 Update Notes
+# RFS Route Master v4.1.0.2 Update Notes
+
+## v4.1.0.2 KML repair release
+
+This repair release addresses KML export compatibility and naming.
+
+- KML filenames now explicitly use the first departure ICAO and final arrival ICAO: `<DEP>-<ARR>.kml`.
+- Short routes retain their generated coordinate points. Longer routes are uniformly reduced to a maximum of 15 coordinate points, preserving the first and last route points.
+- Research against the official RFS Wiki found that RFS documents custom waypoint support and a maximum of five flight-plan legs, but does not publish a fixed KML coordinate limit. The 15-point cap is therefore a conservative compatibility policy, not an official RFS limit.
+- KML remains standard XML with `LineString` coordinates in longitude, latitude, altitude order.
 
 ## v4.1.0.1 repair release
 

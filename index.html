@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>RFS 航线大师 V4.1.0.1 Premium (Global Local Data Edition)</title>
-<meta name="description" content="RFS 航线大师 V4.1.0.1 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
+<title>RFS 航线大师 V4.1.0.2 Premium (Global Local Data Edition)</title>
+<meta name="description" content="RFS 航线大师 V4.1.0.2 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RFS 航线大师 V4.1.0.1 Premium">
+<meta property="og:title" content="RFS 航线大师 V4.1.0.2 Premium">
 <meta property="og:description" content="面向 Real Flight Simulator 玩家的一站式航线规划辅助工具。仅供模拟飞行娱乐使用，不得用于真实航空运行。">
 <meta property="og:url" content="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <meta property="og:site_name" content="RFS 航线大师">
@@ -19,7 +19,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "RFS 航线大师 V4.1.0.1 Premium",
+  "name": "RFS 航线大师 V4.1.0.2 Premium",
   "url": "https://fxn5c-0020.github.io/RFS-Route-Master/",
   "description": "为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、模拟飞行参数估算、地图及航迹文件互通。仅用于游戏模拟。",
   "applicationCategory": "TravelApplication",
@@ -181,7 +181,7 @@ body.help-view #helpPage{display:block}
 </div>
 
 <header>
-  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.1.0.1 Premium</span></div>
+  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.1.0.2 Premium</span></div>
   <span id="languagesLabel">Languages</span>
   <select id="languageSelect" aria-label="Languages" onchange="setLanguage(this.value)">
     <option value="zh-CN">简体中文</option>
@@ -501,8 +501,8 @@ function applyLanguage(){
 
   document.documentElement.lang = currentLanguage;
   document.title = currentLanguage === "zh-CN"
-    ? "RFS 航线大师 V4.1.0.1 Premium (Global Local Data Edition)"
-    : `RFS ${staticText("航线大师")} V4.1.0.1 Premium`;
+    ? "RFS 航线大师 V4.1.0.2 Premium (Global Local Data Edition)"
+    : `RFS ${staticText("航线大师")} V4.1.0.2 Premium`;
   document.getElementById("languageSelect").value = currentLanguage;
   updateAirportFilterButtons();
 
@@ -2398,7 +2398,18 @@ async function triggerDownload(blob, fileName){
   }, 1500);
 }
 
-// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（首尾精确停在 28 NM 终端区边界，中间经停完整保留，高度写标准米）
+// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（首尾停在 28 NM 终端区边界，长航线最多 15 个坐标点，高度写标准米）
+const MAX_KML_POINTS = 15;
+function limitKmlPoints(points, maxPoints = MAX_KML_POINTS){
+  if(points.length <= maxPoints) return points;
+  const out = [];
+  for(let i = 0; i < maxPoints; i++){
+    const index = Math.round(i * (points.length - 1) / (maxPoints - 1));
+    out.push(points[index]);
+  }
+  return out;
+}
+
 function exportKML(){
   if(!legs.length){ alert(fmt("noLegs")); return; }
   let p = sanitizeNumericInputs(true);
@@ -2409,7 +2420,7 @@ function exportKML(){
   let fileName = `${firstDep}-${lastArr}.kml`;
   const BOUNDARY_NM = 28;
 
-  let coordLines = [];
+  let routePoints = [];
   legs.forEach((l, idx) => {
     let isFirstLeg = (idx === 0);
     let isLastLeg  = (idx === legs.length - 1);
@@ -2451,10 +2462,12 @@ function exportKML(){
     else if(!filtered.length && pts.length) filtered = [pts[0]];
 
     let legAltMeters=Math.round((Number(l.cruiseAlt)||p.cruiseAlt)*FT_TO_M);
-    filtered.forEach(pt => {
-      coordLines.push(`${pt[1].toFixed(5)},${pt[0].toFixed(5)},${legAltMeters}`);
-    });
+    filtered.forEach(pt => routePoints.push({lon: pt[1], lat: pt[0], alt: legAltMeters}));
   });
+
+  const coordLines = limitKmlPoints(routePoints).map(pt =>
+    `${pt.lon.toFixed(5)},${pt.lat.toFixed(5)},${pt.alt}`
+  );
 
   let kml = `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">

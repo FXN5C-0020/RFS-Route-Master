@@ -1,6 +1,6 @@
 帮助文档
 
-RFS 航线大师 v4.1.0.1 Premium
+RFS 航线大师 v4.1.0.2 Premium
 
 这是面向 Real Flight Simulator 玩家​​的在线优先，离线兜底航线规划工具，仅供模拟和学习参考。输入 ICAO、IATA 或机场名称，选择结果后添加航段。支持多航段、交换、返程、撤销、收藏、历史记录、地图航路点、飞机选择、智能推荐、燃油估算、METAR、高空风以及 TXT、JSON、KML、PNG 文件操作。
 

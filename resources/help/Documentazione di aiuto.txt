@@ -1,6 +1,6 @@
 Documentazione di aiuto
 
-RFS Route Master v4.1.0.1 Premium
+RFS Route Master v4.1.0.2 Premium
 
 Strumento con database online preferito e fallback locale per la pianificazione di rotte per i giocatori di Real Flight Simulator, destinato solo a simulazione e studio. Inserisci codici ICAO, IATA o nomi di aeroporti, quindi aggiungi le tratte. Sono disponibili tratte multiple, inversione, ritorno, preferiti, cronologia, waypoint sulla mappa, selezione degli aeromobili, suggerimenti, stime del carburante, METAR, vento in quota e file TXT, JSON, KML e PNG.
 

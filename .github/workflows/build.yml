@@ -64,7 +64,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish V4.1.0.1 Release
+    name: Publish V4.1.0.2 Release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [web, android, windows]
     runs-on: ubuntu-latest
@@ -78,22 +78,22 @@ jobs:
       - name: Rename release assets
         run: |
           mkdir -p publish
-          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0.1-Premium.html
-          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0.1-Premium.apk
+          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0.2-Premium.html
+          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0.2-Premium.apk
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
-          cp "$EXE" publish/RFS-Route-Master-V4.1.0.1-Premium.exe
+          cp "$EXE" publish/RFS-Route-Master-V4.1.0.2-Premium.exe
           sha256sum publish/*
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: RFS Route Master v4.1.0.1 Premium
+          name: RFS Route Master v4.1.0.2 Premium
           body: |
-            RFS Route Master v4.1.0.1 repair release: fixes the known issues after v4.1.0, including global multilingual airport-city search, online-preferred airport synchronisation with bundled offline fallback, and synchronized release version labels. It retains 49,355 bundled global airport records, independent four-language help, stable map fallbacks, and removal of the temporary New Year test feature. Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
+            RFS Route Master v4.1.0.2 repair release: fixes KML export naming and waypoint density while retaining global multilingual airport-city search, online-preferred airport synchronisation with bundled offline fallback, 49,355 bundled global airport records, independent four-language help, stable map fallbacks, and removal of the temporary New Year test feature. Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
           files: |
-            publish/RFS-Route-Master-V4.1.0.1-Premium.html
-            publish/RFS-Route-Master-V4.1.0.1-Premium.apk
-            publish/RFS-Route-Master-V4.1.0.1-Premium.exe
+            publish/RFS-Route-Master-V4.1.0.2-Premium.html
+            publish/RFS-Route-Master-V4.1.0.2-Premium.apk
+            publish/RFS-Route-Master-V4.1.0.2-Premium.exe
           fail_on_unmatched_files: true
 
   windows:

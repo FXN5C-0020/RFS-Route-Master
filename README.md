@@ -1,16 +1,16 @@
-# RFS Route Master v4.1.0.1 Premium
+# RFS Route Master v4.1.0.2 Premium
 
 RFS Route Master is a local-first route planning assistant for **Real Flight Simulator (RFS)** players. It is delivered as a single-page web application and can also be packaged as a GitHub Pages site, standalone HTML file, Android debug APK, or Windows desktop application. All route, aircraft, fuel, weather and map results are for simulation and learning only.
 
 ## Version and safety notice
 
-Use the latest repair release, **v4.1.0.1**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
+Use the latest repair release, **v4.1.0.2**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.1.0.1 is the repair release after v4.1.0. It keeps the stable Google tile-loading approach introduced in v4.0.6, retains Esri Satellite, Esri Topo, OpenStreetMap and the offline Canvas fallback, and fixes the online-preferred airport database, global multilingual city search and synchronized release version labels. It includes an immediate bundled fallback of 49,355 records and an independent four-language help page. It does not include the temporary New Year test feature.
+Version v4.1.0.2 is the repair release after v4.1.0.1. It keeps the stable Google tile-loading approach introduced in v4.0.6, retains Esri Satellite, Esri Topo, OpenStreetMap and the offline Canvas fallback, and fixes KML export naming and waypoint density while preserving the online-preferred airport database, global multilingual city search and synchronized release version labels. It includes an immediate bundled fallback of 49,355 records and an independent four-language help page. It does not include the temporary New Year test feature.
 
 ## Current release
 
-- Version: **v4.1.0.1**
+- Version: **v4.1.0.2**
 - GitHub Pages: <https://fxn5c-0020.github.io/RFS-Route-Master/>
 - Repository: <https://github.com/FXN5C-0020/RFS-Route-Master>
 - Supported environments: modern browsers, Android and Windows
@@ -76,13 +76,13 @@ GitHub Actions can build the same `index.html` into three platform resources whe
 
 The web entry point remains `index.html`; the generated `www/` directory is a build output and is not the source of truth.
 
-## v4.1.0.1 repair notes
+## v4.1.0.2 repair notes
 
-1. Published the known-issues repair release as **v4.1.0.1**.
-2. Added global multilingual airport-city search for English, Simplified Chinese and Italian terms, including `洛杉矶`, `Los Angeles`, `Los Ángeles`, `Roma` and `Londra`.
-3. Kept online database synchronisation as the preferred source while preserving the bundled 49,355-airport offline fallback.
-4. Synchronized the version number across the web app, Electron wrapper, package metadata, GitHub Actions release names and downloadable assets.
-5. Preserved all v4.1.0 features and the removal of the temporary New Year test feature.
+1. Published the known-issues repair release as **v4.1.0.2**.
+2. Fixed KML export names to use the first departure ICAO and final arrival ICAO in the form `<DEP>-<ARR>.kml`.
+3. Made KML waypoint density adaptive: short routes keep their generated points, while longer routes are uniformly reduced to at most 15 coordinate points with the first and last points preserved.
+4. Kept online database synchronisation as the preferred source while preserving the bundled 49,355-airport offline fallback and global multilingual city search.
+5. Preserved all v4.1.0.1 features and the removal of the temporary New Year test feature.
 
 ## v4.1.0 base release notes
 
