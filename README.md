@@ -80,7 +80,7 @@ The web entry point remains `index.html`; the generated `www/` directory is a bu
 
 1. Published the known-issues repair release as **v4.1.0.2**.
 2. Fixed KML export names to use the first departure ICAO and final arrival ICAO in the form `<DEP>-<ARR>.kml`.
-3. Made KML waypoint density adaptive: short routes keep their generated points, while longer routes are uniformly reduced to at most 15 coordinate points with the first and last points preserved.
+3. Made KML waypoint density adaptive: short routes use about 15–25 coordinate points, while long routes use about 30–50 points; the first and last route points are preserved.
 4. Kept online database synchronisation as the preferred source while preserving the bundled 49,355-airport offline fallback and global multilingual city search.
 5. Preserved all v4.1.0.1 features and the removal of the temporary New Year test feature.
 

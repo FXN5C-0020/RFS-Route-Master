@@ -5,7 +5,7 @@
 This repair release addresses KML export compatibility and naming.
 
 - KML filenames now explicitly use the first departure ICAO and final arrival ICAO: `<DEP>-<ARR>.kml`.
-- Short routes retain their generated coordinate points. Longer routes are uniformly reduced to a maximum of 15 coordinate points, preserving the first and last route points.
+- KML waypoint density is now adaptive: short routes use about 15–25 coordinate points, medium routes about 25–35, and long routes about 30–50, preserving the first and last route points.
 - Research against the official RFS Wiki found that RFS documents custom waypoint support and a maximum of five flight-plan legs, but does not publish a fixed KML coordinate limit. The 15-point cap is therefore a conservative compatibility policy, not an official RFS limit.
 - KML remains standard XML with `LineString` coordinates in longitude, latitude, altitude order.
 

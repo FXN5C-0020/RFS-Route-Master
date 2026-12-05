@@ -2398,9 +2398,16 @@ async function triggerDownload(blob, fileName){
   }, 1500);
 }
 
-// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（首尾停在 28 NM 终端区边界，长航线最多 15 个坐标点，高度写标准米）
-const MAX_KML_POINTS = 15;
-function limitKmlPoints(points, maxPoints = MAX_KML_POINTS){
+// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（首尾停在 28 NM 终端区边界，按航程自适应航点密度，高度写标准米）
+function kmlPointBudget(distanceNm){
+  if(distanceNm <= 800) return 15;
+  if(distanceNm <= 2500) return 25;
+  if(distanceNm <= 5000) return 35;
+  if(distanceNm <= 8000) return 45;
+  return 50;
+}
+
+function limitKmlPoints(points, maxPoints){
   if(points.length <= maxPoints) return points;
   const out = [];
   for(let i = 0; i < maxPoints; i++){
@@ -2419,6 +2426,8 @@ function exportKML(){
   let altMeters = Math.round(p.cruiseAlt * FT_TO_M);
   let fileName = `${firstDep}-${lastArr}.kml`;
   const BOUNDARY_NM = 28;
+  const totalRouteNm = legs.reduce((sum, leg) => sum + waypointDistance(leg), 0);
+  const maxKmlPoints = kmlPointBudget(totalRouteNm);
 
   let routePoints = [];
   legs.forEach((l, idx) => {
@@ -2465,7 +2474,7 @@ function exportKML(){
     filtered.forEach(pt => routePoints.push({lon: pt[1], lat: pt[0], alt: legAltMeters}));
   });
 
-  const coordLines = limitKmlPoints(routePoints).map(pt =>
+  const coordLines = limitKmlPoints(routePoints, maxKmlPoints).map(pt =>
     `${pt.lon.toFixed(5)},${pt.lat.toFixed(5)},${pt.alt}`
   );
 
