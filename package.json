@@ -1,6 +1,6 @@
 {
   "name": "rfs-route-master",
-  "version": "4.1.0.1",
+  "version": "4.1.0",
   "private": true,
   "description": "RFS Route Master v4.1.0.1 Premium desktop and Android wrappers",
   "main": "electron/main.cjs",

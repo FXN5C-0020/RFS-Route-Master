@@ -7,6 +7,7 @@ This is the known-issues repair release after v4.1.0.
 - Added global multilingual airport-city search using English, Simplified Chinese and Italian city terms where alternate names are available, while retaining the English municipality fallback for every airport record.
 - Preserved online-preferred OurAirports synchronisation and the bundled 49,355-airport offline database.
 - Synchronized the v4.1.0.1 version label across the web page, Electron wrapper, package metadata, GitHub Actions workflow and release assets.
+- Kept the internal Electron package version at semver-compatible `4.1.0`; the public repair release, UI labels and Git tag are `v4.1.0.1` because Electron Builder rejects four-part package versions.
 - Verified the online runtime status at 49,365 airports and 73 aircraft types.
 - Preserved the four-language Help page and all v4.1.0 functionality.
 
