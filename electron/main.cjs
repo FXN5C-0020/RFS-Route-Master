@@ -62,7 +62,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 640,
     backgroundColor: '#0a111b',
-    title: 'RFS Route Master v4.1.0 Premium',
+    title: 'RFS Route Master v4.1.0.1 Premium',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

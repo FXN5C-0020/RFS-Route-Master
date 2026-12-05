@@ -1,4 +1,14 @@
-# RFS Route Master v4.1.0 Update Notes
+# RFS Route Master v4.1.0.1 Update Notes
+
+## v4.1.0.1 repair release
+
+This is the known-issues repair release after v4.1.0.
+
+- Added global multilingual airport-city search using English, Simplified Chinese and Italian city terms where alternate names are available, while retaining the English municipality fallback for every airport record.
+- Preserved online-preferred OurAirports synchronisation and the bundled 49,355-airport offline database.
+- Synchronized the v4.1.0.1 version label across the web page, Electron wrapper, package metadata, GitHub Actions workflow and release assets.
+- Verified the online runtime status at 49,365 airports and 73 aircraft types.
+- Preserved the four-language Help page and all v4.1.0 functionality.
 
 ## Release summary
 
@@ -24,7 +34,7 @@ At startup the application immediately uses the bundled airport records. If the 
 
 ## Compatibility warning
 
-Versions v4.0.0 through v4.0.5 are legacy resources with known map-rendering compatibility risk in some Android WebView and network environments. Use v4.1.0 or later instead of mixing older HTML, APK or Windows resources with this release.
+Versions v4.0.0 through v4.0.5 are legacy resources with known map-rendering compatibility risk in some Android WebView and network environments. Use v4.1.0.1 or later instead of mixing older HTML, APK or Windows resources with this release.
 
 ## Scope and limitations
 
