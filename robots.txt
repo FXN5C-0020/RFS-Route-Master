@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fxn5c-0020.github.io/RFS-Route-Master/sitemap.xml

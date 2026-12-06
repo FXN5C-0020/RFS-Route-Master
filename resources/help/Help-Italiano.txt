@@ -1,11 +1,11 @@
-RFS Route Master v4.1.0.2 Premium
+RFS Route Master v4.1.0.3 Premium
 使用教程四语-Italiano
 
 1. Scopo e avvertenze iniziali
 
 RFS Route Master è uno strumento comunitario non ufficiale per i giocatori di Real Flight Simulator (RFS). Serve a pianificare rotte simulate, consultare stime e organizzare file. Non è un prodotto ufficiale RFS e non è uno strumento per navigazione, dispatch, addestramento o sicurezza aeronautica reali.
 
-La versione 4.1.0.2 contiene direttamente nel file HTML 49.355 record aeroportuali globali. Anche senza rete è possibile cercare aeroporti, creare tratte, calcolare una rotta e usare le funzioni locali. Quando la rete è disponibile, il programma prova a sincronizzare in background il database online OurAirports; se la sincronizzazione fallisce, continua a usare il database locale.
+La versione 4.1.0.3 contiene direttamente nel file HTML 49.355 record aeroportuali globali. Anche senza rete è possibile cercare aeroporti, creare tratte, calcolare una rotta e usare le funzioni locali. Quando la rete è disponibile, il programma prova a sincronizzare in background il database online OurAirports; se la sincronizzazione fallisce, continua a usare il database locale.
 
 Tutti i valori di aeromobile, distanza, tempo, carburante, meteo e rotta sono stime per simulazione. Non usare file TXT, JSON, KML, PNG o schede di dispatch per voli reali.
 

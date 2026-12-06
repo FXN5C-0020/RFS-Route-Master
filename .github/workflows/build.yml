@@ -64,7 +64,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish V4.1.0.2 Release
+    name: Publish V4.1.0.3 Release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [web, android, windows]
     runs-on: ubuntu-latest
@@ -79,30 +79,46 @@ jobs:
       - name: Rename release assets
         run: |
           mkdir -p publish
-          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0.2-Premium.html
-          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0.2-Premium.apk
+          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0.3-Premium.html
+          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0.3-Premium.apk
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
-          cp "$EXE" publish/RFS-Route-Master-V4.1.0.2-Premium.exe
+          cp "$EXE" publish/RFS-Route-Master-V4.1.0.3-Premium.exe
           cp "resources/help/Help-Chinese.txt" "publish/Help-Chinese.txt"
           cp "resources/help/Help-Italiano.txt" "publish/Help-Italiano.txt"
           cp "resources/help/Help-English-US.txt" "publish/Help-English-US.txt"
           cp "resources/help/Help-English-UK.txt" "publish/Help-English-UK.txt"
-          sha256sum publish/*
+          ( cd publish && sha256sum RFS-*.html RFS-*.apk RFS-*.exe Help-*.txt > SHA256SUMS.txt )
+          cat publish/SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: RFS Route Master v4.1.0.2 Premium
+          name: RFS Route Master v4.1.0.3 Premium
           body: |
-            RFS Route Master v4.1.0.2 repair release: fixes KML export naming and adaptive waypoint density (about 15-25 points for short routes and 30-50 for long routes) while retaining global multilingual airport-city search, online-preferred airport synchronisation with bundled offline fallback, 49,355 bundled global airport records, strengthened four-language in-app help, four detailed tutorial TXT files, stable map fallbacks, and removal of the temporary New Year test feature. Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
+            RFS Route Master v4.1.0.3 is a low-risk maintenance release after v4.1.0.2.
+
+            Fixed:
+            - Empty alternate input no longer resolves to CA-1291 or another duplicate airport record.
+            - METAR QNH treats altim as hPa and only converts values below 100 from inHg.
+            - Draft and JSON round-trips preserve per-leg cruise altitude and validated waypoints.
+            - Default passenger count reduced from 180 to 120 for the default A220-100.
+            - Narrow-screen header keeps the brand visible and hides the version badge below 440 px.
+            - Help button localized as 帮助文档 / Guida / Help; PNG card and watermark now use v4.1.0.3.
+            - Added favicon, apple-touch icon, web manifest, Open Graph/Twitter image, robots.txt and refreshed sitemap.
+            - Release now includes SHA256SUMS.txt.
+
+            Unchanged by design: multi-leg fuel semantics, airport database composition, METAR CORS behavior and the single-file performance architecture. See the repository README and UPDATE_NOTES for known limitations.
+
+            Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
           files: |
-            publish/RFS-Route-Master-V4.1.0.2-Premium.html
-            publish/RFS-Route-Master-V4.1.0.2-Premium.apk
-            publish/RFS-Route-Master-V4.1.0.2-Premium.exe
+            publish/RFS-Route-Master-V4.1.0.3-Premium.html
+            publish/RFS-Route-Master-V4.1.0.3-Premium.apk
+            publish/RFS-Route-Master-V4.1.0.3-Premium.exe
             publish/Help-Chinese.txt
             publish/Help-Italiano.txt
             publish/Help-English-US.txt
             publish/Help-English-UK.txt
+            publish/SHA256SUMS.txt
           fail_on_unmatched_files: true
 
   windows:

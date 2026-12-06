@@ -4,22 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>RFS 航线大师 V4.1.0.2 Premium (Global Local Data Edition)</title>
-<meta name="description" content="RFS 航线大师 V4.1.0.2 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
+<title>RFS 航线大师 V4.1.0.3 Premium (Global Local Data Edition)</title>
+<meta name="description" content="RFS 航线大师 V4.1.0.3 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://fxn5c-0020.github.io/RFS-Route-Master/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="RFS 航线大师">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RFS 航线大师 V4.1.0.2 Premium">
+<meta property="og:title" content="RFS 航线大师 V4.1.0.3 Premium">
 <meta property="og:description" content="面向 Real Flight Simulator 玩家的一站式航线规划辅助工具。仅供模拟飞行娱乐使用，不得用于真实航空运行。">
 <meta property="og:url" content="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <meta property="og:site_name" content="RFS 航线大师">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://fxn5c-0020.github.io/RFS-Route-Master/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RFS 航线大师 / RFS Route Master">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RFS 航线大师 V4.1.0.3 Premium">
+<meta name="twitter:description" content="面向 Real Flight Simulator 玩家的模拟航线规划工具，仅供游戏与学习参考。">
+<meta name="twitter:image" content="https://fxn5c-0020.github.io/RFS-Route-Master/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "RFS 航线大师 V4.1.0.2 Premium",
+  "name": "RFS 航线大师 V4.1.0.3 Premium",
   "url": "https://fxn5c-0020.github.io/RFS-Route-Master/",
   "description": "为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、模拟飞行参数估算、地图及航迹文件互通。仅用于游戏模拟。",
   "applicationCategory": "TravelApplication",
@@ -143,8 +154,9 @@ body.help-view #helpPage{display:block}
 
 @media(max-width:440px){
   header{gap:5px;padding-left:9px;padding-right:9px;flex-wrap:wrap;height:auto;min-height:56px}
-  .brand{font-size:13px;gap:4px;flex:1 1 72px;min-width:72px}
+  .brand{font-size:13px;gap:4px;flex:1 1 auto;min-width:0}
   .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{display:none}
   #languagesLabel{font-size:9px}
   #languageSelect{min-width:88px;padding:5px;font-size:11px}
   .help-btn{font-size:11px;padding:5px 7px}
@@ -168,20 +180,22 @@ body.help-view #helpPage{display:block}
 <div id="disclaimerGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <section class="gate-card">
   <h1 id="gateTitle">使用前强制确认 / Disclaimer Acceptance</h1>
-  <p>继续使用前，请阅读并确认以下条款。本确认状态仅保存在当前浏览器/设备的本地存储中，不会上传。</p>
+  <p>继续使用前，请阅读并确认以下条款。本确认状态仅保存在当前浏览器/设备的本地存储中，不会上传；清除站点数据后需要重新确认。</p>
   <ul>
    <li><b>本程序仅用于 RFS 等飞行模拟游戏、娱乐及航空爱好者学习参考，不构成真实航空运行、训练或签派工具。</b></li>
-   <li><b>严禁将本程序及其生成的航线、坐标、性能、燃油、气象或放行数据用于真实飞行、导航、飞行计划或任何现实航空决策。</b>所有结果均可能不准确、不完整或过时。</li>
+   <li><b>严禁将本程序及其生成的航线、坐标、性能、燃油、气象或放行数据用于真实飞行、导航、飞行计划或任何现实航空决策。</b>所有结果均为简化模拟估算，可能不准确、不完整、过时或不可用，且不提供任何明示或默示担保。</li>
+   <li><b>地图、机场、气象和城市别名来自第三方服务或数据集。</b>相关服务可能变更、限流、要求署名或停止提供；本程序不代表、也不隶属于 Google、Esri、OpenStreetMap、OurAirports、GeoNames、RFS 或其开发者。使用在线功能时，请求可能发送给相应服务商并按其实施的条款和日志政策处理。</li>
+   <li><b>本程序不运营开发者云端用户数据库。</b>收藏、草稿、语言和确认状态只保存在本地；请勿在搜索框、备注或工程文件中输入密码、证件号、支付信息或精确住址等敏感信息。</li>
    <li><b>本程序不表达任何宗教或政治立场。</b>国旗/地区旗仅用于机场地理识别，不表示对任何地区主权或政治地位的认可、否定或判断。</li>
-   <li>你须自行承担模拟用途之外使用本程序的全部风险。若不同意，请勿继续使用。</li>
+   <li><b>许可证与源码：</b>本程序以 GPL-3.0 发布，源码公开于 GitHub 仓库；许可证不构成对第三方地图、数据、商标或服务条款的授权。若不同意上述条款，请勿继续使用。</li>
   </ul>
-  <p>By continuing, you confirm this tool is for flight-simulation entertainment only, never for real-world aviation decisions. Flags and regional symbols identify airport locations only and do not express religious or political positions or judgments about sovereignty or political status. Acceptance is stored locally on this device.</p>
+  <p>By continuing, you confirm this tool is for flight-simulation entertainment and learning only, never for real-world aviation, navigation, dispatch, training or safety decisions. Outputs are simplified estimates provided without warranty. Maps, airport records and weather data come from third-party providers with their own terms; this project is not affiliated with or endorsed by them. Favourites, drafts and acceptance status are stored locally, and online requests may reach the selected provider. The software is licensed under GPL-3.0; that licence does not grant rights to third-party content. Flags and regional symbols identify airport locations only and do not express religious or political positions or judgments about sovereignty or political status.</p>
   <div class="gate-actions"><button id="gateAccept" onclick="acceptDisclaimer()">我已阅读并同意，继续使用</button><button id="gateDecline" onclick="declineDisclaimer()">不同意 / 退出</button></div>
  </section>
 </div>
 
 <header>
-  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.1.0.2 Premium</span></div>
+  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.1.0.3 Premium</span></div>
   <span id="languagesLabel">Languages</span>
   <select id="languageSelect" aria-label="Languages" onchange="setLanguage(this.value)">
     <option value="zh-CN">简体中文</option>
@@ -248,7 +262,7 @@ body.help-view #helpPage{display:block}
   <h2>⛽ 燃油、载荷与运行参数</h2>
   <div class="grid2">
    <div><label>航班号 / 呼号</label><input id="callsign" value="CES126" oninput="saveDraft()" onchange="saveDraft()"></div>
-   <div><label>乘客人数 (0=全货机)</label><input id="pax" type="number" min="0" max="1000" value="180" oninput="saveDraft()" onchange="saveDraft()"></div>
+   <div><label>乘客人数 (0=全货机)</label><input id="pax" type="number" min="0" max="1000" value="120" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>货物重量 kg</label><input id="cargo" type="number" min="0" max="300000" value="5000" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>计划巡航高度 ft</label><input id="cruiseAlt" type="number" min="1000" max="65000" value="39000" oninput="saveDraft()" onchange="saveDraft()"></div>
    <div><label>计划巡航速度 kt</label><input id="cruiseSpeed" type="number" min="80" max="1500" value="450" oninput="saveDraft()" onchange="saveDraft()"></div>
@@ -501,8 +515,8 @@ function applyLanguage(){
 
   document.documentElement.lang = currentLanguage;
   document.title = currentLanguage === "zh-CN"
-    ? "RFS 航线大师 V4.1.0.2 Premium (Global Local Data Edition)"
-    : `RFS ${staticText("航线大师")} V4.1.0.2 Premium`;
+    ? "RFS 航线大师 V4.1.0.3 Premium (Global Local Data Edition)"
+    : `RFS ${staticText("航线大师")} V4.1.0.3 Premium`;
   document.getElementById("languageSelect").value = currentLanguage;
   updateAirportFilterButtons();
 
@@ -525,10 +539,10 @@ function applyLanguage(){
 
   const disclaimer = document.querySelector(".disclaimer");
   const disclaimerHTML = [
-    '<b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>3. 全球机场基础坐标引用自开源项目 OurAirports；在线地图图层由 Google、Esri 与 OpenStreetMap 提供并受各自版权和服务条款约束。<br>4. 本工具不表达任何宗教或政治立场；国旗/地区旗仅用于地理识别，不代表任何主权或政治地位判断。',
-    '<b>⚠️ Avvertenza per la simulazione:</b><br>1. Questo strumento è progettato per <i>Real Flight Simulator (RFS)</i> e per lo studio degli appassionati di aviazione. Prestazioni, rotte ortodromiche e stime del carburante sono <b>approssimazioni per simulazione</b>.<br>2. <b>È severamente vietato usare dati, rotte o piani generati da questo strumento per voli, navigazione o decisioni operative reali.</b><br>3. Le coordinate aeroportuali provengono da OurAirports; le mappe online sono fornite da Google, Esri e OpenStreetMap e sono soggette ai rispettivi termini.<br>4. Nessuna posizione religiosa o politica è espressa; le bandiere e i simboli regionali servono solo per l’identificazione geografica e non giudicano sovranità o status politico.',
-    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map layers are provided by Google, Esri and OpenStreetMap and are subject to their respective terms.<br>4. No religious or political position is expressed; flags and regional symbols are for geographic identification only and do not judge sovereignty or political status.',
-    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map layers are provided by Google, Esri and OpenStreetMap and are subject to their respective terms.<br>4. No religious or political position is expressed; flags and regional symbols are for geographic identification only and do not judge sovereignty or political status.'
+    '<b>⚠️ 模拟飞行免责声明 (Disclaimer)：</b><br>1. 本工具专为 <i>Real Flight Simulator (RFS)</i> 等飞行模拟游戏与航空爱好者学习设计，内置机型性能、大圆航线与燃油估算模型均为<b>模拟近似计算</b>。<br>2. <b>严禁将本工具生成的任何数据、航迹或放行单用于真实世界航空飞行、导航或签派决策。</b><br>3. 全球机场基础坐标引用自开源项目 OurAirports；在线地图图层由 Google、Esri 与 OpenStreetMap 提供并受各自版权和服务条款约束。<br>4. 本工具不表达任何宗教或政治立场；国旗/地区旗仅用于地理识别，不代表任何主权或政治地位判断。<br>5. 本程序不运营云端用户数据库，收藏、草稿和确认状态仅保存在本地；在线请求会发送给相应服务商。结果不提供任何明示或默示担保；GPL-3.0 仅覆盖本程序，不覆盖第三方内容。',
+    '<b>⚠️ Avvertenza per la simulazione:</b><br>1. Questo strumento è progettato per <i>Real Flight Simulator (RFS)</i> e per lo studio degli appassionati di aviazione. Prestazioni, rotte ortodromiche e stime del carburante sono <b>approssimazioni per simulazione</b>.<br>2. <b>È severamente vietato usare dati, rotte o piani generati da questo strumento per voli, navigazione o decisioni operative reali.</b><br>3. Le coordinate aeroportuali provengono da OurAirports; le mappe online sono fornite da Google, Esri e OpenStreetMap e sono soggette ai rispettivi termini.<br>4. Nessuna posizione religiosa o politica è espressa; le bandiere e i simboli regionali servono solo per l’identificazione geografica e non giudicano sovranità o status politico.<br>5. Il programma non gestisce un database utente cloud; preferiti, bozze e stato di conferma restano locali. Le richieste online raggiungono i rispettivi fornitori. Nessuna garanzia è fornita; GPL-3.0 copre il software, non i contenuti di terzi.',
+    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map layers are provided by Google, Esri and OpenStreetMap and are subject to their respective terms.<br>4. No religious or political position is expressed; flags and regional symbols are for geographic identification only and do not judge sovereignty or political status.<br>5. The app does not operate a cloud user database; favourites, drafts and acceptance status stay local, while online requests reach the selected provider. Results are provided without warranty; GPL-3.0 covers the software, not third-party content.',
+    '<b>⚠️ Flight simulation disclaimer:</b><br>1. This tool is designed for <i>Real Flight Simulator (RFS)</i> and aviation enthusiasts. Aircraft performance, great-circle routes and fuel estimates are <b>simulation approximations</b>.<br>2. <b>Never use data, routes or flight releases generated by this tool for real-world aviation, navigation or dispatch decisions.</b><br>3. Base airport coordinates are sourced from OurAirports; online map layers are provided by Google, Esri and OpenStreetMap and are subject to their respective terms.<br>4. No religious or political position is expressed; flags and regional symbols are for geographic identification only and do not judge sovereignty or political status.<br>5. The app does not operate a cloud user database; favourites, drafts and acceptance status stay local, while online requests reach the selected provider. Results are provided without warranty; GPL-3.0 covers the software, not third-party content.'
   ];
   disclaimer.innerHTML = disclaimerHTML[langIndex()];
 
@@ -556,7 +570,7 @@ const HELP_DOCS = {
  "zh-CN": {title:"RFS 航线大师使用教程",close:"关闭",html:`
   <h3>1. 工具用途与首次确认</h3>
   <p>RFS 航线大师是面向 Real Flight Simulator（RFS）玩家的非官方模拟工具，用于路线规划、参数估算和文件整理。它只适合模拟娱乐、学习和游戏内参考，不是现实航空导航、签派、训练或安全决策工具。</p>
-  <ol><li>首次打开时阅读免责声明，点击“我已阅读并同意，继续使用”。不同意时点击“不同意 / 退出”。</li><li>右上角 Languages 可切换简体中文、Italiano、English (US) 和 English (UK)。</li><li>点击“帮助文档 / Help”进入本页，点击“返回主页面”回到规划界面。</li></ol>
+  <ol><li>首次打开时阅读免责声明，点击“我已阅读并同意，继续使用”。不同意时点击“不同意 / 退出”。</li><li>右上角 Languages 可切换简体中文、Italiano、English (US) 和 English (UK)。</li><li>点击右上角“帮助文档”进入本页，点击“返回主页面”回到规划界面。</li></ol>
   <h3>2. 搜索机场</h3>
   <ol><li>在出发和到达输入框中输入四字 ICAO、三字 IATA、机场名或城市名。</li><li>支持中文、英语和意大利语城市别名。例如可以尝试输入“南京”、Nanjing、Nanchino、NKG 或 ZSNJ。</li><li>必须从建议列表点击机场结果，只有输入文字但没有选中结果不能保证航段有效。</li><li>如果没有结果，先改用 ICAO 或 IATA，检查拼写，并等待数据库初始化完成。当前 HTML 内置 49,355 条全球机场记录；有网时还会后台同步 OurAirports，断网时继续使用本地数据。</li></ol>
   <h3>3. 创建、编辑和收藏航线</h3>
@@ -574,7 +588,7 @@ const HELP_DOCS = {
   <div class="help-note"><b>版权与数据：</b>Google、Esri、OpenStreetMap、OurAirports、GeoNames 和天气服务受各自许可、版权和服务条款约束。程序不以建立开发者云端用户资料库为目的，但在线查询可能发送给对应第三方；请勿输入密码、身份证件号码或支付信息。所有结果仅供 RFS 模拟，严禁用于真实飞行、导航、签派、训练或现实航空安全决策。</div>`},
  "it-IT": {title:"Guida pratica di RFS Route Master",close:"Chiudi",html:`
   <h3>1. Scopo e primo avvio</h3><p>RFS Route Master è uno strumento comunitario non ufficiale per Real Flight Simulator. Serve per simulazione, studio e organizzazione delle rotte, non per navigazione, dispatch, addestramento o sicurezza reali.</p>
-  <ol><li>Leggi l’avviso iniziale e premi “我已阅读并同意，继续使用” per continuare.</li><li>Usa Languages per scegliere cinese semplificato, italiano, English (US) o English (UK).</li><li>Apri la guida con “帮助文档 / Help” e torna indietro con “Torna alla pagina principale”.</li></ol>
+  <ol><li>Leggi l’avviso iniziale e premi “我已阅读并同意，继续使用” per continuare.</li><li>Usa Languages per scegliere cinese semplificato, italiano, English (US) o English (UK).</li><li>Apri la guida con “Guida” e torna indietro con “Torna alla pagina principale”.</li></ol>
   <h3>2. Cercare aeroporti</h3><ol><li>Inserisci ICAO, IATA, nome dell’aeroporto o nome della città nei campi di partenza e arrivo.</li><li>Sono disponibili alias cinesi, inglesi e italiani quando presenti. Prova anche il codice ICAO o IATA.</li><li>Seleziona un risultato dall’elenco: il testo non selezionato non crea automaticamente un aeroporto valido.</li><li>Il file HTML include 49.355 aeroporti globali. Con rete viene tentata la sincronizzazione OurAirports; senza rete resta disponibile il database locale.</li></ol>
   <h3>3. Creare e modificare la rotta</h3><ol><li>Seleziona entrambi gli aeroporti e premi “＋ 添加航段”.</li><li>“⇄ 交换” inverte la tratta; “⇄ 追加返程” aggiunge il ritorno.</li><li>Il riferimento comune di RFS è cinque tratte; l’avviso non blocca la simulazione.</li><li>Usa “撤销末段” per eliminare l’ultima tratta, “清空航线” per cancellare tutto, “⭐ 收藏当前航线” per salvare e “🕘 最近航线” per vedere la cronologia.</li></ol>
   <h3>4. Mappa e waypoint</h3><ol><li>Premi “📍 地图点选航路点”, poi fai clic sulla mappa per creare un waypoint latitudine/longitudine.</li><li>I waypoint sono solo punti della simulazione e non rappresentano rotte reali o autorizzazioni.</li><li>Google, Esri e OpenStreetMap richiedono rete. Se un livello non funziona, prova un altro livello o Offline Canvas.</li><li>Offline Canvas è una rappresentazione semplificata, non una carta ufficiale.</li></ol>
@@ -585,7 +599,7 @@ const HELP_DOCS = {
   <div class="help-note"><b>Copyright e dati:</b> Google, Esri, OpenStreetMap, OurAirports, GeoNames e i servizi meteo hanno licenze e condizioni proprie. Le richieste online possono raggiungere i fornitori corrispondenti; non inserire password, documenti o dati di pagamento. Tutti i risultati sono per RFS e non devono essere usati per voli, navigazione, dispatch, addestramento o sicurezza reali.</div>`},
  "en-US": {title:"RFS Route Master User Guide",close:"Close",html:`
   <h3>1. Purpose and first launch</h3><p>RFS Route Master is an unofficial community tool for Real Flight Simulator. It is for simulation, learning and route organisation, never for real-world navigation, dispatch, training or safety decisions.</p>
-  <ol><li>Read the opening notice and select “我已阅读并同意，继续使用” to continue.</li><li>Use Languages to select Simplified Chinese, Italiano, English (US) or English (UK).</li><li>Open this guide with “帮助文档 / Help” and return with “Back to main page”.</li></ol>
+  <ol><li>Read the opening notice and select “我已阅读并同意，继续使用” to continue.</li><li>Use Languages to select Simplified Chinese, Italiano, English (US) or English (UK).</li><li>Open this guide with “Help” and return with “Back to main page”.</li></ol>
   <h3>2. Search for airports</h3><ol><li>Enter an ICAO code, IATA code, airport name or city name in the departure and arrival fields.</li><li>Chinese, English and Italian city aliases may be available. Try an ICAO or IATA code if a name does not work.</li><li>Select a suggestion; typed text alone does not guarantee a valid airport selection.</li><li>The HTML bundles 49,355 global airport records. Online synchronisation with OurAirports is attempted in the background, while the local database remains available offline.</li></ol>
   <h3>3. Build and edit a route</h3><ol><li>Select both airports and choose “＋ 添加航段”.</li><li>Use “⇄ 交换” to reverse the leg and “⇄ 追加返程” to add a return leg.</li><li>Five legs is the common RFS reference; the notice does not block simulation planning.</li><li>Use “撤销末段” to remove the last leg, “清空航线” to clear the route, “⭐ 收藏当前航线” to save it, and “🕘 最近航线” to view history.</li></ol>
   <h3>4. Map and waypoints</h3><ol><li>Select “📍 地图点选航路点”, then click the map to create a latitude/longitude waypoint.</li><li>Waypoints are simulation points only and do not represent real routes or approvals.</li><li>Google, Esri and OpenStreetMap layers require network access. Switch layers or use Offline Canvas if needed.</li><li>Offline Canvas is a simplified visual fallback, not an official chart.</li></ol>
@@ -596,7 +610,7 @@ const HELP_DOCS = {
   <div class="help-note"><b>Copyright and data:</b> Google, Esri, OpenStreetMap, OurAirports, GeoNames and weather providers have their own licences and terms. Online requests may reach the relevant providers; do not enter passwords, identity documents or payment details. All results are for RFS simulation and must never be used for real flights, navigation, dispatch, training or aviation safety decisions.</div>`},
  "en-GB": {title:"RFS Route Master User Guide",close:"Close",html:`
   <h3>1. Purpose and first launch</h3><p>RFS Route Master is an unofficial community tool for Real Flight Simulator. It is for simulation, learning and route organisation, never for real-world navigation, dispatch, training or safety decisions.</p>
-  <ol><li>Read the opening notice and select “我已阅读并同意，继续使用” to continue.</li><li>Use Languages to select Simplified Chinese, Italiano, English (US) or English (UK).</li><li>Open this guide with “帮助文档 / Help” and return with “Back to main page”.</li></ol>
+  <ol><li>Read the opening notice and select “我已阅读并同意，继续使用” to continue.</li><li>Use Languages to select Simplified Chinese, Italiano, English (US) or English (UK).</li><li>Open this guide with “Help” and return with “Back to main page”.</li></ol>
   <h3>2. Search for airports</h3><ol><li>Enter an ICAO code, IATA code, airport name or city name in the departure and arrival fields.</li><li>Chinese, English and Italian city aliases may be available. Try an ICAO or IATA code if a name does not work.</li><li>Select a suggestion; typed text alone does not guarantee a valid airport selection.</li><li>The HTML bundles 49,355 global airport records. Online synchronisation with OurAirports is attempted in the background, while the local database remains available offline.</li></ol>
   <h3>3. Build and edit a route</h3><ol><li>Select both airports and choose “＋ 添加航段”.</li><li>Use “⇄ 交换” to reverse the sector and “⇄ 追加返程” to add a return sector.</li><li>Five sectors is the common RFS reference; the notice does not block simulation planning.</li><li>Use “撤销末段” to remove the last sector, “清空航线” to clear the route, “⭐ 收藏当前航线” to save it, and “🕘 最近航线” to view history.</li></ol>
   <h3>4. Mapping and waypoints</h3><ol><li>Select “📍 地图点选航路点”, then click the map to create a latitude/longitude waypoint.</li><li>Waypoints are simulation points only and do not represent real routes or approvals.</li><li>Google, Esri and OpenStreetMap layers require network access. Switch layers or use Offline Canvas if needed.</li><li>Offline Canvas is a simplified visual fallback, not an official chart.</li></ol>
@@ -609,7 +623,7 @@ const HELP_DOCS = {
 function renderHelpDoc(){
  const d=HELP_DOCS[currentLanguage]||HELP_DOCS["en-US"];
  const pageTitle=document.getElementById("helpPageTitle"),pageBody=document.getElementById("helpPageBody"),btn=document.getElementById("helpBtn"),back=document.getElementById("helpBackText");
- if(pageTitle) pageTitle.textContent=d.title; if(pageBody) pageBody.innerHTML=d.html; if(btn) btn.textContent="帮助文档 / Help"; if(back) back.textContent=currentLanguage==="zh-CN"?"返回主页面":currentLanguage==="it-IT"?"Torna alla pagina principale":"Back to main page";
+ if(pageTitle) pageTitle.textContent=d.title; if(pageBody) pageBody.innerHTML=d.html; if(btn) btn.textContent=({"zh-CN":"帮助文档","it-IT":"Guida","en-US":"Help","en-GB":"Help"})[currentLanguage]||"Help"; if(back) back.textContent=currentLanguage==="zh-CN"?"返回主页面":currentLanguage==="it-IT"?"Torna alla pagina principale":"Back to main page";
 }
 function showHelpDoc(){renderHelpDoc();document.body.classList.add("help-view");document.getElementById("helpPage").hidden=false;window.scrollTo(0,0);}
 function closeHelpDoc(){document.body.classList.remove("help-view");document.getElementById("helpPage").hidden=true;window.scrollTo(0,0);}
@@ -2155,8 +2169,8 @@ function appendReturnLeg(){if(!legs.length){alert(fmt("noLegs"));return}let last
 function toggleWaypointMode(){waypointMode=!waypointMode;alert(waypointMode?"航路点模式已开启：点击地图添加到最后一个航段。":"航路点模式已关闭。")}
 function addWaypointToLeg(i,lat,lon){if(!legs[i])return;let a={lat:Number(lat),lon:Number(lon)};if(!Number.isFinite(a.lat)||!Number.isFinite(a.lon)||Math.abs(a.lat)>90||Math.abs(a.lon)>180){alert("坐标无效");return}a.ident=`WPT${(legs[i].waypoints||[]).length+1}`;legs[i].waypoints ||= [];legs[i].waypoints.push(a);onRouteChanged()}
 let waypointMode=false;
-function resolveAirportCode(code){let q=normalizeText(code).toUpperCase();return airports.find(a=>a.ident===q||a.iata===q)||null}
-async function fetchSelectedMetar(which){let a=which==="dep"?legs[0]?.dep:legs[legs.length-1]?.arr;if(!a){alert("请先设置航段");return}let box=document.getElementById(which==="dep"?"metarDepOutput":"metarArrOutput")||document.getElementById("weatherOutput");box.textContent=`正在查询 ${a.ident} METAR…`;try{let r=await fetch(`https://aviationweather.gov/api/data/metar?ids=${encodeURIComponent(a.ident)}&format=json`);if(!r.ok)throw Error("METAR 接口暂不可用");let d=await r.json();if(!d.length)throw Error("未返回 METAR");let m=d[0];box.textContent=`${a.ident} | ${m.rawOb||"METAR 数据"} | QNH ${Number.isFinite(Number(m.altim))?Math.round(Number(m.altim)*33.8639):"—"} hPa | 风 ${m.wdir??"VRB"}/${m.wspd??"—"} kt | 温度 ${m.temp??"—"}°C | 能见度 ${m.visib??"—"} mi | 更新时间 ${m.reportTime??""}`;}catch(e){box.textContent=`METAR 查询失败：${e.message}。该机场/网络可能不可用。`}}
+function resolveAirportCode(code){let q=normalizeText(code).toUpperCase();if(!q)return null;return airports.find(a=>a.ident===q||a.iata===q)||null}
+async function fetchSelectedMetar(which){let a=which==="dep"?legs[0]?.dep:legs[legs.length-1]?.arr;if(!a){alert("请先设置航段");return}let box=document.getElementById(which==="dep"?"metarDepOutput":"metarArrOutput")||document.getElementById("weatherOutput");box.textContent=`正在查询 ${a.ident} METAR…`;try{let r=await fetch(`https://aviationweather.gov/api/data/metar?ids=${encodeURIComponent(a.ident)}&format=json`);if(!r.ok)throw Error("METAR 接口暂不可用");let d=await r.json();if(!d.length)throw Error("未返回 METAR");let m=d[0];box.textContent=`${a.ident} | ${m.rawOb||"METAR 数据"} | QNH ${Number.isFinite(Number(m.altim))?Math.round(Number(m.altim)<100?Number(m.altim)*33.8639:Number(m.altim)):"—"} hPa | 风 ${m.wdir??"VRB"}/${m.wspd??"—"} kt | 温度 ${m.temp??"—"}°C | 能见度 ${m.visib??"—"} mi | 更新时间 ${m.reportTime??""}`;}catch(e){box.textContent=`METAR 查询失败：${e.message}。该机场/网络可能不可用。`}}
 async function fetchRouteWind(){if(!legs.length){alert(fmt("noLegs"));return}let first=legs[0].dep,last=legs[legs.length-1].arr,mid={lat:(first.lat+last.lat)/2,lon:(first.lon+last.lon)/2};let fl=Math.round(Number(document.getElementById("cruiseAlt").value)/1000);let level=fl>=39?250:fl>=33?300:fl>=25?400:500;let box=document.getElementById("weatherOutput");box.textContent=`正在查询 ${level} hPa 高空风…`;try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${mid.lat}&longitude=${mid.lon}&hourly=wind_speed_${level}hPa,wind_direction_${level}hPa&forecast_days=1`;let r=await fetch(u);if(!r.ok)throw Error("风场接口不可用");let j=await r.json(),sp=j.hourly?.[`wind_speed_${level}hPa`]?.[0],dir=j.hourly?.[`wind_direction_${level}hPa`]?.[0];if(!Number.isFinite(sp)||!Number.isFinite(dir))throw Error("接口未提供该高度层风场");let hdg=initialBearing(first,last),rel=(dir-hdg)*Math.PI/180,component=-sp*Math.cos(rel)*0.539957;document.getElementById("wind").value=Math.round(component);saveDraft();box.textContent=`估算航段风分量：${Math.round(component)} kt（顺风为正）| ${level} hPa 风 ${Math.round(dir)}°/${Math.round(sp)} km/h。近似值仅用于模拟。`;}catch(e){box.textContent=`高空风查询失败：${e.message}`}}
 function saveFavorite(){if(!legs.length){alert(fmt("noLegs"));return}let a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]");a.unshift({name:legs.map(l=>l.dep.ident+"-"+l.arr.ident).join(" / "),legs:JSON.parse(JSON.stringify(legs)),time:Date.now()});localStorage.setItem("rfs_favorites_v1",JSON.stringify(a.slice(0,30)));renderFavorites();alert(fmt("favoriteSaved"))}
 function renderFavorites(){let box=document.getElementById("favoriteList");if(!box)return;let a=[];try{a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]")}catch(e){};box.innerHTML=a.map((x,i)=>`<button class="secondary" style="margin:3px" onclick="loadFavorite(${i})">${escXML(x.name)}</button>`).join("")||staticText("暂无收藏")}
@@ -2184,12 +2198,12 @@ function exportDispatchCard(){
   // Background and subtle, full-card watermark. Draw it first so it never obscures information.
   const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#08121e");bg.addColorStop(.55,"#10263a");bg.addColorStop(1,"#0a1725");x.fillStyle=bg;x.fillRect(0,0,W,H);
   x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);x.globalAlpha=.055;x.fillStyle="#d5eaff";x.font=`800 72px ${font}`;x.textAlign="center";x.textBaseline="middle";
-  for(let yy=-H;yy<=H;yy+=210)for(let xx=-W;xx<=W;xx+=720)x.fillText("SIMULATION ONLY · RFS V4.0",xx,yy);
+  for(let yy=-H;yy<=H;yy+=210)for(let xx=-W;xx<=W;xx+=720)x.fillText("SIMULATION ONLY · RFS V4.1",xx,yy);
   x.restore();x.globalAlpha=1;
   // Header
   x.fillStyle=C.blue;x.fillRect(0,0,W,8);
   text("RFS  /  FLIGHT RELEASE",56,48,19,C.blue,750);
-  text("V4.0 PREMIUM",W-56,48,17,C.muted,700,"right");
+  text("V4.1.0.3 PREMIUM",W-56,48,17,C.muted,700,"right");
   const callsign=(normalizeText(document.getElementById("callsign").value)||"CES126").toUpperCase();
   const routeName=legs.map(l=>`${l.dep.ident} → ${l.arr.ident}`).join("   /   ");
   text(callsign,56,108,39,C.text,800);
@@ -2557,7 +2571,7 @@ function getProjectSnapshot(){
     if(el) params[k] = el.value;
   });
   return {
-    version: "4.0-premium",
+    version: "4.1.0.3",
     alternate: document.getElementById("alternateInput").value,
     callsign: document.getElementById("callsign").value,
     aircraftModel: document.getElementById("aircraft").value,
@@ -2580,7 +2594,26 @@ function applyProjectSnapshot(snap){
         let aLon = item.arr.lon ?? item.arr.longitude_deg;
         return isValidCoord(dLat) && isValidCoord(dLon) && isValidCoord(aLat) && isValidCoord(aLon);
       })
-      .map(item => ({dep: enrichAirport(item.dep), arr: enrichAirport(item.arr)}))
+      .map(item => {
+        const cruiseAlt = Number(item.cruiseAlt);
+        return {
+          dep: enrichAirport(item.dep),
+          arr: enrichAirport(item.arr),
+          ...(Number.isFinite(cruiseAlt)
+            ? { cruiseAlt: Math.max(1000, Math.min(65000, cruiseAlt)) }
+            : {}),
+          waypoints: Array.isArray(item.waypoints)
+            ? item.waypoints
+                .filter(w => w && isValidCoord(w.lat) && isValidCoord(w.lon))
+                .slice(0, 50)
+                .map(w => ({
+                  ident: safeFileToken(w.ident || "WPT", "WPT"),
+                  lat: Number(w.lat),
+                  lon: Number(w.lon)
+                }))
+            : []
+        };
+      })
       .filter(l => l.dep.ident && l.arr.ident && l.dep.ident !== l.arr.ident && Math.abs(l.dep.lat) <= 90 && Math.abs(l.arr.lat) <= 90 && Math.abs(l.dep.lon) <= 180 && Math.abs(l.arr.lon) <= 180);
   }
   clearTimeout(searchTimers.dep);

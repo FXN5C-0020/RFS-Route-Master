@@ -1,4 +1,26 @@
-# RFS Route Master v4.1.0.2 Update Notes
+# RFS Route Master v4.1.0.3 Update Notes
+
+## v4.1.0.3 low-risk maintenance release
+
+This maintenance release follows v4.1.0.2 and deliberately avoids changes to the route/fuel model, the airport database composition and the network architecture. It focuses on small correctness fixes, version consistency, release integrity and documentation.
+
+- **Empty alternate airport:** `resolveAirportCode("")` now returns `null`; a blank alternate field no longer resolves to `CA-1291` or another duplicate record and no longer produces a false alternate distance/reserve.
+- **METAR QNH:** `altim` is treated as hPa. Values below 100 are treated as inHg and converted; values such as 1024.8 are displayed as 1025 hPa instead of being multiplied by 33.8639.
+- **Draft/JSON round-trip:** `applyProjectSnapshot()` now keeps per-leg `cruiseAlt` and validated `waypoints` (maximum 50 per leg). Draft reload and JSON import no longer silently drop these fields.
+- **Default passengers:** changed from 180 to 120, so the default A220-100 (135 seats) does not trigger an immediate seat warning on first calculation.
+- **Narrow-screen header:** below 440 px the version badge is hidden and the brand can shrink without collapsing to zero width; the product name remains visible at 390 px.
+- **Help button:** localised as “帮助文档”, “Guida” or “Help”; help-page instructions now refer to the label that is actually shown.
+- **Version labels:** header badge, title, Open Graph/JSON-LD, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and GitHub Actions release assets now use v4.1.0.3. The internal `package.json` version remains `4.1.0` for electron-builder semver compatibility.
+- **Site metadata:** added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Open Graph/Twitter image metadata; refreshed `sitemap.xml`.
+- **Release integrity:** the workflow now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
+- **Documentation:** README, update notes and the in-app disclaimer now describe simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing more explicitly.
+
+### Known limitations intentionally unchanged
+
+- Multi-leg fuel semantics: the OFP shows maximum per-leg take-off fuel while the PNG card sums leg block fuels. A correct total depends on whether RFS multi-leg flights refuel at intermediate stops; this needs a product decision and a single `computePlan()` source.
+- Airport database quality: duplicate records, synthetic `XX-0000` identifiers and five `customNew` planned airports remain; deduplication and a reproducible data pipeline are deferred.
+- METAR CORS: the public aviationweather.gov endpoint does not return browser CORS headers; a proxy or CORS-enabled provider is still required.
+- Performance: the 8.3 MB single-file build, startup CSV synchronisation and unused IndexedDB read path are unchanged.
 
 ## v4.1.0.2 KML repair release
 
@@ -46,8 +68,8 @@ At startup the application immediately uses the bundled airport records. If the 
 
 ## Compatibility warning
 
-Versions v4.0.0 through v4.0.5 are legacy resources with known map-rendering compatibility risk in some Android WebView and network environments. Use v4.1.0.1 or later instead of mixing older HTML, APK or Windows resources with this release.
+Versions v4.0.0 through v4.0.5 are legacy resources with known map-rendering compatibility risk in some Android WebView and network environments. Use v4.1.0.3 or later instead of mixing older HTML, APK or Windows resources with this release.
 
 ## Scope and limitations
 
-This release remains a simulation-only planning aid. It does not provide certified aircraft performance, real flight dispatch, real navigation or aviation safety information. Online maps and weather services still require network access.
+This release remains a simulation-only planning aid. It does not provide certified aircraft performance, real flight dispatch, real navigation or aviation safety information. Online maps and weather services still require network access. The known limitations listed under v4.1.0.3 remain in effect.
