@@ -1,0 +1,92 @@
+RFS Route Master v4.1.0.2 Premium
+使用教程四语-Italiano
+
+1. Scopo e avvertenze iniziali
+
+RFS Route Master è uno strumento comunitario non ufficiale per i giocatori di Real Flight Simulator (RFS). Serve a pianificare rotte simulate, consultare stime e organizzare file. Non è un prodotto ufficiale RFS e non è uno strumento per navigazione, dispatch, addestramento o sicurezza aeronautica reali.
+
+La versione 4.1.0.2 contiene direttamente nel file HTML 49.355 record aeroportuali globali. Anche senza rete è possibile cercare aeroporti, creare tratte, calcolare una rotta e usare le funzioni locali. Quando la rete è disponibile, il programma prova a sincronizzare in background il database online OurAirports; se la sincronizzazione fallisce, continua a usare il database locale.
+
+Tutti i valori di aeromobile, distanza, tempo, carburante, meteo e rotta sono stime per simulazione. Non usare file TXT, JSON, KML, PNG o schede di dispatch per voli reali.
+
+2. Primo avvio e cambio lingua
+
+1. Alla prima apertura viene mostrata la schermata di conferma. Leggi le limitazioni e premi “我已阅读并同意，继续使用” per continuare, oppure scegli “不同意 / 退出”.
+2. Il selettore Languages in alto a destra permette di scegliere cinese semplificato, italiano, English (US) o English (UK).
+3. Lingua, preferiti, cronologia, bozze e conferma possono essere salvati localmente nel browser o nell’app. La cancellazione dei dati, la disinstallazione o il cambio di dispositivo può eliminarli.
+4. Il pulsante “帮助文档 / Help” apre la guida interna. Usa “Torna alla pagina principale” per rientrare nella pianificazione.
+
+3. Cercare gli aeroporti
+
+1. Nel campo di partenza inserisci un codice ICAO di quattro lettere, un codice IATA di tre lettere, il nome dell’aeroporto oppure il nome della città.
+2. Puoi cercare usando nomi inglesi, cinesi o italiani quando l’indice degli alias è disponibile. Per esempio, prova ICAO, IATA o il nome della città se una forma non restituisce risultati.
+3. Seleziona un risultato dall’elenco dei suggerimenti. Non è sufficiente scrivere il testo: l’aeroporto deve essere selezionato.
+4. Ripeti la procedura nel campo di arrivo.
+5. Se non trovi risultati, prova prima ICAO o IATA, controlla l’ortografia e attendi il completamento dell’inizializzazione. Con rete viene tentata la sincronizzazione online; senza rete resta disponibile il database locale di 49.355 record.
+
+4. Creare e modificare una rotta
+
+1. Dopo aver selezionato partenza e arrivo, premi “＋ 添加航段” per aggiungere la tratta.
+2. Usa “⇄ 交换” per invertire gli aeroporti e “⇄ 追加返程” per aggiungere il ritorno.
+3. Il limite di riferimento più comune di RFS è di cinque tratte. Il programma mostra un avviso, ma non blocca la pianificazione simulata.
+4. “撤销末段” rimuove l’ultima tratta. “清空航线” cancella la rotta corrente.
+5. “⭐ 收藏当前航线” salva la rotta nei preferiti. “🕘 最近航线” mostra la cronologia recente.
+6. Controlla sempre l’elenco delle tratte prima di calcolare o esportare.
+
+5. Waypoint sulla mappa
+
+1. Premi “📍 地图点选航路点” per attivare la selezione sulla mappa.
+2. Fai clic sulla posizione desiderata. Il programma crea un waypoint con latitudine e longitudine.
+3. I waypoint sono utili per punti di svolta o deviazioni nella simulazione. Non rappresentano rotte reali, spazi aerei o aiuti alla navigazione autorizzati.
+4. Google Satellite, Esri World Imagery, Esri World Topo e OpenStreetMap richiedono rete. Se un livello non funziona, cambia livello o usa Offline Canvas.
+5. Offline Canvas è una rappresentazione semplificata e non è una carta ufficiale di terreno, confini, spazio aereo o navigazione.
+
+6. Aeromobile e raccomandazioni
+
+1. Seleziona costruttore, famiglia e modello nell’area degli aeromobili.
+2. Sono mostrati autonomia, velocità di crociera, consumo orario, capacità di carburante e posti come valori simulati.
+3. La raccomandazione confronta distanza, passeggeri e capacità del modello. Non è un parametro ufficiale RFS né una certificazione delle prestazioni di un aeromobile reale.
+4. Se distanza o passeggeri superano i valori simulati, scegli un altro modello o modifica la rotta. La compatibilità finale dell’aeroporto e dell’aeromobile resta gestita da RFS.
+
+7. Parametri e calcolo del piano
+
+1. Inserisci callsign, passeggeri, cargo, quota e velocità di crociera. Puoi mantenere i valori predefiniti se non devi modificarli.
+2. Il vento simula vento contrario o favorevole. Il fattore di deviazione simula una rotta non perfettamente ortodromica. La correzione del consumo modifica la stima del carburante.
+3. Puoi aggiungere carburante extra, riserva per alternato e un aeroporto alternato.
+4. Con rateo di salita e discesa il programma può mostrare indicazioni simulate TOC e TOD, oltre alle informazioni RVSM.
+5. Premi “计算完整计划” per vedere distanza, prua iniziale, tempo, carburante di riferimento, autonomia, avvisi di serbatoio e posti.
+6. Questi calcoli servono solo alla simulazione e non sostituiscono dati aeronautici professionali.
+
+8. METAR e vento in quota
+
+1. Dopo aver scelto gli aeroporti puoi richiedere METAR. Il risultato dipende da rete, copertura e stato del servizio pubblico.
+2. Puoi richiedere il vento in quota vicino alla rotta. Il risultato può essere vuoto, ritardato o limitato.
+3. I dati meteorologici possono essere vecchi o incompleti e possono differire dal meteo del gioco. Usali solo come riferimento simulato.
+
+9. File e formati
+
+1. TXT esporta un riepilogo leggibile della rotta o una scheda di dispatch simulata.
+2. JSON salva i dati del progetto per una successiva importazione e modifica.
+3. KML esporta la geometria della rotta. Il nome usa il primo ICAO di partenza e l’ultimo ICAO di arrivo, per esempio EDDF-RCTP.kml. La densità dei waypoint si adatta alla distanza e conserva i punti iniziale e finale.
+4. PNG esporta un’immagine della scheda simulata.
+5. L’importazione e l’anteprima KML servono solo a visualizzare geometrie e non indicano autorizzazioni di volo reali.
+6. Android usa il pannello di condivisione/salvataggio del sistema; Windows usa la finestra di salvataggio; il browser usa download o la richiesta di salvataggio.
+
+10. Risoluzione dei problemi
+
+- Nessun aeroporto: prova ICAO o IATA e seleziona il suggerimento; attendi l’inizializzazione.
+- Ricerca cinese o italiana senza risultati: prova il codice ICAO/IATA, un nome inglese o una variante del nome della città.
+- Mappa nera o vuota: cambia a Esri, OpenStreetMap o Offline Canvas. Le mappe online possono essere limitate o non disponibili.
+- METAR o vento assente: controlla rete, codice aeroportuale e disponibilità del servizio.
+- Esportazione non riuscita: verifica i permessi di file e il pannello di salvataggio del sistema.
+- Preferiti o cronologia scomparsi: i dati locali possono essere stati cancellati o il dispositivo può essere cambiato.
+
+11. Copyright, servizi terzi e dati
+
+Google, Esri, OpenStreetMap, OurAirports, GeoNames e i servizi meteo mantengono i propri diritti, licenze e condizioni. Il progetto non rivendica la proprietà dei contenuti di terzi. Le richieste online possono essere inviate al relativo fornitore.
+
+Il progetto non mira a creare un database cloud degli utenti e non richiede intenzionalmente password, documenti d’identità o dati di pagamento. Non inserire informazioni sensibili nei campi di ricerca, nelle note, nelle bozze o nei file esportati.
+
+12. Avvertenza finale
+
+RFS Route Master è uno strumento non ufficiale per la simulazione. Aeroporti, mappe, meteo, rotte, aeromobili, carburante e file esportati possono essere incompleti, errati, obsoleti o indisponibili. Non usare mai questo strumento per voli reali, navigazione, dispatch, addestramento o decisioni di sicurezza aeronautica.

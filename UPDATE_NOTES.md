@@ -8,6 +8,8 @@ This repair release addresses KML export compatibility and naming.
 - KML waypoint density is now adaptive: short routes use about 15–25 coordinate points, medium routes about 25–35, and long routes about 30–50, preserving the first and last route points.
 - Research against the official RFS Wiki found that RFS documents custom waypoint support and a maximum of five flight-plan legs, but does not publish a fixed KML coordinate limit. The 15-point cap is therefore a conservative compatibility policy, not an official RFS limit.
 - KML remains standard XML with `LineString` coordinates in longitude, latitude, altitude order.
+- Strengthened the in-app Help page in Simplified Chinese, Italian, English (US) and English (UK) with step-by-step operation, troubleshooting, file handling, copyright and data-handling guidance.
+- Added four detailed tutorial text files to the release assets: `使用教程四语-简体中文.txt`, `使用教程四语-Italiano.txt`, `使用教程四语-English (US).txt` and `使用教程四语-English (UK).txt`.
 
 ## v4.1.0.1 repair release
 

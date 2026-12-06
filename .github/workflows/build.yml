@@ -71,6 +71,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: rfs-route-master-*
@@ -83,17 +84,25 @@ jobs:
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
           cp "$EXE" publish/RFS-Route-Master-V4.1.0.2-Premium.exe
+          cp "resources/help/使用教程四语-简体中文.txt" "publish/使用教程四语-简体中文.txt"
+          cp "resources/help/使用教程四语-Italiano.txt" "publish/使用教程四语-Italiano.txt"
+          cp "resources/help/使用教程四语-English (US).txt" "publish/使用教程四语-English (US).txt"
+          cp "resources/help/使用教程四语-English (UK).txt" "publish/使用教程四语-English (UK).txt"
           sha256sum publish/*
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: RFS Route Master v4.1.0.2 Premium
           body: |
-            RFS Route Master v4.1.0.2 repair release: fixes KML export naming and adaptive waypoint density (about 15-25 points for short routes and 30-50 for long routes) while retaining global multilingual airport-city search, online-preferred airport synchronisation with bundled offline fallback, 49,355 bundled global airport records, independent four-language help, stable map fallbacks, and removal of the temporary New Year test feature. Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
+            RFS Route Master v4.1.0.2 repair release: fixes KML export naming and adaptive waypoint density (about 15-25 points for short routes and 30-50 for long routes) while retaining global multilingual airport-city search, online-preferred airport synchronisation with bundled offline fallback, 49,355 bundled global airport records, strengthened four-language in-app help, four detailed tutorial TXT files, stable map fallbacks, and removal of the temporary New Year test feature. Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
           files: |
             publish/RFS-Route-Master-V4.1.0.2-Premium.html
             publish/RFS-Route-Master-V4.1.0.2-Premium.apk
             publish/RFS-Route-Master-V4.1.0.2-Premium.exe
+            publish/使用教程四语-简体中文.txt
+            publish/使用教程四语-Italiano.txt
+            publish/使用教程四语-English (US).txt
+            publish/使用教程四语-English (UK).txt
           fail_on_unmatched_files: true
 
   windows:

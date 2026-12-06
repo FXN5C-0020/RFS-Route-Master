@@ -1,0 +1,92 @@
+RFS Route Master v4.1.0.2 Premium
+使用教程四语-English (UK)
+
+1. Purpose and safety notice
+
+RFS Route Master is an unofficial community tool for Real Flight Simulator (RFS) players. It is intended for simulated route planning, reference estimates and file organisation. It is not official RFS software and is not a real-world navigation, dispatch, training or aviation-safety tool.
+
+Version 4.1.0.2 bundles 49,355 global airport records directly in the HTML file. You can search airports, build route sectors, calculate a plan and use local file features without a network connection. When online, the application attempts to synchronise the OurAirports database in the background. If synchronisation fails, the bundled local database remains available.
+
+Aircraft, distance, time, fuel, weather and route results are simulation estimates. Never use TXT, JSON, KML, PNG or dispatch-card files for real flights.
+
+2. First launch and language selection
+
+1. On first launch, read the use notice and select “我已阅读并同意，继续使用” to continue, or select “不同意 / 退出” to leave.
+2. Use the Languages selector in the upper-right corner to choose Simplified Chinese, Italiano, English (US) or English (UK).
+3. Language, favourites, history, drafts and acknowledgement status may be stored locally in the browser or app. Clearing site data, uninstalling the app or changing devices may remove them.
+4. Select “帮助文档 / Help” to open the in-app guide. Use “Back to main page” to return to route planning.
+
+3. Search for departure and arrival airports
+
+1. In the departure field, enter a four-letter ICAO code, a three-letter IATA code, an airport name or a city name.
+2. Search can use English, Chinese or Italian city names when an alias is available. Try an ICAO code, IATA code or city name if one form does not return a result.
+3. Select an item from the suggestion list. Typing text alone is not enough; an airport result must be selected.
+4. Repeat the process in the arrival field.
+5. If no result appears, try ICAO or IATA first, check spelling and wait for initialisation to finish. Online synchronisation may improve coverage, but the local 49,355-record database works offline.
+
+4. Build and edit a route
+
+1. After selecting both airports, choose “＋ 添加航段” to add the sector.
+2. Choose “⇄ 交换” to reverse the airports and “⇄ 追加返程” to add a return sector.
+3. Five sectors is the common RFS planning reference. The tool can display a notice without blocking a simulated plan.
+4. “撤销末段” removes the last sector. “清空航线” clears the current route.
+5. “⭐ 收藏当前航线” saves the current route. “🕘 最近航线” opens recent history.
+6. Review the route list before calculating or exporting.
+
+5. Add waypoints on the map
+
+1. Choose “📍 地图点选航路点” to enter map waypoint mode.
+2. Click the required location on the map. The application creates a custom latitude/longitude waypoint.
+3. Custom waypoints are useful for simulated turns, sightseeing points and route variations. They do not represent real airways, airspace approvals or authorised navigation facilities.
+4. Google Satellite, Esri World Imagery, Esri World Topo and OpenStreetMap require network access. Switch layers if one is unavailable, or use Offline Canvas.
+5. Offline Canvas is a simplified visual fallback. It is not an authoritative map of terrain, borders, airspace or navigation facilities.
+
+6. Select an aircraft and review recommendations
+
+1. Select a manufacturer, family and model in the aircraft section.
+2. The app shows simulated reference range, cruise speed, hourly fuel burn, fuel capacity and seats.
+3. The recommendation tool compares route distance, passenger count and aircraft capability. It is not an official RFS parameter set or certified real-aircraft performance data.
+4. If simulated distance or passenger capacity is exceeded, choose another model or change the route. RFS remains responsible for its own aircraft and airport compatibility decisions.
+
+7. Enter planning parameters and calculate
+
+1. Enter the callsign, passengers, cargo, cruise altitude and cruise speed. Keep the defaults if no change is needed.
+2. Wind component simulates headwind or tailwind. Detour factor simulates a route that is not perfectly great-circle. Fuel-burn correction changes the estimate.
+3. You may add extra contingency fuel, an alternate airport and alternate reserve fuel.
+4. Climb and descent rates enable simulated TOC and TOD guidance, along with RVSM information.
+5. Choose “计算完整计划” to view distance, initial bearing, estimated time, reference fuel, range, tank notices, seat notices, TOC, TOD and RVSM guidance.
+6. These calculations are for simulation only and do not replace professional aeronautical information.
+
+8. METAR and upper-air wind
+
+1. After selecting airports, request METAR when needed. Results depend on connectivity, airport coverage and public-service status.
+2. Request upper-air wind data near the route when needed. Results may be empty, delayed or limited by the provider.
+3. Weather data may be stale, incomplete or different from the game weather. Use it only as a simulation reference.
+
+9. Import and export files
+
+1. TXT exports a readable simulated dispatch card or route summary.
+2. JSON exports project data for later import and editing.
+3. KML exports route geometry for map viewing. The filename uses the first departure ICAO and final arrival ICAO, such as EDDF-RCTP.kml. Waypoint density adapts to route length and preserves the first and last points.
+4. PNG exports an image of the simulated dispatch card.
+5. KML import and preview display geometry only. They do not represent real route authorisation, airspace approval or a certified navigation database.
+6. Android uses the system share/save panel; Windows uses the system save dialogue; browsers use a download folder or save prompt.
+
+10. Troubleshooting
+
+- No airport result: try ICAO or IATA, select a suggestion and wait for database initialisation.
+- Chinese or Italian search fails: try ICAO, IATA, an English city name or another spelling.
+- Map is black or blank: switch to Esri, OpenStreetMap or Offline Canvas. Online tiles may be unavailable or rate-limited.
+- METAR or wind is empty: check the network, airport code and service availability.
+- Export fails: check file permissions and whether the system save/share panel was closed.
+- Favourites or history disappeared: local data may have been cleared, the app may have been uninstalled or the device may have changed.
+
+11. Copyright, third-party services and data
+
+Google, Esri, OpenStreetMap, OurAirports, GeoNames and weather providers retain their own rights, licences and terms. The project does not claim ownership of third-party content. Online requests may be sent to the relevant provider.
+
+The project is not intended to create a developer-owned cloud user database and does not intentionally request passwords, identity documents or payment information. Do not enter sensitive information into search fields, notes, drafts or exported files.
+
+12. Final disclaimer
+
+RFS Route Master is an unofficial simulation tool. Airport, map, weather, route, aircraft, fuel and exported-file information may be incomplete, inaccurate, out of date or unavailable. Never use this tool for real flights, navigation, dispatch, training, airspace decisions or any real-world aviation-safety decision.
