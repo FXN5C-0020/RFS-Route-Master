@@ -84,10 +84,10 @@ jobs:
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
           cp "$EXE" publish/RFS-Route-Master-V4.1.0.2-Premium.exe
-          cp "resources/help/使用教程四语-简体中文.txt" "publish/使用教程四语-简体中文.txt"
-          cp "resources/help/使用教程四语-Italiano.txt" "publish/使用教程四语-Italiano.txt"
-          cp "resources/help/使用教程四语-English (US).txt" "publish/使用教程四语-English (US).txt"
-          cp "resources/help/使用教程四语-English (UK).txt" "publish/使用教程四语-English (UK).txt"
+          cp "resources/help/Help-Chinese.txt" "publish/Help-Chinese.txt"
+          cp "resources/help/Help-Italiano.txt" "publish/Help-Italiano.txt"
+          cp "resources/help/Help-English-US.txt" "publish/Help-English-US.txt"
+          cp "resources/help/Help-English-UK.txt" "publish/Help-English-UK.txt"
           sha256sum publish/*
       - uses: softprops/action-gh-release@v2
         with:
@@ -99,10 +99,10 @@ jobs:
             publish/RFS-Route-Master-V4.1.0.2-Premium.html
             publish/RFS-Route-Master-V4.1.0.2-Premium.apk
             publish/RFS-Route-Master-V4.1.0.2-Premium.exe
-            publish/使用教程四语-简体中文.txt
-            publish/使用教程四语-Italiano.txt
-            publish/使用教程四语-English (US).txt
-            publish/使用教程四语-English (UK).txt
+            publish/Help-Chinese.txt
+            publish/Help-Italiano.txt
+            publish/Help-English-US.txt
+            publish/Help-English-UK.txt
           fail_on_unmatched_files: true
 
   windows:

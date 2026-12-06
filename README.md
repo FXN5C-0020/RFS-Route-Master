@@ -93,7 +93,7 @@ Supported file operations include TXT dispatch-card export, JSON project export/
 
 ### Help and language switching
 
-The top-right **Help / 帮助文档** button opens an independent help page with a return button. The in-app guide now covers first launch, airport search, multilingual aliases, route editing, map waypoints, aircraft selection, fuel planning, METAR, upper-air wind, file import/export and troubleshooting. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files and four detailed tutorial TXT files are included under `resources/help/` and are uploaded as direct v4.1.0.2 Release assets.
+The top-right **Help / 帮助文档** button opens an independent help page with a return button. The in-app guide now covers first launch, airport search, multilingual aliases, route editing, map waypoints, aircraft selection, fuel planning, METAR, upper-air wind, file import/export and troubleshooting. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files and four detailed tutorial TXT files are included under `resources/help/` and are uploaded as direct v4.1.0.2 Release assets with the ASCII names `Help-Chinese.txt`, `Help-Italiano.txt`, `Help-English-US.txt` and `Help-English-UK.txt`.
 
 ## Platform resources
 
@@ -112,7 +112,7 @@ The web entry point remains `index.html`; the generated `www/` directory is a bu
 3. Made KML waypoint density adaptive: short routes use about 15–25 coordinate points, while long routes use about 30–50 points; the first and last route points are preserved.
 4. Kept online database synchronisation as the preferred source while preserving the bundled 49,355-airport offline fallback and global multilingual city search.
 5. Strengthened the four-language in-app Help page with step-by-step operation, troubleshooting, file-export guidance, copyright and data-handling notes.
-6. Added four detailed tutorial TXT files to `resources/help/` and the v4.1.0.2 Release assets: `使用教程四语-简体中文.txt`, `使用教程四语-Italiano.txt`, `使用教程四语-English (US).txt` and `使用教程四语-English (UK).txt`.
+6. Added four detailed tutorial TXT files to `resources/help/` and the v4.1.0.2 Release assets: `Help-Chinese.txt`, `Help-Italiano.txt`, `Help-English-US.txt` and `Help-English-UK.txt`.
 7. Preserved all v4.1.0.1 features and the removal of the temporary New Year test feature.
 
 ## v4.1.0 base release notes
