@@ -1,5 +1,7 @@
 # RFS Route Master v4.1.0.4 Premium
 
+![RFS Route Master 项目介绍图](og-image.png)
+
 RFS Route Master is a local-first route planning assistant for **Real Flight Simulator (RFS)** players. It is delivered as a single-page web application and can also be packaged as a GitHub Pages site, standalone HTML file, Android debug APK, or Windows desktop application. All route, aircraft, fuel, weather and map results are for simulation and learning only.
 
 ## 中文摘要
@@ -29,7 +31,8 @@ This release fixes known, low-risk issues and does not intentionally change the 
 7. **Version labels.** The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow now use v4.1.0.4 consistently.
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
-10. **Documentation.** README, update notes and the in-app disclaimer now describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing more explicitly.
+10. **Android application icon.** Replaced the default Capacitor blue launcher artwork with the RFS Route Master branded icon in the regular, round and adaptive Android launcher resources.
+11. **Documentation.** README, update notes and the in-app disclaimer now describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing more explicitly. This README now starts with the project introduction image.
 
 ### Deliberately not changed in v4.1.0.4
 
@@ -219,7 +222,7 @@ Build the Windows package:
 npm run build:windows
 ```
 
-Android projects are generated and synchronised by GitHub Actions using Capacitor, then built as debug APKs. The repository does not contain a Google Play release keystore or Windows code-signing certificate.
+Android projects are generated and synchronised by GitHub Actions using Capacitor, then the branded launcher icon is installed into every Android density bucket before debug APK assembly. The repository does not contain a Google Play release keystore or Windows code-signing certificate.
 
 ## Verification
 
