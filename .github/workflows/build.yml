@@ -55,6 +55,8 @@ jobs:
       - run: npm run build:web
       - run: npm run cap:add:android
       - run: npm run cap:sync
+      - name: Install image tooling
+        run: python3 -m pip install --user --disable-pip-version-check pillow
       - name: Install branded Android launcher icon
         run: python3 scripts/apply-android-icon.py
       - name: Build debug APK
