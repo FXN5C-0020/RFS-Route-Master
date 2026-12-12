@@ -1,4 +1,4 @@
-# RFS Route Master v4.1.0.3 Premium
+# RFS Route Master v4.1.0.4 Premium
 
 RFS Route Master is a local-first route planning assistant for **Real Flight Simulator (RFS)** players. It is delivered as a single-page web application and can also be packaged as a GitHub Pages site, standalone HTML file, Android debug APK, or Windows desktop application. All route, aircraft, fuel, weather and map results are for simulation and learning only.
 
@@ -6,17 +6,17 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 RFS 航线大师是面向 Real Flight Simulator 玩家的本地优先模拟航线规划工具，提供机场检索、多段航线、机型参考、模拟油量、地图、METAR、KML/JSON/TXT/PNG 导出和四语言帮助。它不是真实航空导航、签派、训练或安全决策工具，所有输出均为简化模拟估算。
 
-v4.1.0.3 是 v4.1.0.2 之后的低风险维护版本，只修复不会改变核心规划模型的问题：空备降场误识别、METAR QNH 单位、草稿/JSON 丢失巡航高度与航路点、默认乘客数、窄屏页头、帮助按钮本地化、PNG 版本标签和站点元数据。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
+v4.1.0.4 是 v4.1.0.2 之后的低风险维护版本，只修复不会改变核心规划模型的问题：空备降场误识别、METAR QNH 单位、草稿/JSON 丢失巡航高度与航路点、默认乘客数、窄屏页头、帮助按钮本地化、PNG 版本标签和站点元数据。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
 
 ## Version and safety notice
 
-Use the latest maintenance release, **v4.1.0.3**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
+Use the latest maintenance release, **v4.1.0.4**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.1.0.3 is a deliberately conservative maintenance release after v4.1.0.2. It keeps the stable Google tile-loading approach introduced in v4.0.6, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density, the four-language help page and the removal of the temporary New Year test feature.
+Version v4.1.0.4 is a deliberately conservative maintenance release after v4.1.0.2. It keeps the stable Google tile-loading approach introduced in v4.0.6, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density, the four-language help page and the removal of the temporary New Year test feature.
 
-The public version label, Git tag and release assets use **v4.1.0.3**. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
+The public version label, Git tag and release assets use **v4.1.0.4**. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
 
-## What changed in v4.1.0.3
+## What changed in v4.1.0.4
 
 This release fixes known, low-risk issues and does not intentionally change the route/fuel model or the airport database composition.
 
@@ -26,12 +26,12 @@ This release fixes known, low-risk issues and does not intentionally change the 
 4. **Default passenger count.** The initial value is now 120 instead of 180, avoiding an immediate seat warning when the default A220-100 (135 seats) is selected.
 5. **Narrow-screen header.** Below 440 px the version badge is hidden and the brand is allowed to shrink without collapsing to zero width, so the product name remains visible at 390 px.
 6. **Help button localisation.** The button now shows “帮助文档”, “Guida” or “Help” according to the selected language; the help pages no longer tell English readers to click a bilingual label that is not shown.
-7. **Version labels.** The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow now use v4.1.0.3 consistently.
+7. **Version labels.** The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow now use v4.1.0.4 consistently.
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
 10. **Documentation.** README, update notes and the in-app disclaimer now describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing more explicitly.
 
-### Deliberately not changed in v4.1.0.3
+### Deliberately not changed in v4.1.0.4
 
 These items require a product decision or a larger change and are left for a later release:
 
@@ -91,7 +91,7 @@ TXT, JSON, KML and PNG files are convenience outputs for simulation and personal
 
 ## Current release
 
-- Version: **v4.1.0.3**
+- Version: **v4.1.0.4**
 - GitHub Pages: <https://fxn5c-0020.github.io/RFS-Route-Master/>
 - Repository: <https://github.com/FXN5C-0020/RFS-Route-Master>
 - Supported environments: modern browsers, Android and Windows
@@ -146,9 +146,9 @@ Supported file operations include TXT dispatch-card export, JSON project export/
 
 ### Help and language switching
 
-The top-right **Help / 帮助文档 / Guida** button opens an independent help page with a return button. The in-app guide covers first launch, airport search, multilingual aliases, route editing, map waypoints, aircraft selection, fuel planning, METAR, upper-air wind, file import/export and troubleshooting. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files are included under `resources/help/` and are uploaded as direct v4.1.0.3 Release assets with the ASCII names `Help-Chinese.txt`, `Help-Italiano.txt`, `Help-English-US.txt` and `Help-English-UK.txt`.
+The top-right **Help / 帮助文档 / Guida** button opens an independent help page with a return button. The in-app guide covers first launch, airport search, multilingual aliases, route editing, map waypoints, aircraft selection, fuel planning, METAR, upper-air wind, file import/export and troubleshooting. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files are included under `resources/help/` and are uploaded as direct v4.1.0.4 Release assets with the ASCII names `Help-Chinese.txt`, `Help-Italiano.txt`, `Help-English-US.txt` and `Help-English-UK.txt`.
 
-## Known limitations in v4.1.0.3
+## Known limitations in v4.1.0.4
 
 These are acknowledged and intentionally outside this maintenance release:
 
@@ -170,14 +170,14 @@ The web entry point remains `index.html`; the generated `www/` directory is a bu
 
 ## Release notes
 
-### v4.1.0.3 maintenance release
+### v4.1.0.4 maintenance release
 
-1. Published the low-risk maintenance release as **v4.1.0.3**.
+1. Published the low-risk maintenance release as **v4.1.0.4**.
 2. Guarded empty alternate input in `resolveAirportCode()`; blank no longer resolves to `CA-1291` or a duplicate airport record.
 3. Treated METAR `altim` as hPa and converted only values below 100 from inHg.
 4. Preserved per-leg `cruiseAlt` and validated `waypoints` through draft and JSON round-trips.
 5. Changed the default passenger count from 180 to 120 to avoid an immediate seat warning on the default A220-100.
-6. Hid the version badge below 440 px and allowed the brand to shrink without collapsing; localised the Help button; updated the PNG card and watermark to v4.1.0.3.
+6. Hid the version badge below 440 px and allowed the brand to shrink without collapsing; localised the Help button; updated the PNG card and watermark to v4.1.0.4.
 7. Added favicon, apple-touch icon, web manifest, Open Graph/Twitter image metadata, `robots.txt` and a refreshed sitemap.
 8. Published `SHA256SUMS.txt` with the release and expanded README/update notes/disclaimer.
 9. Kept the multi-leg fuel model, airport database composition, METAR endpoint and single-file architecture unchanged.
@@ -223,7 +223,7 @@ Android projects are generated and synchronised by GitHub Actions using Capacito
 
 ## Verification
 
-The v4.1.0.3 source was checked with:
+The v4.1.0.4 source was checked with:
 
 ```bash
 npm ci

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>RFS 航线大师 V4.1.0.3 Premium (Global Local Data Edition)</title>
-<meta name="description" content="RFS 航线大师 V4.1.0.3 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
+<title>RFS 航线大师 V4.1.0.4 Premium (Global Local Data Edition)</title>
+<meta name="description" content="RFS 航线大师 V4.1.0.4 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="application-name" content="RFS 航线大师">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RFS 航线大师 V4.1.0.3 Premium">
+<meta property="og:title" content="RFS 航线大师 V4.1.0.4 Premium">
 <meta property="og:description" content="面向 Real Flight Simulator 玩家的一站式航线规划辅助工具。仅供模拟飞行娱乐使用，不得用于真实航空运行。">
 <meta property="og:url" content="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <meta property="og:site_name" content="RFS 航线大师">
@@ -23,14 +23,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RFS 航线大师 / RFS Route Master">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RFS 航线大师 V4.1.0.3 Premium">
+<meta name="twitter:title" content="RFS 航线大师 V4.1.0.4 Premium">
 <meta name="twitter:description" content="面向 Real Flight Simulator 玩家的模拟航线规划工具，仅供游戏与学习参考。">
 <meta name="twitter:image" content="https://fxn5c-0020.github.io/RFS-Route-Master/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "RFS 航线大师 V4.1.0.3 Premium",
+  "name": "RFS 航线大师 V4.1.0.4 Premium",
   "url": "https://fxn5c-0020.github.io/RFS-Route-Master/",
   "description": "为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、模拟飞行参数估算、地图及航迹文件互通。仅用于游戏模拟。",
   "applicationCategory": "TravelApplication",
@@ -195,7 +195,7 @@ body.help-view #helpPage{display:block}
 </div>
 
 <header>
-  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.1.0.3 Premium</span></div>
+  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.1.0.4 Premium</span></div>
   <span id="languagesLabel">Languages</span>
   <select id="languageSelect" aria-label="Languages" onchange="setLanguage(this.value)">
     <option value="zh-CN">简体中文</option>
@@ -515,8 +515,8 @@ function applyLanguage(){
 
   document.documentElement.lang = currentLanguage;
   document.title = currentLanguage === "zh-CN"
-    ? "RFS 航线大师 V4.1.0.3 Premium (Global Local Data Edition)"
-    : `RFS ${staticText("航线大师")} V4.1.0.3 Premium`;
+    ? "RFS 航线大师 V4.1.0.4 Premium (Global Local Data Edition)"
+    : `RFS ${staticText("航线大师")} V4.1.0.4 Premium`;
   document.getElementById("languageSelect").value = currentLanguage;
   updateAirportFilterButtons();
 
@@ -2203,7 +2203,7 @@ function exportDispatchCard(){
   // Header
   x.fillStyle=C.blue;x.fillRect(0,0,W,8);
   text("RFS  /  FLIGHT RELEASE",56,48,19,C.blue,750);
-  text("V4.1.0.3 PREMIUM",W-56,48,17,C.muted,700,"right");
+  text("V4.1.0.4 PREMIUM",W-56,48,17,C.muted,700,"right");
   const callsign=(normalizeText(document.getElementById("callsign").value)||"CES126").toUpperCase();
   const routeName=legs.map(l=>`${l.dep.ident} → ${l.arr.ident}`).join("   /   ");
   text(callsign,56,108,39,C.text,800);
@@ -2571,7 +2571,7 @@ function getProjectSnapshot(){
     if(el) params[k] = el.value;
   });
   return {
-    version: "4.1.0.3",
+    version: "4.1.0.4",
     alternate: document.getElementById("alternateInput").value,
     callsign: document.getElementById("callsign").value,
     aircraftModel: document.getElementById("aircraft").value,

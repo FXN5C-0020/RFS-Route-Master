@@ -55,6 +55,8 @@ jobs:
       - run: npm run build:web
       - run: npm run cap:add:android
       - run: npm run cap:sync
+      - name: Install branded Android launcher icon
+        run: python3 scripts/apply-android-icon.py
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
@@ -64,7 +66,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish V4.1.0.3 Release
+    name: Publish V4.1.0.4 Release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [web, android, windows]
     runs-on: ubuntu-latest
@@ -79,11 +81,11 @@ jobs:
       - name: Rename release assets
         run: |
           mkdir -p publish
-          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0.3-Premium.html
-          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0.3-Premium.apk
+          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.1.0.4-Premium.html
+          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.1.0.4-Premium.apk
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
-          cp "$EXE" publish/RFS-Route-Master-V4.1.0.3-Premium.exe
+          cp "$EXE" publish/RFS-Route-Master-V4.1.0.4-Premium.exe
           cp "resources/help/Help-Chinese.txt" "publish/Help-Chinese.txt"
           cp "resources/help/Help-Italiano.txt" "publish/Help-Italiano.txt"
           cp "resources/help/Help-English-US.txt" "publish/Help-English-US.txt"
@@ -93,9 +95,9 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: RFS Route Master v4.1.0.3 Premium
+          name: RFS Route Master v4.1.0.4 Premium
           body: |
-            RFS Route Master v4.1.0.3 is a low-risk maintenance release after v4.1.0.2.
+            RFS Route Master v4.1.0.4 is a corrective release after v4.1.0.3.
 
             Fixed:
             - Empty alternate input no longer resolves to CA-1291 or another duplicate airport record.
@@ -103,17 +105,17 @@ jobs:
             - Draft and JSON round-trips preserve per-leg cruise altitude and validated waypoints.
             - Default passenger count reduced from 180 to 120 for the default A220-100.
             - Narrow-screen header keeps the brand visible and hides the version badge below 440 px.
-            - Help button localized as 帮助文档 / Guida / Help; PNG card and watermark now use v4.1.0.3.
-            - Added favicon, apple-touch icon, web manifest, Open Graph/Twitter image, robots.txt and refreshed sitemap.
+            - Help button localized as 帮助文档 / Guida / Help; PNG card and watermark now use v4.1.0.4.
+            - Replaced the Capacitor default Android launcher icon with the RFS Route Master branded icon in all launcher densities, including adaptive and round resources.
             - Release now includes SHA256SUMS.txt.
 
             Unchanged by design: multi-leg fuel semantics, airport database composition, METAR CORS behavior and the single-file performance architecture. See the repository README and UPDATE_NOTES for known limitations.
 
             Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
           files: |
-            publish/RFS-Route-Master-V4.1.0.3-Premium.html
-            publish/RFS-Route-Master-V4.1.0.3-Premium.apk
-            publish/RFS-Route-Master-V4.1.0.3-Premium.exe
+            publish/RFS-Route-Master-V4.1.0.4-Premium.html
+            publish/RFS-Route-Master-V4.1.0.4-Premium.apk
+            publish/RFS-Route-Master-V4.1.0.4-Premium.exe
             publish/Help-Chinese.txt
             publish/Help-Italiano.txt
             publish/Help-English-US.txt

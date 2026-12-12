@@ -1,3 +1,11 @@
+# RFS Route Master v4.1.0.4 Update Notes
+
+## Android launcher icon correction
+
+The v4.1.0.4 Android build replaces the default Capacitor launcher artwork with the RFS Route Master branded icon. The regular, round and adaptive launcher resources are generated for all Android density buckets during GitHub Actions before the APK is built.
+
+The web/PWA icon files remain unchanged: `favicon.svg` is used by browsers, while the PNG resources serve PWA and mobile platforms.
+
 # RFS Route Master v4.1.0.3 Update Notes
 
 ## v4.1.0.3 low-risk maintenance release
