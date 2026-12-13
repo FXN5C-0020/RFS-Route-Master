@@ -3,4 +3,5 @@ www/
 release/
 dist/
 android/
+release-signing/
 .DS_Store

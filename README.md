@@ -1,4 +1,4 @@
-# RFS Route Master v4.1.0.5 Premium
+# RFS Route Master v4.1.0.6 Premium
 
 ![RFS Route Master 项目介绍图](og-image.png)
 
@@ -8,17 +8,17 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 RFS 航线大师是面向 Real Flight Simulator 玩家的本地优先模拟航线规划工具，提供机场检索、多段航线、机型参考、模拟油量、地图、METAR、KML/JSON/TXT/PNG 导出和四语言帮助。它不是真实航空导航、签派、训练或安全决策工具，所有输出均为简化模拟估算。
 
-v4.1.0.5 是 v4.1.0.2 之后的低风险维护版本，只修复不会改变核心规划模型的问题：空备降场误识别、METAR QNH 单位、草稿/JSON 丢失巡航高度与航路点、默认乘客数、窄屏页头、帮助按钮本地化、PNG 版本标签和站点元数据。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
+v4.1.0.6 是 v4.1.0.2 之后的低风险维护版本，只修复不会改变核心规划模型的问题：空备降场误识别、METAR QNH 单位、草稿/JSON 丢失巡航高度与航路点、默认乘客数、窄屏页头、帮助按钮本地化、PNG 版本标签和站点元数据。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
 
 ## Version and safety notice
 
-Use the latest maintenance release, **v4.1.0.5**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
+Use the latest maintenance release, **v4.1.0.6**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.1.0.5 is a deliberately conservative maintenance release after v4.1.0.2. It keeps the stable Google tile-loading approach introduced in v4.0.6, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density, the four-language help page and the removal of the temporary New Year test feature.
+Version v4.1.0.6 is a deliberately conservative maintenance release after v4.1.0.2. It keeps the stable Google tile-loading approach introduced in v4.0.6, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density, the four-language help page and the removal of the temporary New Year test feature.
 
-The public version label, Git tag and release assets use **v4.1.0.5**. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
+The public version label, Git tag and release assets use **v4.1.0.6**. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
 
-## What changed in v4.1.0.5
+## What changed in v4.1.0.6
 
 This release fixes known, low-risk issues and does not intentionally change the route/fuel model or the airport database composition.
 
@@ -28,13 +28,13 @@ This release fixes known, low-risk issues and does not intentionally change the 
 4. **Default passenger count.** The initial value is now 120 instead of 180, avoiding an immediate seat warning when the default A220-100 (135 seats) is selected.
 5. **Narrow-screen header.** Below 440 px the version badge is hidden and the brand is allowed to shrink without collapsing to zero width, so the product name remains visible at 390 px.
 6. **Help button localisation.** The button now shows “帮助文档”, “Guida” or “Help” according to the selected language; the help pages no longer tell English readers to click a bilingual label that is not shown.
-7. **Version labels.** The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow now use v4.1.0.5 consistently.
+7. **Version labels.** The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow now use v4.1.0.6 consistently.
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
 10. **Android application icon.** Replaced the default Capacitor blue launcher artwork with the RFS Route Master branded icon in the regular, round and adaptive Android launcher resources.
 11. **Documentation.** README, update notes and the in-app disclaimer now describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing more explicitly. This README now starts with the project introduction image.
 
-### Deliberately not changed in v4.1.0.5
+### Deliberately not changed in v4.1.0.6
 
 These items require a product decision or a larger change and are left for a later release:
 
@@ -94,7 +94,7 @@ TXT, JSON, KML and PNG files are convenience outputs for simulation and personal
 
 ## Current release
 
-- Version: **v4.1.0.5**
+- Version: **v4.1.0.6**
 - GitHub Pages: <https://fxn5c-0020.github.io/RFS-Route-Master/>
 - Repository: <https://github.com/FXN5C-0020/RFS-Route-Master>
 - Supported environments: modern browsers, Android and Windows
@@ -149,9 +149,9 @@ Supported file operations include TXT dispatch-card export, JSON project export/
 
 ### Help and language switching
 
-The top-right **Help / 帮助文档 / Guida** button opens an independent help page with a return button. The in-app guide covers first launch, airport search, multilingual aliases, route editing, map waypoints, aircraft selection, fuel planning, METAR, upper-air wind, file import/export and troubleshooting. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files are included under `resources/help/` and are uploaded as direct v4.1.0.5 Release assets with the ASCII names `Help-Chinese.txt`, `Help-Italiano.txt`, `Help-English-US.txt` and `Help-English-UK.txt`.
+The top-right **Help / 帮助文档 / Guida** button opens an independent help page with a return button. The in-app guide covers first launch, airport search, multilingual aliases, route editing, map waypoints, aircraft selection, fuel planning, METAR, upper-air wind, file import/export and troubleshooting. The language selector is labelled **Languages** and supports Simplified Chinese, Italian, English (US) and English (UK). A bundled global city-alias index is also used for airport search. It includes the OurAirports municipality name plus GeoNames Chinese and Italian alternate names where available, so queries such as 洛杉矶, Los Angeles, Los Ángeles, Roma and Londra can resolve to the corresponding airports. Four matching plain-text help files are included under `resources/help/` and are uploaded as direct v4.1.0.6 Release assets with the ASCII names `Help-Chinese.txt`, `Help-Italiano.txt`, `Help-English-US.txt` and `Help-English-UK.txt`.
 
-## Known limitations in v4.1.0.5
+## Known limitations in v4.1.0.6
 
 These are acknowledged and intentionally outside this maintenance release:
 
@@ -159,28 +159,28 @@ These are acknowledged and intentionally outside this maintenance release:
 - **Airport data quality.** The 49,355-record fallback includes 42,794 small airports, 38,565 records without IATA codes, 16,806 synthetic `XX-0000` identifiers, four `(Duplicate)` names and five `customNew` planned airports. Deduplication, planned-airport separation and a reproducible data pipeline are deferred.
 - **METAR CORS.** The public aviationweather.gov endpoint does not send browser CORS headers, so the METAR buttons may show “Failed to fetch” on GitHub Pages. A small proxy or a CORS-enabled provider is required.
 - **Performance.** `index.html` is about 8.3 MB because the airport and city-alias arrays are embedded; every online startup attempts a large CSV synchronisation on the main thread. IndexedDB is written but not read. Data externalisation, IndexedDB reads, a seven-day sync interval and a Web Worker remain future work.
-- **Release signing.** The Android artifact is a debug APK and the Windows EXE is unsigned. SHA-256 checksums are published, but they do not replace code signing.
+- **Release signing.** Starting with v4.1.0.6, the Android artifact is release-signed with the fixed project keystore. The Windows EXE remains unsigned. SHA-256 checksums are published, but they do not replace Windows code signing.
 
 ## Platform resources
 
 GitHub Actions builds the same `index.html` into three platform resources when a `v4.*` tag is pushed:
 
 - Standalone HTML for modern browsers.
-- Android debug APK, not a Google Play release-signed build.
+- Android release-signed APK using the fixed project keystore from v4.1.0.6 onward.
 - Windows installer/portable executable, currently unsigned.
 
 The web entry point remains `index.html`; the generated `www/` directory is a build output and is not the source of truth. The build script copies the favicon, PWA icons, manifest and Open Graph image into `www/` for Electron and Android packaging.
 
 ## Release notes
 
-### v4.1.0.5 maintenance release
+### v4.1.0.6 maintenance release
 
-1. Published the low-risk maintenance release as **v4.1.0.5**.
+1. Published the low-risk maintenance release as **v4.1.0.6**.
 2. Guarded empty alternate input in `resolveAirportCode()`; blank no longer resolves to `CA-1291` or a duplicate airport record.
 3. Treated METAR `altim` as hPa and converted only values below 100 from inHg.
 4. Preserved per-leg `cruiseAlt` and validated `waypoints` through draft and JSON round-trips.
 5. Changed the default passenger count from 180 to 120 to avoid an immediate seat warning on the default A220-100.
-6. Hid the version badge below 440 px and allowed the brand to shrink without collapsing; localised the Help button; updated the PNG card and watermark to v4.1.0.5.
+6. Hid the version badge below 440 px and allowed the brand to shrink without collapsing; localised the Help button; updated the PNG card and watermark to v4.1.0.6.
 7. Added favicon, apple-touch icon, web manifest, Open Graph/Twitter image metadata, `robots.txt` and a refreshed sitemap.
 8. Published `SHA256SUMS.txt` with the release and expanded README/update notes/disclaimer.
 9. Kept the multi-leg fuel model, airport database composition, METAR endpoint and single-file architecture unchanged.
@@ -222,11 +222,15 @@ Build the Windows package:
 npm run build:windows
 ```
 
-Android projects are generated and synchronised by GitHub Actions using Capacitor, then the branded launcher icon is installed into every Android density bucket before debug APK assembly. The repository does not contain a Google Play release keystore or Windows code-signing certificate.
+Android projects are generated and synchronised by GitHub Actions using Capacitor. Starting with v4.1.0.6, the APK is built as a release artifact with one fixed Android keystore, and the branded launcher icon is installed into every Android density bucket before assembly. The keystore is never committed to the repository. Windows EXE code signing is not configured yet.
+
+### Android release signing
+
+The repository expects these local environment variables when producing a signed APK: `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. After `cap add android` and `cap sync`, run `npm run cap:configure:release`, then build with `cd android && ./gradlew assembleRelease`. GitHub Actions reads the same four values from repository Actions Secrets and reconstructs the protected keystore during the build. Keep the keystore and password backup safe: losing either prevents future APK updates from installing over the same signed application. v4.1.0.5 was debug-signed and cannot be upgraded in place by a release-signed APK; uninstall it once before installing v4.1.0.6.
 
 ## Verification
 
-The v4.1.0.5 source was checked with:
+The v4.1.0.6 source was checked with:
 
 ```bash
 npm ci
