@@ -31,7 +31,7 @@ jobs:
           if-no-files-found: error
 
   android:
-    name: Android APK (release-signed)
+    name: Android APK (debug)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,38 +55,16 @@ jobs:
       - run: npm run build:web
       - run: npm run cap:add:android
       - run: npm run cap:sync
-      - name: Configure fixed Android release signing
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/rfs-route-master-release.p12
-          ANDROID_VERSION_CODE: '6'
-          ANDROID_VERSION_NAME: '4.1.0.6'
-        run: |
-          test -n "$ANDROID_KEYSTORE_BASE64"
-          test -n "$ANDROID_KEYSTORE_PASSWORD"
-          test -n "$ANDROID_KEY_ALIAS"
-          test -n "$ANDROID_KEY_PASSWORD"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
-          chmod 600 "$ANDROID_KEYSTORE_PATH"
-          python3 scripts/configure-android-release.py
       - name: Install image tooling
         run: python3 -m pip install --user --disable-pip-version-check pillow
       - name: Install branded Android launcher icon
         run: python3 scripts/apply-android-icon.py
-      - name: Build release APK
-        env:
-          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/rfs-route-master-release.p12
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: cd android && ./gradlew assembleRelease
+      - name: Build debug APK
+        run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: rfs-route-master-android-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
   release:
@@ -131,6 +109,10 @@ jobs:
             - Narrow-screen header keeps the brand visible and hides the version badge below 440 px.
             - Help button localized as 帮助文档 / Guida / Help; PNG card and watermark now use v4.1.0.6.
             - Replaced the Capacitor default Android launcher icon with the RFS Route Master branded icon in all launcher densities, including adaptive and round resources.
+            - KML export now follows the RFS-compatible five-leg and terminal-procedure policy, with community-compatible waypoint caps of 25/40/55/70/80 points by route length.
+            - KML previews are cleared when routes change or are cleared, preventing stale orange lines from being mistaken for alternate routes.
+            - Browser exports use the Chrome Save File Picker when available, with automatic-download fallback.
+            - Android artifact is intentionally debug-signed; release signing remains disabled because repository signing Secrets are not configured.
             - Release now includes SHA256SUMS.txt.
 
             Unchanged by design: multi-leg fuel semantics, airport database composition, METAR CORS behavior and the single-file performance architecture. See the repository README and UPDATE_NOTES for known limitations.

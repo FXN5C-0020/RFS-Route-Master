@@ -1703,6 +1703,7 @@ function swapAirports(){
 }
 
 function onRouteChanged(){
+  clearImportedKmlPreview();
   saveDraft(); rememberRoute();
   renderLegs();
   drawAllRoutes();
@@ -1796,6 +1797,7 @@ function undoLeg(){
 function clearRoute(){
   clearTimeout(searchTimers.dep);
   clearTimeout(searchTimers.arr);
+  clearImportedKmlPreview();
   legs = [];
   dep = null;
   arr = null;
@@ -2265,9 +2267,13 @@ function exportDispatchCard(){
   if(c.toBlob){c.toBlob(done,"image/png")}else{try{const dataUrl=c.toDataURL("image/png"),comma=dataUrl.indexOf(","),binary=atob(dataUrl.slice(comma+1)),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);done(new Blob([bytes],{type:"image/png"}))}catch(e){alert("签派卡导出失败："+e.message)}}
 }
 let importedKmlPoints=[];
-function importKML(event){let f=event.target.files?.[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let doc=new DOMParser().parseFromString(rd.result,"application/xml");if(doc.querySelector("parsererror"))throw Error("KML 解析错误");let cs=[...doc.querySelectorAll("LineString coordinates")].flatMap(n=>n.textContent.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1])).map(v=>({lat:v[1],lon:v[0]})));if(cs.length<2)throw Error("找不到有效 LineString 坐标");let nm=0;for(let i=1;i<cs.length;i++)nm+=distance(cs[i-1],cs[i]);let ac=selectedAircraft(),fuel=Math.round((nm/Number(document.getElementById("cruiseSpeed").value))*ac.burn);importedKmlPoints=cs;if(importedKmlLayer&&map)map.removeLayer(importedKmlLayer);if(map){importedKmlLayer=L.polyline(cs.map(p=>[p.lat,p.lon]),{color:"#ffb84a",weight:5,dashArray:"4 7"}).addTo(map);map.fitBounds(importedKmlLayer.getBounds())}else resizeCanvas();document.getElementById("weatherOutput").textContent=`导入 KML 预览：${cs.length} 点 · ${Math.round(nm)} NM · 粗估巡航油量 ${fuel.toLocaleString()} kg（不含备份油/风/爬降）`;alert("KML 航迹已解析并预览；估算值仅供模拟。")}catch(e){alert("KML 导入失败："+e.message)}event.target.value=""};rd.readAsText(f)}
 let importedKmlLayer=null;
-
+function clearImportedKmlPreview(){
+  importedKmlPoints = [];
+  if(importedKmlLayer && map) map.removeLayer(importedKmlLayer);
+  importedKmlLayer = null;
+}
+function importKML(event){let f=event.target.files?.[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let doc=new DOMParser().parseFromString(rd.result,"application/xml");if(doc.querySelector("parsererror"))throw Error("KML 解析错误");let cs=[...doc.querySelectorAll("LineString coordinates")].flatMap(n=>n.textContent.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1])).map(v=>({lat:v[1],lon:v[0]})));if(cs.length<2)throw Error("找不到有效 LineString 坐标");let nm=0;for(let i=1;i<cs.length;i++)nm+=distance(cs[i-1],cs[i]);let ac=selectedAircraft(),fuel=Math.round((nm/Number(document.getElementById("cruiseSpeed").value))*ac.burn);importedKmlPoints=cs;if(importedKmlLayer&&map)map.removeLayer(importedKmlLayer);if(map){importedKmlLayer=L.polyline(cs.map(p=>[p.lat,p.lon]),{color:"#ffb84a",weight:5,dashArray:"4 7"}).addTo(map);map.fitBounds(importedKmlLayer.getBounds())}else resizeCanvas();document.getElementById("weatherOutput").textContent=`导入 KML 预览：${cs.length} 点 · ${Math.round(nm)} NM · 粗估巡航油量 ${fuel.toLocaleString()} kg（不含备份油/风/爬降）`;alert("KML 航迹已解析并预览；估算值仅供模拟。")}catch(e){alert("KML 导入失败："+e.message)}event.target.value=""};rd.readAsText(f)}
 function calculate(silent = false){
   if(!legs.length){
     if(!silent) alert(fmt("noLegs"));
@@ -2418,6 +2424,28 @@ async function triggerDownload(blob, fileName){
     }
     return;
   }
+  if(window.showSaveFilePicker){
+    try{
+      const ext = String(fileName).toLowerCase().split(".").pop();
+      const typeMap = {
+        kml: {description: "KML 航线文件", accept: {"application/vnd.google-earth.kml+xml": [".kml"]}},
+        json: {description: "JSON 航线方案", accept: {"application/json": [".json"]}},
+        png: {description: "PNG 图片", accept: {"image/png": [".png"]}},
+        txt: {description: "文本航线文件", accept: {"text/plain": [".txt"]}}
+      };
+      const picker = await window.showSaveFilePicker({
+        suggestedName: fileName,
+        types: typeMap[ext] ? [typeMap[ext]] : undefined
+      });
+      const writable = await picker.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      return;
+    }catch(error){
+      if(error?.name === "AbortError") return;
+      console.warn("Save picker unavailable, falling back to browser download", error);
+    }
+  }
   let url = URL.createObjectURL(blob);
   let a = document.createElement("a");
   a.style.display = "none";
@@ -2431,13 +2459,13 @@ async function triggerDownload(blob, fileName){
   }, 1500);
 }
 
-// 针对 RFS 自动 SID/STAR 机制与标准 KML 规范优化的导出（首尾停在 28 NM 终端区边界，按航程自适应航点密度，高度写标准米）
+// RFS 兼容 KML：RFS 官方飞行计划最多 5 个航段；SID/STAR/APP 由游戏在机场端单独处理。
 function kmlPointBudget(distanceNm){
-  if(distanceNm <= 800) return 15;
-  if(distanceNm <= 2500) return 25;
-  if(distanceNm <= 5000) return 35;
-  if(distanceNm <= 8000) return 45;
-  return 50;
+  if(distanceNm <= 800) return 25;
+  if(distanceNm <= 2500) return 40;
+  if(distanceNm <= 5000) return 55;
+  if(distanceNm <= 8000) return 70;
+  return 80;
 }
 
 function limitKmlPoints(points, maxPoints){
@@ -2450,15 +2478,41 @@ function limitKmlPoints(points, maxPoints){
   return out;
 }
 
+function trimKmlTerminalPoints(points, trimStartNm, trimEndNm){
+  if(points.length < 2 || trimStartNm <= 0 && trimEndNm <= 0) return points;
+  let cumulative=[0];
+  for(let i=1;i<points.length;i++) cumulative.push(cumulative[i-1]+distance({lat:points[i-1][0],lon:points[i-1][1]},{lat:points[i][0],lon:points[i][1]}));
+  const total=cumulative[cumulative.length-1];
+  if(total <= trimStartNm + trimEndNm + 1) return points;
+  const pointAt = target => {
+    target=Math.max(0,Math.min(total,target));
+    for(let i=1;i<cumulative.length;i++){
+      if(cumulative[i] >= target){
+        const seg=cumulative[i]-cumulative[i-1];
+        const t=seg>0?(target-cumulative[i-1])/seg:0;
+        return pointAlongGreatCircle(points[i-1][0],points[i-1][1],points[i][0],points[i][1],t);
+      }
+    }
+    return points[points.length-1];
+  };
+  const start=trimStartNm, end=total-trimEndNm, out=[pointAt(start)];
+  for(let i=1;i<points.length-1;i++) if(cumulative[i]>start && cumulative[i]<end) out.push(points[i]);
+  out.push(pointAt(end));
+  return out;
+}
+
 function exportKML(){
   if(!legs.length){ alert(fmt("noLegs")); return; }
+  if(legs.length > 5){
+    alert("按照 RFS 官方高级飞行计划规则，KML 最多导出 5 个航段。请先删除多余航段后再导出。");
+    return;
+  }
   let p = sanitizeNumericInputs(true);
   let firstDep = safeFileToken(legs[0].dep.ident, "DEP");
   let lastArr = safeFileToken(legs[legs.length - 1].arr.ident, "ARR");
   let callsign = (normalizeText(document.getElementById("callsign").value) || "CES126").toUpperCase();
   let altMeters = Math.round(p.cruiseAlt * FT_TO_M);
   let fileName = `${firstDep}-${lastArr}.kml`;
-  const BOUNDARY_NM = 28;
   const totalRouteNm = legs.reduce((sum, leg) => sum + waypointDistance(leg), 0);
   const maxKmlPoints = kmlPointBudget(totalRouteNm);
 
@@ -2467,41 +2521,18 @@ function exportKML(){
     let isFirstLeg = (idx === 0);
     let isLastLeg  = (idx === legs.length - 1);
     let legDist = waypointDistance(l);
-    let sampleCount = legDist <= 55 ? 4 : Math.max(20, Math.min(60, Math.round(legDist / 120)));
+    let sampleCount = legDist <= 55 ? 12 : Math.max(24, Math.min(180, Math.round(legDist / 60)));
     let routeNodes=[l.dep,...(l.waypoints||[]),l.arr];
     let pts=[];
     for(let si=1;si<routeNodes.length;si++){let seg=interpolateGreatCircle(routeNodes[si-1].lat,routeNodes[si-1].lon,routeNodes[si].lat,routeNodes[si].lon,Math.max(4,Math.round(sampleCount/(routeNodes.length-1))));pts.push(...(si>1?seg.slice(1):seg))}
 
-    let filtered = pts.filter((pt, i) => {
-      if(!isFirstLeg && i === 0) return false;
-      if(legDist <= 55){
-        if(isFirstLeg && i === 0) return false;
-        if(isLastLeg && i === pts.length - 1) return false;
-        return i === Math.floor(pts.length / 2) || (!isLastLeg && i === pts.length - 1);
-      }
-      let ptObj = {lat: pt[0], lon: pt[1]};
-      if(isFirstLeg && distance(l.dep, ptObj) < 25) return false;
-      if(isLastLeg && distance(ptObj, l.arr) < 25) return false;
-      return true;
-    });
-
-    if(legDist > 55){
-      if(isFirstLeg){
-        let firstPt = filtered[0];
-        if(!firstPt || distance(l.dep, {lat: firstPt[0], lon: firstPt[1]}) > 40){
-          filtered.unshift(pointAlongGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, BOUNDARY_NM / legDist));
-        }
-      }
-      if(isLastLeg){
-        let lastPt = filtered[filtered.length - 1];
-        if(!lastPt || distance({lat: lastPt[0], lon: lastPt[1]}, l.arr) > 40){
-          filtered.push(pointAlongGreatCircle(l.dep.lat, l.dep.lon, l.arr.lat, l.arr.lon, 1 - BOUNDARY_NM / legDist));
-        }
-      }
-    }
-
-    if(!filtered.length && pts.length > 2) filtered = [pts[Math.floor(pts.length / 2)]];
-    else if(!filtered.length && pts.length) filtered = [pts[0]];
+    // 28 NM is a compatibility convention, not an official RFS limit: leave the
+    // airport terminal area for RFS SID/STAR/APP and export the en-route geometry.
+    const terminalStart = isFirstLeg && legDist > 56 ? 28 : 0;
+    const terminalEnd = isLastLeg && legDist > 56 ? 28 : 0;
+    let filtered = trimKmlTerminalPoints(pts, terminalStart, terminalEnd);
+    if(!isFirstLeg && filtered.length && routePoints.length) filtered = filtered.slice(1);
+    if(!filtered.length) filtered = [pts[0]];
 
     let legAltMeters=Math.round((Number(l.cruiseAlt)||p.cruiseAlt)*FT_TO_M);
     filtered.forEach(pt => routePoints.push({lon: pt[1], lat: pt[0], alt: legAltMeters}));

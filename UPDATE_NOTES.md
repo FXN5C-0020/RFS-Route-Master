@@ -1,5 +1,15 @@
 # RFS Route Master v4.1.0.6 Update Notes
 
+## v4.1.0.6 KML and map repair
+
+- KML export now follows the RFS official flight-plan structure: no more than five legs per export, while SID, STAR and APP terminal procedures remain the responsibility of RFS.
+- The 28 NM terminal-area trim is documented as a compatibility convention rather than an official RFS coordinate limit.
+- Community-compatible KML point caps are 25 / 40 / 55 / 70 / 80 points by total route distance; user waypoints and the en-route geometry remain available without creating oversized files.
+- Added exact terminal trimming and denser sampling so short routes remain valid `LineString` files.
+- KML preview layers and Canvas points are cleared when a route changes or is cleared, preventing stale orange lines from being mistaken for alternate routes.
+- Chrome uses the Save File Picker when supported, with automatic-download fallback for other browsers.
+- v4.1.0.6 uses an Android debug APK in GitHub Actions; release signing remains disabled until repository signing Secrets are intentionally configured.
+
 ## v4.1.0.6 icon refresh
 
 The v4.1.0.6 icon uses the supplied globe, airplane, route and location-pin design. It removes the baked-in black rounded corners and keeps the full-bleed artwork suitable for Android launcher masks across Pixel, Samsung and Xiaomi devices.
