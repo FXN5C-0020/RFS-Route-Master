@@ -2,13 +2,13 @@
 
 ## v4.1.0.6 KML and map repair
 
-- KML export now follows the RFS official flight-plan structure: no more than five legs per export, while SID, STAR and APP terminal procedures remain the responsibility of RFS.
-- The 28 NM terminal-area trim is documented as a compatibility convention rather than an official RFS coordinate limit.
-- Community-compatible KML point caps are 25 / 40 / 55 / 70 / 80 points by total route distance; user waypoints and the en-route geometry remain available without creating oversized files.
-- Added exact terminal trimming and denser sampling so short routes remain valid `LineString` files.
-- KML preview layers and Canvas points are cleared when a route changes or is cleared, preventing stale orange lines from being mistaken for alternate routes.
-- Chrome uses the Save File Picker when supported, with automatic-download fallback for other browsers.
-- v4.1.0.6 uses an Android debug APK in GitHub Actions; release signing remains disabled until repository signing Secrets are intentionally configured.
+This repair release keeps the v4.1.0.5 release process and adds focused KML and map fixes.
+
+- KML export follows the RFS official five-leg flight-plan structure; SID, STAR and APP terminal procedures remain selected in RFS.
+- The 28 NM terminal-area trim is treated as a compatibility convention, not an official RFS coordinate limit.
+- Community-compatible KML point caps are 25 / 40 / 55 / 70 / 80 points by total route distance, while short routes remain valid `LineString` files.
+- KML preview layers and Canvas points are cleared when routes change or are cleared, preventing stale orange lines from being mistaken for alternate routes.
+- Chrome uses the Save File Picker when supported; other browsers retain the existing automatic-download fallback.
 
 ## v4.1.0.6 icon refresh
 

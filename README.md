@@ -8,13 +8,13 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 RFS 航线大师是面向 Real Flight Simulator 玩家的本地优先模拟航线规划工具，提供机场检索、多段航线、机型参考、模拟油量、地图、METAR、KML/JSON/TXT/PNG 导出和四语言帮助。它不是真实航空导航、签派、训练或安全决策工具，所有输出均为简化模拟估算。
 
-v4.1.0.6 是 v4.1.0.5 之后的维护版本，修复空备降场误识别、METAR QNH 单位、草稿/JSON 航路点、橙色 KML 预览残留、KML 航点密度和浏览器文件保存问题，并按 RFS 官方五航段结构及社区兼容性经验调整 KML 导出。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
+v4.1.0.6 是 v4.1.0.2 之后的低风险维护版本，只修复不会改变核心规划模型的问题：空备降场误识别、METAR QNH 单位、草稿/JSON 丢失巡航高度与航路点、默认乘客数、窄屏页头、帮助按钮本地化、PNG 版本标签和站点元数据。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
 
 ## Version and safety notice
 
 Use the latest maintenance release, **v4.1.0.6**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.1.0.6 is a maintenance release after v4.1.0.5. It keeps the stable Google tile-loading approach, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, RFS-compatible KML export, the four-language help page and the removal of the temporary New Year test feature.
+Version v4.1.0.6 is a deliberately conservative maintenance release after v4.1.0.2. It keeps the stable Google tile-loading approach introduced in v4.0.6, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density, the four-language help page and the removal of the temporary New Year test feature.
 
 The public version label, Git tag and release assets use **v4.1.0.6**. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
 
@@ -32,8 +32,9 @@ This release fixes known, low-risk issues and does not intentionally change the 
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
 10. **Android application icon.** Replaced the default Capacitor blue launcher artwork with the RFS Route Master branded icon in the regular, round and adaptive Android launcher resources.
-11. **KML and map preview.** KML export follows the RFS five-leg structure, leaves SID/STAR/APP terminal procedures to RFS, uses 25/40/55/70/80 community-compatible point caps, and clears stale orange KML preview lines when routes change.
-12. **Downloads and documentation.** Chrome uses the Save File Picker when available, while unsupported browsers retain the automatic-download fallback. README, update notes and the in-app disclaimer describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing more explicitly. This README starts with the project introduction image.
+11. **KML export compatibility.** KML export follows the RFS five-leg flight-plan structure, leaves SID/STAR/APP terminal procedures to RFS, uses the community-compatible 25/40/55/70/80 point caps, and preserves valid short routes.
+12. **Map preview lifecycle.** KML preview layers and Canvas points are cleared when the route changes or is cleared, so stale orange lines are not mistaken for alternate routes.
+13. **Downloads and documentation.** Chrome uses the Save File Picker when supported, with the existing automatic-download fallback for other browsers. README, update notes and the in-app disclaimer continue to describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing. This README starts with the project introduction image.
 
 ### Deliberately not changed in v4.1.0.6
 
@@ -160,14 +161,14 @@ These are acknowledged and intentionally outside this maintenance release:
 - **Airport data quality.** The 49,355-record fallback includes 42,794 small airports, 38,565 records without IATA codes, 16,806 synthetic `XX-0000` identifiers, four `(Duplicate)` names and five `customNew` planned airports. Deduplication, planned-airport separation and a reproducible data pipeline are deferred.
 - **METAR CORS.** The public aviationweather.gov endpoint does not send browser CORS headers, so the METAR buttons may show “Failed to fetch” on GitHub Pages. A small proxy or a CORS-enabled provider is required.
 - **Performance.** `index.html` is about 8.3 MB because the airport and city-alias arrays are embedded; every online startup attempts a large CSV synchronisation on the main thread. IndexedDB is written but not read. Data externalisation, IndexedDB reads, a seven-day sync interval and a Web Worker remain future work.
-- **Release signing.** The v4.1.0.6 Android artifact is intentionally debug-signed because repository Actions signing Secrets are not configured. The Windows EXE remains unsigned. SHA-256 checksums are published, but they do not replace code signing.
+- **Release signing.** The Android artifact is a debug APK and the Windows EXE is unsigned. SHA-256 checksums are published, but they do not replace code signing.
 
 ## Platform resources
 
 GitHub Actions builds the same `index.html` into three platform resources when a `v4.*` tag is pushed:
 
 - Standalone HTML for modern browsers.
-- Android debug APK; release signing is not enabled in this release.
+- Android debug APK, not a Google Play release-signed build.
 - Windows installer/portable executable, currently unsigned.
 
 The web entry point remains `index.html`; the generated `www/` directory is a build output and is not the source of truth. The build script copies the favicon, PWA icons, manifest and Open Graph image into `www/` for Electron and Android packaging.
@@ -223,11 +224,7 @@ Build the Windows package:
 npm run build:windows
 ```
 
-Android projects are generated and synchronised by GitHub Actions using Capacitor. In v4.1.0.6, the APK is built as a debug artifact without repository signing Secrets, and the branded launcher icon is installed into every Android density bucket before assembly. Windows EXE code signing is not configured.
-
-### Android release signing (not enabled in v4.1.0.6)
-
-The repository still contains an optional local signing script for a future release, but v4.1.0.6 does not invoke it and GitHub Actions does not read signing Secrets. The published APK is debug-signed; install it as a separate debug build rather than expecting an upgrade path from a differently signed APK.
+Android projects are generated and synchronised by GitHub Actions using Capacitor, then the branded launcher icon is installed into every Android density bucket before debug APK assembly. The repository does not contain a Google Play release keystore or Windows code-signing certificate.
 
 ## Verification
 
