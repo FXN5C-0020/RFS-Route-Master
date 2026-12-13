@@ -1,8 +1,12 @@
-# RFS Route Master v4.1.0.4 Update Notes
+# RFS Route Master v4.1.0.5 Update Notes
+
+## v4.1.0.5 icon refresh
+
+The v4.1.0.5 icon uses the supplied globe, airplane, route and location-pin design. It removes the baked-in black rounded corners and keeps the full-bleed artwork suitable for Android launcher masks across Pixel, Samsung and Xiaomi devices.
 
 ## Android launcher icon correction
 
-The v4.1.0.4 Android build replaces the default Capacitor launcher artwork with the RFS Route Master branded icon. The regular, round and adaptive launcher resources are generated for all Android density buckets during GitHub Actions before the APK is built.
+The v4.1.0.5 Android build replaces the default Capacitor launcher artwork with the RFS Route Master branded icon. The regular, round and adaptive launcher resources are generated for all Android density buckets during GitHub Actions before the APK is built.
 
 The web/PWA icon files remain unchanged: `favicon.svg` is used by browsers, while the PNG resources serve PWA and mobile platforms.
 
