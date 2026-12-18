@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -241,6 +241,16 @@ body.help-view #helpPage{display:block}
  </section>
 
 
+ <section class="card newyear-card" id="newYearCard">
+  <h2>🌏 全球新年航线 <span class="newyear-badge">V4.1.0.6 NEW YEAR TEST</span></h2>
+  <div class="small">本地优先测试：内置全球机场数据，不依赖机场 CDN。生成跨时区、跨日期的新年模拟航线。</div>
+  <div class="actions">
+   <button class="green" onclick="generateNewYearRoute()">🎆 随机生成新年航线</button>
+   <button class="secondary" onclick="showLocalDataInfo()">📦 查看内置数据</button>
+  </div>
+  <div id="newYearResult">等待生成全球新年航线…</div>
+ </section>
+
  <section class="card">
   <h2>✈️ 飞机选择与智能推荐</h2>
   <div class="grid2">
@@ -404,7 +414,12 @@ const STATIC_I18N = {
   "⭐ 收藏当前航线":["⭐ 收藏当前航线","⭐ Salva rotta corrente","⭐ Save current route","⭐ Save current route"],
   "🕘 最近航线":["🕘 最近航线","🕘 Rotte recenti","🕘 Recent routes","🕘 Recent routes"],
   "补充机型已加入机库；新增机型的性能数值为模拟估算参考，非 RFS 官方参数。":["补充机型已加入机库；新增机型的性能数值为模拟估算参考，非 RFS 官方参数。","Modelli aggiuntivi nell'hangar; i nuovi valori sono stime per simulazione, non parametri ufficiali RFS.","Additional aircraft are included in the hangar; new performance values are simulation estimates, not official RFS parameters.","Additional aircraft are included in the hangar; new performance values are simulation estimates, not official RFS parameters."],
-  "暂无收藏":["暂无收藏","Nessun preferito salvato","No saved favourites","No saved favourites"]
+  "暂无收藏":["暂无收藏","Nessun preferito salvato","No saved favourites","No saved favourites"],
+  "🌏 全球新年航线":["🌏 全球新年航线","🌏 Rotta globale di Capodanno","🌏 Global New Year Route","🌏 Global New Year Route"],
+  "本地优先测试：内置全球机场数据，不依赖机场 CDN。生成跨时区、跨日期的新年模拟航线。":["本地优先测试：内置全球机场数据，不依赖机场 CDN。生成跨时区、跨日期的新年模拟航线。","Test locale: database globale incorporato, senza CDN aeroportuale. Genera una rotta simulata tra fusi orari e date.","Local-first test: bundled global airport data, no airport CDN. Generate a simulated route across time zones and dates.","Local-first test: bundled global airport data, no airport CDN. Generate a simulated route across time zones and dates."],
+  "🎆 随机生成新年航线":["🎆 随机生成新年航线","🎆 Genera rotta casuale di Capodanno","🎆 Generate random New Year route","🎆 Generate random New Year route"],
+  "📦 查看内置数据":["📦 查看内置数据","📦 Visualizza dati incorporati","📦 View bundled data","📦 View bundled data"],
+  "等待生成全球新年航线…":["等待生成全球新年航线…","In attesa di generare una rotta globale di Capodanno…","Waiting to generate a global New Year route…","Waiting to generate a global New Year route…"],
 };
 
 const T = {
@@ -1512,6 +1527,38 @@ async function syncAirportsNow(isInitial = false){
   refreshStatusText();
   renderMapAirports();
   if(!isInitial) alert(fmt("syncFail"));
+}
+
+function showLocalDataInfo(){
+  const count = EMBEDDED_AIRPORTS.length;
+  alert(`V4.1.0.6 本地机场库测试\n\n当前内置：${count.toLocaleString()} 个全球机场\n数据来源：随 HTML 一起打包的内置数据\n机场 CDN：本测试功能默认使用内置机场\n\n在线地图和 METAR/高空风仍可能需要网络。`);
+}
+
+function generateNewYearRoute(){
+  const pairs = [
+    ["NZAA", "RJTT", "Pacific sunrise → Asia New Year"],
+    ["RJTT", "OMDB", "Asia → Gulf time-zone crossing"],
+    ["EGLL", "KJFK", "Europe → Americas New Year route"],
+    ["YSSY", "EGLL", "Oceania → Europe global relay"],
+    ["KJFK", "KLAX", "North America New Year route"],
+    ["WSSS", "YSSY", "Southeast Asia → Oceania"],
+    ["VHHH", "RJAA", "East Asia New Year hop"]
+  ];
+  const pair = pairs[Math.floor(Math.random() * pairs.length)];
+  const d = EMBEDDED_MAP.get(pair[0]);
+  const a = EMBEDDED_MAP.get(pair[1]);
+  if(!d || !a){ alert("内置新年航线机场数据不完整，请检查测试数据。"); return; }
+  legs = [];
+  dep = d; arr = a;
+  depInputEl.value = d.ident;
+  arrInputEl.value = a.ident;
+  document.getElementById("depResults").innerHTML = "";
+  document.getElementById("arrResults").innerHTML = "";
+  addLeg();
+  document.getElementById("callsign").value = "NY" + String(new Date().getFullYear() + 1);
+  const result = document.getElementById("newYearResult");
+  result.innerHTML = `🎆 ${d.iata || d.ident} → ${a.iata || a.ident}<br>${pair[2]} · 本地内置机场 · 可继续计算完整计划`;
+  document.getElementById("legEditorCard").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 async function loadAirports(){
