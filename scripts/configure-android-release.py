@@ -15,7 +15,7 @@ if missing:
 
 text = gradle.read_text(encoding="utf-8")
 text = text.replace("versionCode 1", f"versionCode {os.environ.get('ANDROID_VERSION_CODE', '6')}", 1)
-text = text.replace('versionName "1.0"', f'versionName "{os.environ.get("ANDROID_VERSION_NAME", "4.1.0.6")}"', 1)
+text = text.replace('versionName "1.0"', f'versionName "{os.environ.get("ANDROID_VERSION_NAME", "4.2.0")}"', 1)
 
 signing_block = '''    signingConfigs {
         release {
@@ -33,4 +33,4 @@ if "signingConfig signingConfigs.release" not in text:
     text = text.replace("        release {\n            minifyEnabled false", "        release {\n            signingConfig signingConfigs.release\n            minifyEnabled false", 1)
 
 gradle.write_text(text, encoding="utf-8")
-print("Configured Android release signing and version", os.environ.get("ANDROID_VERSION_NAME", "4.1.0.6"))
+print("Configured Android release signing and version", os.environ.get("ANDROID_VERSION_NAME", "4.2.0"))

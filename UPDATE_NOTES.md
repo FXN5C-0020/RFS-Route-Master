@@ -1,3 +1,14 @@
+# RFS Route Master v4.2.0 Update Notes
+
+## v4.2.0 New Year Edition
+
+- Based on the v4.1.0.6 HTML source and release process.
+- Added the local **全球新年航线 / Global New Year Route** card.
+- Added random cross-time-zone New Year route generation using bundled airport records.
+- The generated route fills the existing planner, sets an `NY2027` callsign and displays the selected New Year scenario.
+- Added local bundled-airport information for the test feature; online maps and weather remain subject to network availability.
+- Preserved the v4.1.0.6 map, KML, fuel, airport, multilingual and simulation-only behavior.
+
 # RFS Route Master v4.1.0.6 Update Notes
 
 ## v4.1.0.6 KML and map repair

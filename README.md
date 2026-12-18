@@ -1,4 +1,4 @@
-# RFS Route Master v4.1.0.6 Premium
+# RFS Route Master v4.2.0 New Year Edition Premium
 
 ![RFS Route Master 项目介绍图](og-image.png)
 
@@ -8,19 +8,23 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 RFS 航线大师是面向 Real Flight Simulator 玩家的本地优先模拟航线规划工具，提供机场检索、多段航线、机型参考、模拟油量、地图、METAR、KML/JSON/TXT/PNG 导出和四语言帮助。它不是真实航空导航、签派、训练或安全决策工具，所有输出均为简化模拟估算。
 
-v4.1.0.6 是 v4.1.0.2 之后的低风险维护版本，只修复不会改变核心规划模型的问题：空备降场误识别、METAR QNH 单位、草稿/JSON 丢失巡航高度与航路点、默认乘客数、窄屏页头、帮助按钮本地化、PNG 版本标签和站点元数据。多段油量口径、机场库去重、METAR 跨域限制和单文件性能架构保持不变，详见下文“Known limitations”。
+v4.2.0 是基于稳定 v4.1.0.6 HTML 源码制作的元旦贺岁版，在保留原有航线、油量、地图、KML 和模拟功能的基础上，加入本地优先的全球新年航线测试功能。
+
+## v4.2.0 New Year Edition
+
+This is the New Year Edition based on the stable v4.1.0.6 HTML source. It adds a **全球新年航线 / Global New Year Route** card that randomly selects a cross-time-zone route from the bundled airport data, fills the planner, sets an `NY2027` callsign and shows the route scenario. The “查看内置数据” action reports the bundled airport count and explains the local-first behavior. This feature is for RFS simulation only and does not change real-world aviation data or decisions.
 
 ## Version and safety notice
 
-Use the latest maintenance release, **v4.1.0.6**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
+Use the latest release, **v4.2.0 New Year Edition**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.1.0.6 is a deliberately conservative maintenance release after v4.1.0.2. It keeps the stable Google tile-loading approach introduced in v4.0.6, the online-preferred airport database, the 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density, the four-language help page and the removal of the temporary New Year test feature.
+Version v4.2.0 is based on the v4.1.0.6 code line and keeps the stable Google tile-loading approach, online-preferred airport database, 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density and four-language help page. The New Year feature is local-first and intended for simulation testing.
 
-The public version label, Git tag and release assets use **v4.1.0.6**. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
+The public version label, Git tag and release assets use **v4.2.0**. The release is based on the v4.1.0.6 code line. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
 
-## What changed in v4.1.0.6
+## What changed in v4.2.0
 
-This release fixes known, low-risk issues and does not intentionally change the route/fuel model or the airport database composition.
+This release adds the New Year Edition feature while preserving the route/fuel model and airport database composition from v4.1.0.6.
 
 1. **Empty alternate airport guard.** `resolveAirportCode("")` now returns `null` instead of resolving an empty string to a duplicate airport record such as `CA-1291`. A blank alternate field no longer produces a false alternate distance or reserve fuel.
 2. **METAR QNH units.** The aviationweather.gov `altim` value is treated as hPa. Only values below 100 are treated as inHg and converted, preventing a roughly 34× QNH display error.
@@ -28,7 +32,7 @@ This release fixes known, low-risk issues and does not intentionally change the 
 4. **Default passenger count.** The initial value is now 120 instead of 180, avoiding an immediate seat warning when the default A220-100 (135 seats) is selected.
 5. **Narrow-screen header.** Below 440 px the version badge is hidden and the brand is allowed to shrink without collapsing to zero width, so the product name remains visible at 390 px.
 6. **Help button localisation.** The button now shows “帮助文档”, “Guida” or “Help” according to the selected language; the help pages no longer tell English readers to click a bilingual label that is not shown.
-7. **Version labels.** The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow now use v4.1.0.6 consistently.
+7. **New Year Edition and version labels.** The local Global New Year Route card generates a cross-time-zone simulation route, sets an `NY2027` callsign and shows bundled airport information. The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow use v4.2.0.
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
 10. **Android application icon.** Replaced the default Capacitor blue launcher artwork with the RFS Route Master branded icon in the regular, round and adaptive Android launcher resources.
@@ -96,7 +100,7 @@ TXT, JSON, KML and PNG files are convenience outputs for simulation and personal
 
 ## Current release
 
-- Version: **v4.1.0.6**
+- Version: **v4.2.0 New Year Edition**
 - GitHub Pages: <https://fxn5c-0020.github.io/RFS-Route-Master/>
 - Repository: <https://github.com/FXN5C-0020/RFS-Route-Master>
 - Supported environments: modern browsers, Android and Windows
@@ -175,14 +179,14 @@ The web entry point remains `index.html`; the generated `www/` directory is a bu
 
 ## Release notes
 
-### v4.1.0.6 maintenance release
+### v4.2.0 New Year Edition
 
-1. Published the low-risk maintenance release as **v4.1.0.6**.
+1. Published the New Year Edition as **v4.2.0**, based on the stable v4.1.0.6 code line.
 2. Guarded empty alternate input in `resolveAirportCode()`; blank no longer resolves to `CA-1291` or a duplicate airport record.
 3. Treated METAR `altim` as hPa and converted only values below 100 from inHg.
 4. Preserved per-leg `cruiseAlt` and validated `waypoints` through draft and JSON round-trips.
 5. Changed the default passenger count from 180 to 120 to avoid an immediate seat warning on the default A220-100.
-6. Hid the version badge below 440 px and allowed the brand to shrink without collapsing; localised the Help button; updated the PNG card and watermark to v4.1.0.6.
+6. Hid the version badge below 440 px and allowed the brand to shrink without collapsing; localised the Help button; updated the PNG card and watermark to v4.2.0.
 7. Added favicon, apple-touch icon, web manifest, Open Graph/Twitter image metadata, `robots.txt` and a refreshed sitemap.
 8. Published `SHA256SUMS.txt` with the release and expanded README/update notes/disclaimer.
 9. Kept the multi-leg fuel model, airport database composition, METAR endpoint and single-file architecture unchanged.
