@@ -1993,7 +1993,7 @@ function drawCanvasMap(w, h){
     ctx.fillRect(px - sz * 0.5, py - sz * 0.5, sz, sz);
   }
 
-  if(importedKmlPoints.length>1){ctx.beginPath();ctx.strokeStyle="#ffb84a";ctx.lineWidth=3;ctx.setLineDash([5,4]);importedKmlPoints.forEach((p,i)=>{let [px,py]=lonLatToCanvas(p.lon,p.lat,w,h);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();ctx.setLineDash([])}
+  if(importedKmlSegments.some(seg=>seg.length>1)){ctx.strokeStyle="#ffb84a";ctx.lineWidth=3;ctx.setLineDash([5,4]);importedKmlSegments.forEach(seg=>{if(seg.length<2)return;ctx.beginPath();seg.forEach((p,i)=>{let [px,py]=lonLatToCanvas(p.lon,p.lat,w,h);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke()});ctx.setLineDash([])}
   if(!legs.length) return;
   legs.forEach(l => {
     let gc = legPathPoints(l, 50);
@@ -2314,13 +2314,15 @@ function exportDispatchCard(){
   if(c.toBlob){c.toBlob(done,"image/png")}else{try{const dataUrl=c.toDataURL("image/png"),comma=dataUrl.indexOf(","),binary=atob(dataUrl.slice(comma+1)),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);done(new Blob([bytes],{type:"image/png"}))}catch(e){alert("签派卡导出失败："+e.message)}}
 }
 let importedKmlPoints=[];
+let importedKmlSegments=[];
 let importedKmlLayer=null;
 function clearImportedKmlPreview(){
   importedKmlPoints = [];
+  importedKmlSegments = [];
   if(importedKmlLayer && map) map.removeLayer(importedKmlLayer);
   importedKmlLayer = null;
 }
-function importKML(event){let f=event.target.files?.[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let doc=new DOMParser().parseFromString(rd.result,"application/xml");if(doc.querySelector("parsererror"))throw Error("KML 解析错误");let cs=[...doc.querySelectorAll("LineString coordinates")].flatMap(n=>n.textContent.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1])).map(v=>({lat:v[1],lon:v[0]})));if(cs.length<2)throw Error("找不到有效 LineString 坐标");let nm=0;for(let i=1;i<cs.length;i++)nm+=distance(cs[i-1],cs[i]);let ac=selectedAircraft(),fuel=Math.round((nm/Number(document.getElementById("cruiseSpeed").value))*ac.burn);importedKmlPoints=cs;if(importedKmlLayer&&map)map.removeLayer(importedKmlLayer);if(map){importedKmlLayer=L.polyline(cs.map(p=>[p.lat,p.lon]),{color:"#ffb84a",weight:5,dashArray:"4 7"}).addTo(map);map.fitBounds(importedKmlLayer.getBounds())}else resizeCanvas();document.getElementById("weatherOutput").textContent=`导入 KML 预览：${cs.length} 点 · ${Math.round(nm)} NM · 粗估巡航油量 ${fuel.toLocaleString()} kg（不含备份油/风/爬降）`;alert("KML 航迹已解析并预览；估算值仅供模拟。")}catch(e){alert("KML 导入失败："+e.message)}event.target.value=""};rd.readAsText(f)}
+function importKML(event){let f=event.target.files?.[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let doc=new DOMParser().parseFromString(rd.result,"application/xml");if(doc.querySelector("parsererror"))throw Error("KML 解析错误");let segments=[...doc.querySelectorAll("LineString coordinates")].map(n=>n.textContent.trim().split(/\s+/).map(v=>v.split(",").map(Number)).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1])).map(v=>({lat:v[1],lon:v[0]}))).filter(seg=>seg.length>1);let cs=segments.flat();if(cs.length<2)throw Error("找不到有效 LineString 坐标");let nm=segments.reduce((sum,seg)=>sum+seg.slice(1).reduce((d,p,i)=>d+distance(seg[i],p),0),0);let ac=selectedAircraft(),fuel=Math.round((nm/Number(document.getElementById("cruiseSpeed").value))*ac.burn);importedKmlPoints=cs;importedKmlSegments=segments;if(importedKmlLayer&&map)map.removeLayer(importedKmlLayer);if(map){importedKmlLayer=L.layerGroup(segments.map(seg=>L.polyline(seg.map(p=>[p.lat,p.lon]),{color:"#ffb84a",weight:5,dashArray:"4 7"}))).addTo(map);map.fitBounds(L.latLngBounds(segments.flat().map(p=>[p.lat,p.lon])))}else resizeCanvas();document.getElementById("weatherOutput").textContent=`导入 KML 预览：${cs.length} 点 · ${Math.round(nm)} NM · 粗估巡航油量 ${fuel.toLocaleString()} kg（不含备份油/风/爬降）`;alert("KML 航迹已解析并预览；估算值仅供模拟。")}catch(e){alert("KML 导入失败："+e.message)}event.target.value=""};rd.readAsText(f)}
 function calculate(silent = false){
   if(!legs.length){
     if(!silent) alert(fmt("noLegs"));
@@ -2525,6 +2527,30 @@ function limitKmlPoints(points, maxPoints){
   return out;
 }
 
+// Split LineString geometry at the international date line. KML longitudes must
+// stay in [-180, 180]; separate segments prevent viewers from drawing a 359°
+// connector when a great-circle route crosses from +180° to -180°.
+function splitKmlDatelineSegments(points){
+  if(points.length<2) return [points];
+  const segments=[], first=[points[0]];
+  let current=first;
+  for(let i=1;i<points.length;i++){
+    const prev=current[current.length-1], point=points[i];
+    const rawDelta=point.lon-prev.lon;
+    if(Math.abs(rawDelta)<=180){ current.push(point); continue; }
+    const unwrappedLon=rawDelta>180?point.lon-360:point.lon+360;
+    const delta=unwrappedLon-prev.lon;
+    const boundary=rawDelta>180?-180:180;
+    const t=(boundary-prev.lon)/delta;
+    const crossing={lon:boundary,lat:prev.lat+(point.lat-prev.lat)*t,alt:prev.alt+(point.alt-prev.alt)*t};
+    current.push(crossing);
+    segments.push(current);
+    current=[{lon:boundary===180?-180:180,lat:crossing.lat,alt:crossing.alt},point];
+  }
+  segments.push(current);
+  return segments.filter(seg=>seg.length>1);
+}
+
 function trimKmlTerminalPoints(points, trimStartNm, trimEndNm){
   if(points.length < 2 || trimStartNm <= 0 && trimEndNm <= 0) return points;
   let cumulative=[0];
@@ -2585,9 +2611,13 @@ function exportKML(){
     filtered.forEach(pt => routePoints.push({lon: pt[1], lat: pt[0], alt: legAltMeters}));
   });
 
-  const coordLines = limitKmlPoints(routePoints, maxKmlPoints).map(pt =>
-    `${pt.lon.toFixed(5)},${pt.lat.toFixed(5)},${pt.alt}`
-  );
+  const kmlSegments = splitKmlDatelineSegments(limitKmlPoints(routePoints, maxKmlPoints));
+  const lineStrings = kmlSegments.map(segment => `<LineString>
+<altitudeMode>absolute</altitudeMode>
+<coordinates>
+${segment.map(pt => `${pt.lon.toFixed(5)},${pt.lat.toFixed(5)},${pt.alt}`).join("\n")}
+</coordinates>
+</LineString>`).join("\n");
 
   let kml = `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
@@ -2596,12 +2626,9 @@ function exportKML(){
 <description>${escXML(fmt("disclaimerPlan"))}</description>
 <Placemark>
 <name>${escXML(firstDep)} to ${escXML(lastArr)}</name>
-<LineString>
-<altitudeMode>absolute</altitudeMode>
-<coordinates>
-${coordLines.join("\n")}
-</coordinates>
-</LineString>
+<MultiGeometry>
+${lineStrings}
+</MultiGeometry>
 </Placemark>
 </Document>
 </kml>`;
