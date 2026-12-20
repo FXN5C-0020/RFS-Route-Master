@@ -1,6 +1,6 @@
 # RFS Route Master v4.2.0.1 New Year Edition Repair Release Premium
 
-![RFS Route Master 项目介绍图](og-image.png)
+![RFS Route Master V4.2.0 New Year Edition 项目介绍图](README-new-year-v420.png)
 
 RFS Route Master is a local-first route planning assistant for **Real Flight Simulator (RFS)** players. It is delivered as a single-page web application and can also be packaged as a GitHub Pages site, standalone HTML file, Android debug APK, or Windows desktop application. All route, aircraft, fuel, weather and map results are for simulation and learning only.
 
