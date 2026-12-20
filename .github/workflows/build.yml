@@ -119,6 +119,7 @@ jobs:
             - Browser exports use the Chrome Save File Picker when available, with automatic-download fallback.
             - Android artifact is intentionally debug-signed; release signing remains disabled because repository signing Secrets are not configured.
             - Release now includes SHA256SUMS.txt. The 8% recommendation-only range margin and transparent fuel breakdown are included in this repair patch.
+            - Aircraft within the published/reference range but short of the conservative margin remain selectable as clearly labelled edge-of-range candidates; only routes beyond reference range are rejected.
 
             Unchanged by design: multi-leg fuel semantics, airport database composition, METAR CORS behavior and the single-file performance architecture. See the repository README and UPDATE_NOTES for known limitations.
 
