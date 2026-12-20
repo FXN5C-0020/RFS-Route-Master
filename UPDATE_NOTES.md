@@ -1,3 +1,16 @@
+# RFS Route Master v4.2.0.1 Update Notes
+
+## v4.2.0.1 New Year Edition Repair Release
+
+This is the repair revision of the v4.2.0 New Year Edition. The New Year route content, v4.1.0.6 blueprint and local-first scope remain unchanged.
+
+- Replaced the alert-only recent-route view with a mobile-friendly local manager for favourites and history, including restore, single-item delete, clear-all and empty states.
+- Added complete local backup/restore for the current project, favourites, history, language and airport filters; legacy project JSON remains compatible.
+- Added individual waypoint deletion and clarified KML import as preview-only; it does not convert tracks into editable legs.
+- Fixed upper-wind midpoint lookup across the international date line with a spherical midpoint.
+- Updated public version labels, README, help assets, workflow filenames and Release text to identify this as the New Year Edition repair release.
+- X-Plane 11 and MSFS remain KML-reference users only; no native `.fms` or `.pln` export is provided.
+
 # RFS Route Master v4.2.0 Update Notes
 
 ## v4.2.0 New Year Edition

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>RFS 航线大师 V4.2.0 New Year Edition Premium (Global Local Data Edition)</title>
-<meta name="description" content="RFS 航线大师 V4.2.0 元旦贺岁版 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
+<title>RFS 航线大师 V4.2.0.1 New Year Edition Premium (Global Local Data Edition)</title>
+<meta name="description" content="RFS 航线大师 V4.2.0.1 元旦贺岁版 Premium：为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、飞行参数估算、地图及 KML 导入导出。仅供游戏模拟使用。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="application-name" content="RFS 航线大师">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RFS 航线大师 V4.2.0 New Year Edition Premium">
+<meta property="og:title" content="RFS 航线大师 V4.2.0.1 New Year Edition Premium">
 <meta property="og:description" content="面向 Real Flight Simulator 玩家的一站式航线规划辅助工具。仅供模拟飞行娱乐使用，不得用于真实航空运行。">
 <meta property="og:url" content="https://fxn5c-0020.github.io/RFS-Route-Master/">
 <meta property="og:site_name" content="RFS 航线大师">
@@ -23,14 +23,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RFS 航线大师 / RFS Route Master">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RFS 航线大师 V4.2.0 New Year Edition Premium">
+<meta name="twitter:title" content="RFS 航线大师 V4.2.0.1 New Year Edition Premium">
 <meta name="twitter:description" content="面向 Real Flight Simulator 玩家的模拟航线规划工具，仅供游戏与学习参考。">
 <meta name="twitter:image" content="https://fxn5c-0020.github.io/RFS-Route-Master/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "RFS 航线大师 V4.2.0 New Year Edition Premium",
+  "name": "RFS 航线大师 V4.2.0.1 New Year Edition Premium",
   "url": "https://fxn5c-0020.github.io/RFS-Route-Master/",
   "description": "为 Real Flight Simulator 玩家提供机场检索、多段航线规划、机型参考、模拟飞行参数估算、地图及航迹文件互通。仅用于游戏模拟。",
   "applicationCategory": "TravelApplication",
@@ -125,6 +125,19 @@ button:active{transform:scale(.98)}
 .inline-controls{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}
 .inline-controls input{flex:1;min-width:78px;padding:7px;min-height:36px;font-size:13px}
 .tool-card{background:#0b1520;border:1px solid var(--line);padding:10px;border-radius:9px;margin-top:8px}
+  #localManager{position:fixed;inset:0;z-index:8000;display:none;align-items:center;justify-content:center;padding:16px;background:#03070ddf;backdrop-filter:blur(5px)}
+  #localManager.visible{display:flex}
+  .local-manager-card{width:min(720px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--panel);border:1px solid #496078;border-radius:16px;padding:16px;box-shadow:0 16px 60px #000b}
+  .local-manager-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .local-manager-head h2{margin:0;color:var(--amber)}
+  .local-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+  .local-tabs button{flex:1;min-height:38px;padding:7px 9px;background:#26394d;color:#cfe0ed}
+  .local-tabs button.active{background:#176da7;color:#fff}
+  .local-list{display:grid;gap:7px}
+  .local-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#0b1520;border:1px solid var(--line);border-radius:9px}
+  .local-item-main{min-width:0;flex:1}.local-item-title{font-weight:700;color:#e9f1f8;overflow-wrap:anywhere}.local-item-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .local-item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.local-item-actions button{min-height:34px;padding:6px 9px;font-size:12px}
+  .local-empty{padding:18px 10px;text-align:center;color:var(--muted);border:1px dashed #3b5369;border-radius:9px}
 
 .map-filter-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
 .map-filter-buttons button{padding:7px 5px;min-height:36px;font-size:11px;background:#26394d;border:1px solid #40566a}
@@ -177,6 +190,14 @@ body.help-view #helpPage{display:block}
 </style>
 </head>
 <body class="view-split">
+<div id="localManager" role="dialog" aria-modal="true" aria-labelledby="localManagerTitle" onclick="if(event.target===this)closeLocalManager()">
+ <section class="local-manager-card">
+  <div class="local-manager-head"><h2 id="localManagerTitle">本地航线管理</h2><button class="secondary" type="button" onclick="closeLocalManager()">关闭</button></div>
+  <div class="local-tabs"><button id="localTabFavorites" type="button" onclick="renderLocalManager('favorites')">收藏夹</button><button id="localTabHistory" type="button" onclick="renderLocalManager('history')">最近历史</button><button id="localTabBackup" type="button" onclick="renderLocalManager('backup')">备份说明</button></div>
+  <div id="localManagerBody"></div>
+ </section>
+</div>
+
 <div id="disclaimerGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <section class="gate-card">
   <h1 id="gateTitle">使用前强制确认 / Disclaimer Acceptance</h1>
@@ -195,7 +216,7 @@ body.help-view #helpPage{display:block}
 </div>
 
 <header>
-  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.2.0</span></div>
+  <div class="brand">RFS <b data-brand>航线大师</b> <span class="badge">V4.2.0.1</span></div>
   <span id="languagesLabel">Languages</span>
   <select id="languageSelect" aria-label="Languages" onchange="setLanguage(this.value)">
     <option value="zh-CN">简体中文</option>
@@ -233,7 +254,7 @@ body.help-view #helpPage{display:block}
   </div>
   <div class="actions"><button class="secondary" onclick="appendReturnLeg()">⇄ 追加返程</button><button class="secondary" onclick="toggleWaypointMode()">📍 地图点选航路点</button></div>
   <div id="routeList" class="small" style="margin-top:9px">尚未添加航段</div>
-  <div class="tool-card"><b>航线收藏夹 / 历史</b><div class="actions"><button class="secondary" onclick="saveFavorite()">⭐ 收藏当前航线</button><button class="secondary" onclick="showHistory()">🕘 最近航线</button></div><div id="favoriteList" class="small"></div></div>
+  <div class="tool-card"><b>航线收藏夹 / 历史</b><div class="actions"><button class="secondary" onclick="saveFavorite()">⭐ 收藏当前航线</button><button class="secondary" onclick="openLocalManager('favorites')">📚 管理收藏</button><button class="secondary" onclick="openLocalManager('history')">🕘 管理历史</button></div><div id="favoriteList" class="small"></div></div>
   <div class="actions">
     <button class="secondary" onclick="undoLeg()">撤销末段</button>
     <button class="red" onclick="clearRoute()">清空航线</button>
@@ -242,7 +263,7 @@ body.help-view #helpPage{display:block}
 
 
  <section class="card newyear-card" id="newYearCard">
-  <h2>🌏 全球新年航线 <span class="newyear-badge">V4.2.0 NEW YEAR EDITION</span></h2>
+  <h2>🌏 全球新年航线 <span class="newyear-badge">V4.2.0.1 NEW YEAR EDITION</span></h2>
   <div class="small">本地优先测试：内置全球机场数据，不依赖机场 CDN。生成跨时区、跨日期的新年模拟航线。</div>
   <div class="actions">
    <button class="green" onclick="generateNewYearRoute()">🎆 随机生成新年航线</button>
@@ -299,12 +320,12 @@ body.help-view #helpPage{display:block}
     <button class="secondary" onclick="downloadTXT()">导出 TXT</button>
   </div>
   <div class="actions">
-    <button class="secondary" onclick="exportJSON()">导出工程 JSON</button>
+    <button class="secondary" onclick="exportJSON()">导出工程 JSON</button><button class="secondary" onclick="exportLocalBackup()">导出完整本地备份</button>
     <button class="secondary" onclick="document.getElementById('jsonFileInput').click()">导入 JSON</button>
-    <button class="secondary" onclick="document.getElementById('kmlFileInput').click()">导入 KML 航迹</button>
+    <button class="secondary" onclick="document.getElementById('kmlFileInput').click()">导入 KML 预览</button>
     <button class="secondary" onclick="exportDispatchCard()">🪪 PNG 签派卡</button>
     <input id="kmlFileInput" type="file" accept=".kml,application/vnd.google-earth.kml+xml,application/xml,text/xml" style="display:none" onchange="importKML(event)">
-    <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+    <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)"><input id="backupFileInput" type="file" accept=".json,application/json" style="display:none" onchange="importLocalBackup(event)">
   </div>
   <div id="output" style="margin-top:10px">添加航段后点击“计算完整计划”。导出 KML 已自动按标准米写入高度，仅在首尾机场裁去 25 NM 近场点（中间经停完整保留），离场/进场由 RFS 自动识别接管。</div>
  </section>
@@ -530,8 +551,8 @@ function applyLanguage(){
 
   document.documentElement.lang = currentLanguage;
   document.title = currentLanguage === "zh-CN"
-    ? "RFS 航线大师 V4.2.0 New Year Edition Premium (Global Local Data Edition)"
-    : `RFS ${staticText("航线大师")} V4.2.0 Premium`;
+    ? "RFS 航线大师 V4.2.0.1 New Year Edition Premium (Global Local Data Edition)"
+    : `RFS ${staticText("航线大师")} V4.2.0.1 Premium`;
   document.getElementById("languageSelect").value = currentLanguage;
   updateAirportFilterButtons();
 
@@ -597,7 +618,7 @@ const HELP_DOCS = {
   <h3>6. METAR、高空风和数据状态</h3>
   <p>选定机场后可请求 METAR，也可请求航线附近的高空风。天气和风数据依赖网络、机场覆盖、接口限流和第三方服务状态，可能为空、延迟、过期或与游戏天气不同，只能用于模拟参考。</p>
   <h3>7. 导入和导出</h3>
-  <ol><li>TXT：导出易读的模拟路线摘要或放行卡。</li><li>JSON：保存完整项目，之后可重新导入编辑。</li><li>KML：导出地图路线。文件名使用首个出发 ICAO 和最后到达 ICAO，例如 EDDF-RCTP.kml；航点密度根据航线长度自适应，首尾点保留。</li><li>PNG：导出模拟放行卡图片。</li><li>Android 使用系统分享/保存面板，Windows 使用系统保存对话框，浏览器使用下载或保存提示。</li><li>KML、JSON、TXT 和 PNG 只是模拟文件，不是现实航空文件、航路许可或导航数据库。</li></ol>
+  <ol><li>TXT：导出易读的模拟路线摘要或放行卡。</li><li>JSON：保存完整项目，之后可重新导入编辑。</li><li>KML：导出地图路线；导入 KML 目前用于地图预览和距离估算，不会自动恢复为可编辑航段。</li><li>完整本地备份：保存当前工程、收藏夹、历史和本地设置，适合换设备前手动迁移。</li><li>KML：导出地图路线。文件名使用首个出发 ICAO 和最后到达 ICAO，例如 EDDF-RCTP.kml；航点密度根据航线长度自适应，首尾点保留。</li><li>PNG：导出模拟放行卡图片。</li><li>Android 使用系统分享/保存面板，Windows 使用系统保存对话框，浏览器使用下载或保存提示。</li><li>KML、JSON、TXT 和 PNG 只是模拟文件，不是现实航空文件、航路许可或导航数据库。</li></ol>
   <h3>8. 常见问题</h3>
   <ul><li><b>搜不到机场：</b>先用 ICAO/IATA，点击建议结果并等待初始化。</li><li><b>中文搜不到：</b>尝试中文、英文、意大利语城市名或机场代码。</li><li><b>地图黑屏：</b>切换 Esri、OpenStreetMap 或 Offline Canvas；在线瓦片可能限流或暂时不可用。</li><li><b>天气为空：</b>检查网络、机场代码和第三方服务状态。</li><li><b>收藏消失：</b>本地数据可能因清除浏览器数据、卸载 App 或更换设备而丢失。</li></ul>
   <div class="help-note"><b>版权与数据：</b>Google、Esri、OpenStreetMap、OurAirports、GeoNames 和天气服务受各自许可、版权和服务条款约束。程序不以建立开发者云端用户资料库为目的，但在线查询可能发送给对应第三方；请勿输入密码、身份证件号码或支付信息。所有结果仅供 RFS 模拟，严禁用于真实飞行、导航、签派、训练或现实航空安全决策。</div>`},
@@ -1531,7 +1552,7 @@ async function syncAirportsNow(isInitial = false){
 
 function showLocalDataInfo(){
   const count = EMBEDDED_AIRPORTS.length;
-  alert(`V4.2.0 本地机场库测试\n\n当前内置：${count.toLocaleString()} 个全球机场\n数据来源：随 HTML 一起打包的内置数据\n机场 CDN：本测试功能默认使用内置机场\n\n在线地图和 METAR/高空风仍可能需要网络。`);
+  alert(`V4.2.0.1 本地机场库测试\n\n当前内置：${count.toLocaleString()} 个全球机场\n数据来源：随 HTML 一起打包的内置数据\n机场 CDN：本测试功能默认使用内置机场\n\n在线地图和 METAR/高空风仍可能需要网络。`);
 }
 
 function generateNewYearRoute(){
@@ -1822,12 +1843,21 @@ function renderLegs(){
     let controls=document.createElement("div");controls.className="inline-controls";
     controls.innerHTML=`<label style="margin:0">FL高度 ft</label><input type="number" min="1000" max="65000" value="${Number(l.cruiseAlt||document.getElementById("cruiseAlt").value)}" onchange="legs[${i}].cruiseAlt=Number(this.value);saveDraft();if(outputState==='plan')calculate(true)"><input type="number" step="0.0001" placeholder="纬度" id="wlat${i}"><input type="number" step="0.0001" placeholder="经度" id="wlon${i}"><button class="secondary" onclick="addWaypointToLeg(${i},document.getElementById('wlat${i}').value,document.getElementById('wlon${i}').value)">＋航路点</button>`;
     box.appendChild(controls);
-    if(l.waypoints?.length){let w=document.createElement("div");w.className="muted";w.textContent="航路点："+l.waypoints.map(p=>`${p.lat.toFixed(3)},${p.lon.toFixed(3)}`).join(" → ");box.appendChild(w)}
+    if(l.waypoints?.length){
+      let w=document.createElement("div");w.className="waypoint-list";
+      w.innerHTML='<span class="muted">航路点：</span>'+l.waypoints.map((p,wi)=>`<span class="badge">${escXML(p.ident||`WPT${wi+1}`)} ${p.lat.toFixed(3)},${p.lon.toFixed(3)} <button type="button" class="red" style="min-height:24px;padding:2px 6px;font-size:11px" onclick="removeWaypoint(${i},${wi})">×</button></span>`).join(" → ");
+      box.appendChild(w)
+    }
   });
 }
 
 function removeLeg(i){
   legs.splice(i, 1);
+  onRouteChanged();
+}
+function removeWaypoint(legIndex, waypointIndex){
+  if(!legs[legIndex]?.waypoints?.[waypointIndex]) return;
+  legs[legIndex].waypoints.splice(waypointIndex, 1);
   onRouteChanged();
 }
 
@@ -1894,6 +1924,13 @@ function pointAlongGreatCircle(lat1, lon1, lat2, lon2, t){
   return [lat, Math.atan2(y, x) / r];
 }
 
+function greatCircleMidpoint(a,b){
+  const p1=a.lat*Math.PI/180, p2=b.lat*Math.PI/180, dl=(b.lon-a.lon)*Math.PI/180;
+  const bx=Math.cos(p2)*Math.cos(dl), by=Math.cos(p2)*Math.sin(dl);
+  const lat=Math.atan2(Math.sin(p1)+Math.sin(p2), Math.sqrt((Math.cos(p1)+bx)**2+by**2))*180/Math.PI;
+  const lon=(a.lon + Math.atan2(by, Math.cos(p1)+bx)*180/Math.PI + 540)%360-180;
+  return {lat,lon};
+}
 function interpolateGreatCircle(lat1, lon1, lat2, lon2, numPoints = 100){
   let points = [];
   for(let i = 0; i <= numPoints; i++){
@@ -2220,12 +2257,89 @@ function addWaypointToLeg(i,lat,lon){if(!legs[i])return;let a={lat:Number(lat),l
 let waypointMode=false;
 function resolveAirportCode(code){let q=normalizeText(code).toUpperCase();if(!q)return null;return airports.find(a=>a.ident===q||a.iata===q)||null}
 async function fetchSelectedMetar(which){let a=which==="dep"?legs[0]?.dep:legs[legs.length-1]?.arr;if(!a){alert("请先设置航段");return}let box=document.getElementById(which==="dep"?"metarDepOutput":"metarArrOutput")||document.getElementById("weatherOutput");box.textContent=`正在查询 ${a.ident} METAR…`;try{let r=await fetch(`https://aviationweather.gov/api/data/metar?ids=${encodeURIComponent(a.ident)}&format=json`);if(!r.ok)throw Error("METAR 接口暂不可用");let d=await r.json();if(!d.length)throw Error("未返回 METAR");let m=d[0];box.textContent=`${a.ident} | ${m.rawOb||"METAR 数据"} | QNH ${Number.isFinite(Number(m.altim))?Math.round(Number(m.altim)<100?Number(m.altim)*33.8639:Number(m.altim)):"—"} hPa | 风 ${m.wdir??"VRB"}/${m.wspd??"—"} kt | 温度 ${m.temp??"—"}°C | 能见度 ${m.visib??"—"} mi | 更新时间 ${m.reportTime??""}`;}catch(e){box.textContent=`METAR 查询失败：${e.message}。该机场/网络可能不可用。`}}
-async function fetchRouteWind(){if(!legs.length){alert(fmt("noLegs"));return}let first=legs[0].dep,last=legs[legs.length-1].arr,mid={lat:(first.lat+last.lat)/2,lon:(first.lon+last.lon)/2};let fl=Math.round(Number(document.getElementById("cruiseAlt").value)/1000);let level=fl>=39?250:fl>=33?300:fl>=25?400:500;let box=document.getElementById("weatherOutput");box.textContent=`正在查询 ${level} hPa 高空风…`;try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${mid.lat}&longitude=${mid.lon}&hourly=wind_speed_${level}hPa,wind_direction_${level}hPa&forecast_days=1`;let r=await fetch(u);if(!r.ok)throw Error("风场接口不可用");let j=await r.json(),sp=j.hourly?.[`wind_speed_${level}hPa`]?.[0],dir=j.hourly?.[`wind_direction_${level}hPa`]?.[0];if(!Number.isFinite(sp)||!Number.isFinite(dir))throw Error("接口未提供该高度层风场");let hdg=initialBearing(first,last),rel=(dir-hdg)*Math.PI/180,component=-sp*Math.cos(rel)*0.539957;document.getElementById("wind").value=Math.round(component);saveDraft();box.textContent=`估算航段风分量：${Math.round(component)} kt（顺风为正）| ${level} hPa 风 ${Math.round(dir)}°/${Math.round(sp)} km/h。近似值仅用于模拟。`;}catch(e){box.textContent=`高空风查询失败：${e.message}`}}
-function saveFavorite(){if(!legs.length){alert(fmt("noLegs"));return}let a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]");a.unshift({name:legs.map(l=>l.dep.ident+"-"+l.arr.ident).join(" / "),legs:JSON.parse(JSON.stringify(legs)),time:Date.now()});localStorage.setItem("rfs_favorites_v1",JSON.stringify(a.slice(0,30)));renderFavorites();alert(fmt("favoriteSaved"))}
-function renderFavorites(){let box=document.getElementById("favoriteList");if(!box)return;let a=[];try{a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]")}catch(e){};box.innerHTML=a.map((x,i)=>`<button class="secondary" style="margin:3px" onclick="loadFavorite(${i})">${escXML(x.name)}</button>`).join("")||staticText("暂无收藏")}
-function loadFavorite(i){let a=JSON.parse(localStorage.getItem("rfs_favorites_v1")||"[]");if(a[i]){legs=a[i].legs.map(l=>({dep:enrichAirport(l.dep),arr:enrichAirport(l.arr),cruiseAlt:l.cruiseAlt,waypoints:l.waypoints||[]}));onRouteChanged()}}
-function showHistory(){let h=[];try{h=JSON.parse(localStorage.getItem("rfs_history_v1")||"[]")}catch(e){};alert(h.length?fmt("historyTitle")+h.slice(0,10).join("\n"):fmt("historyNone"))}
-function rememberRoute(){if(!legs.length)return;let h=[];try{h=JSON.parse(localStorage.getItem("rfs_history_v1")||"[]")}catch(e){};h.unshift(legs.map(l=>l.dep.ident+"-"+l.arr.ident).join(" / "));localStorage.setItem("rfs_history_v1",JSON.stringify([...new Set(h)].slice(0,20)))}
+async function fetchRouteWind(){if(!legs.length){alert(fmt("noLegs"));return}let first=legs[0].dep,last=legs[legs.length-1].arr,mid=greatCircleMidpoint(first,last);let fl=Math.round(Number(document.getElementById("cruiseAlt").value)/1000);let level=fl>=39?250:fl>=33?300:fl>=25?400:500;let box=document.getElementById("weatherOutput");box.textContent=`正在查询 ${level} hPa 高空风…`;try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${mid.lat}&longitude=${mid.lon}&hourly=wind_speed_${level}hPa,wind_direction_${level}hPa&forecast_days=1`;let r=await fetch(u);if(!r.ok)throw Error("风场接口不可用");let j=await r.json(),sp=j.hourly?.[`wind_speed_${level}hPa`]?.[0],dir=j.hourly?.[`wind_direction_${level}hPa`]?.[0];if(!Number.isFinite(sp)||!Number.isFinite(dir))throw Error("接口未提供该高度层风场");let hdg=initialBearing(first,last),rel=(dir-hdg)*Math.PI/180,component=-sp*Math.cos(rel)*0.539957;document.getElementById("wind").value=Math.round(component);saveDraft();box.textContent=`估算航段风分量：${Math.round(component)} kt（顺风为正）| ${level} hPa 风 ${Math.round(dir)}°/${Math.round(sp)} km/h。近似值仅用于模拟。`;}catch(e){box.textContent=`高空风查询失败：${e.message}`}}
+function localArray(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+function localDate(ts){try{return new Date(ts||Date.now()).toLocaleString()}catch(e){return ""}}
+function routeName(route){return Array.isArray(route)&&route.length?route.map(l=>`${l.dep?.ident||"DEP"}-${l.arr?.ident||"ARR"}`).join(" / "):"未命名航线"}
+function saveFavorite(){
+  if(!legs.length){alert(fmt("noLegs"));return}
+  let a=localArray("rfs_favorites_v1");
+  a.unshift({name:routeName(legs),legs:JSON.parse(JSON.stringify(legs)),project:getProjectSnapshot(),time:Date.now()});
+  localStorage.setItem("rfs_favorites_v1",JSON.stringify(a.slice(0,30)));renderFavorites();alert(fmt("favoriteSaved"));
+}
+function renderFavorites(){
+  let box=document.getElementById("favoriteList");if(!box)return;
+  let a=localArray("rfs_favorites_v1");
+  box.innerHTML=a.slice(0,5).map((x,i)=>`<button class="secondary" style="margin:3px" onclick="loadFavorite(${i})">⭐ ${escXML(x.name||routeName(x.legs))}</button>`).join("")||staticText("暂无收藏");
+  if(a.length>5) box.innerHTML+=`<button class="secondary" style="margin:3px" onclick="openLocalManager('favorites')">查看全部 ${a.length} 条</button>`;
+}
+function loadFavorite(i){
+  let a=localArray("rfs_favorites_v1"),x=a[i];
+  if(!x)return;
+  applyProjectSnapshot(x.project||{legs:x.legs});
+  saveDraft();closeLocalManager();
+  if(outputState==="plan")calculate(true);
+}
+function showHistory(){openLocalManager("history")}
+function rememberRoute(){
+  if(!legs.length)return;
+  let h=localArray("rfs_history_v1");
+  const name=routeName(legs), project=getProjectSnapshot();
+  h.unshift({name,project,legs:JSON.parse(JSON.stringify(legs)),time:Date.now()});
+  localStorage.setItem("rfs_history_v1",JSON.stringify(h.slice(0,20)));
+}
+function loadHistory(i){
+  let h=localArray("rfs_history_v1"),x=h[i];if(!x)return;
+  if(typeof x === "string"){alert("这条旧历史只保存了路线名称，无法恢复参数；请使用收藏或工程 JSON。");return}
+  applyProjectSnapshot(x.project||{legs:x.legs});saveDraft();closeLocalManager();
+  if(outputState==="plan")calculate(true);
+}
+function deleteFavorite(i){let a=localArray("rfs_favorites_v1");a.splice(i,1);localStorage.setItem("rfs_favorites_v1",JSON.stringify(a));renderFavorites();renderLocalManager("favorites")}
+function deleteHistory(i){let a=localArray("rfs_history_v1");a.splice(i,1);localStorage.setItem("rfs_history_v1",JSON.stringify(a));renderLocalManager("history")}
+function clearLocalList(kind){const key=kind==="favorites"?"rfs_favorites_v1":"rfs_history_v1";localStorage.removeItem(key);renderFavorites();renderLocalManager(kind)}
+function openLocalManager(tab="favorites"){document.getElementById("localManager").classList.add("visible");renderLocalManager(tab)}
+function closeLocalManager(){document.getElementById("localManager")?.classList.remove("visible")}
+function renderLocalManager(tab="favorites"){
+  const body=document.getElementById("localManagerBody");if(!body)return;
+  ["favorites","history","backup"].forEach(k=>document.getElementById("localTab"+k[0].toUpperCase()+k.slice(1))?.classList.toggle("active",k===tab));
+  if(tab==="backup"){
+    body.innerHTML=`<div class="local-item"><div class="local-item-main"><div class="local-item-title">完整本地备份</div><div class="local-item-meta">包含当前工程、收藏夹、最近历史、语言和地图筛选设置。文件只保存在你的设备上，不会上传服务器。</div></div><div class="local-item-actions"><button class="green" onclick="exportLocalBackup()">导出备份</button><button class="secondary" onclick="document.getElementById('backupFileInput').click()">导入备份</button></div></div><p class="small" style="margin-top:12px">工程 JSON 只保存当前航线；完整本地备份才适合换设备或清理浏览器数据前保存。</p>`;
+    return;
+  }
+  const key=tab==="favorites"?"rfs_favorites_v1":"rfs_history_v1", items=localArray(key);
+  const title=tab==="favorites"?"收藏夹":"最近历史";
+  let rows=items.map((x,i)=>{
+    const name=typeof x==="string"?x:(x.name||routeName(x.project?.legs||x.legs));
+    const meta=typeof x==="string"?"旧格式记录，只能查看名称":`${localDate(x.time)} · ${((x.project?.legs||x.legs||[]).length)} 段`;
+    const restore=tab==="favorites"?`<button class="green" onclick="loadFavorite(${i})">恢复</button>`:`<button class="green" onclick="loadHistory(${i})">恢复</button>`;
+    const del=tab==="favorites"?`deleteFavorite(${i})`:`deleteHistory(${i})`;
+    return `<div class="local-item"><div class="local-item-main"><div class="local-item-title">${escXML(name)}</div><div class="local-item-meta">${escXML(meta)}</div></div><div class="local-item-actions">${restore}<button class="red" onclick="${del}">删除</button></div></div>`;
+  }).join("");
+  body.innerHTML=`<div class="actions" style="margin-top:0;margin-bottom:9px"><span class="small" style="flex:1">${title}共 ${items.length} 条，数据保存在当前设备。</span>${items.length?`<button class="red" onclick="clearLocalList('${tab}')">清空全部</button>`:""}</div><div class="local-list">${rows||`<div class="local-empty">暂无${title}。完成一条航线后，这里会显示可恢复的本地记录。</div>`}</div>`;
+}
+function getLocalBackup(){
+  let filters={};try{filters=JSON.parse(localStorage.getItem(AIRPORT_FILTER_KEY)||"{}")}catch(e){}
+  return {backupType:"rfs-route-master-local-backup",version:"4.2.0.1",exportedAt:new Date().toISOString(),project:getProjectSnapshot(),favorites:localArray("rfs_favorites_v1"),history:localArray("rfs_history_v1"),language:currentLanguage,airportFilters:filters};
+}
+function exportLocalBackup(){
+  const backup=getLocalBackup();
+  triggerDownload(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),`RFS-Route-Master-Local-Backup-${new Date().toISOString().slice(0,10)}.json`);
+}
+function importLocalBackup(event){
+  const file=event.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{try{
+    const data=JSON.parse(e.target.result);
+    if(data.backupType!=="rfs-route-master-local-backup"||!data.project)throw new Error("不是有效的 RFS 航线大师完整本地备份");
+    applyProjectSnapshot(data.project);
+    if(Array.isArray(data.favorites))localStorage.setItem("rfs_favorites_v1",JSON.stringify(data.favorites.slice(0,30)));
+    if(Array.isArray(data.history))localStorage.setItem("rfs_history_v1",JSON.stringify(data.history.slice(0,20)));
+    if(data.language) setLanguage(data.language);
+    if(data.airportFilters&&typeof data.airportFilters==="object"){localStorage.setItem(AIRPORT_FILTER_KEY,JSON.stringify(data.airportFilters));airportFilters={...airportFilters,...data.airportFilters};updateAirportFilterButtons();renderMapAirports()}
+    saveDraft();renderFavorites();closeLocalManager();if(legs.length)calculate(true);alert("完整本地备份已恢复");
+  }catch(err){alert("完整本地备份导入失败："+err.message)}event.target.value=""};
+  reader.onerror=()=>{alert(fmt("readFail"));event.target.value=""};reader.readAsText(file);
+}
 function exportDispatchCard(){
   if(!calculate(false)) return;
   const cardFileName=`${safeFileToken(legs[0].dep.ident,"DEP")}-${safeFileToken(legs[legs.length-1].arr.ident,"ARR")}.png`;
@@ -2252,7 +2366,7 @@ function exportDispatchCard(){
   // Header
   x.fillStyle=C.blue;x.fillRect(0,0,W,8);
   text("RFS  /  FLIGHT RELEASE",56,48,19,C.blue,750);
-  text("V4.2.0 PREMIUM",W-56,48,17,C.muted,700,"right");
+  text("V4.2.0.1 PREMIUM",W-56,48,17,C.muted,700,"right");
   const callsign=(normalizeText(document.getElementById("callsign").value)||"CES126").toUpperCase();
   const routeName=legs.map(l=>`${l.dep.ident} → ${l.arr.ident}`).join("   /   ");
   text(callsign,56,108,39,C.text,800);
@@ -2676,7 +2790,7 @@ function getProjectSnapshot(){
     if(el) params[k] = el.value;
   });
   return {
-    version: "4.2.0",
+    version: "4.2.0.1",
     alternate: document.getElementById("alternateInput").value,
     callsign: document.getElementById("callsign").value,
     aircraftModel: document.getElementById("aircraft").value,

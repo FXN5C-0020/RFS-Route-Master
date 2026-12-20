@@ -1,4 +1,4 @@
-RFS Route Master v4.2.0 New Year Edition Premium
+RFS Route Master v4.2.0.1 New Year Edition Premium
 使用教程四语-Italiano
 
 1. Scopo e avvertenze iniziali
@@ -90,3 +90,6 @@ Il progetto non mira a creare un database cloud degli utenti e non richiede inte
 12. Avvertenza finale
 
 RFS Route Master è uno strumento non ufficiale per la simulazione. Aeroporti, mappe, meteo, rotte, aeromobili, carburante e file esportati possono essere incompleti, errati, obsoleti o indisponibili. Non usare mai questo strumento per voli reali, navigazione, dispatch, addestramento o decisioni di sicurezza aeronautica.
+
+
+v4.2.0.1 repair note: KML import is preview-only and does not create editable route legs. X-Plane 11 and MSFS may use KML as route reference only; native .fms/.pln export is not provided.

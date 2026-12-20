@@ -1,9 +1,12 @@
 Help Documentation (UK)
 
-RFS Route Master v4.2.0 New Year Edition Premium
+RFS Route Master v4.2.0.1 New Year Edition Premium
 
 A online-preferred with local fallback route-planning tool for Real Flight Simulator players, intended for simulation and learning only. Enter ICAO, IATA or airport names and add route legs. The application supports multi-leg routes, swapping, return legs, favourites, history, map waypoints, aircraft selection, recommendations, fuel estimates, METAR, upper-air wind and TXT, JSON, KML and PNG file operations.
 
 This edition bundles 49,355 global airport records in the HTML and uses local data at start-up and during search. Online mapping layers and weather services may require a network connection. The Help button opens the independent help page; the Languages selector supports Simplified Chinese, Italian, English (US) and English (UK).
 
 Important: all results are simulation estimates and must not be used for real flights, navigation, dispatch, training or aviation safety decisions.
+
+
+v4.2.0.1 repair note: KML import is preview-only and does not create editable route legs. X-Plane 11 and MSFS may use KML as route reference only; native .fms/.pln export is not provided.

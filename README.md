@@ -1,4 +1,4 @@
-# RFS Route Master v4.2.0 New Year Edition Premium
+# RFS Route Master v4.2.0.1 New Year Edition Repair Release Premium
 
 ![RFS Route Master 项目介绍图](og-image.png)
 
@@ -8,19 +8,31 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 RFS 航线大师是面向 Real Flight Simulator 玩家的本地优先模拟航线规划工具，提供机场检索、多段航线、机型参考、模拟油量、地图、METAR、KML/JSON/TXT/PNG 导出和四语言帮助。它不是真实航空导航、签派、训练或安全决策工具，所有输出均为简化模拟估算。
 
-v4.2.0 是基于稳定 v4.1.0.6 HTML 源码制作的元旦贺岁版，在保留原有航线、油量、地图、KML 和模拟功能的基础上，加入本地优先的全球新年航线测试功能。
+v4.2.0.1 是 v4.2.0 元旦贺岁版的修复版，仍以稳定 v4.1.0.6 HTML 源码为蓝图；内容和元旦功能保持不变，本次只修复本地管理、基础交互、边界计算、文案和发布完整性问题。
 
-## v4.2.0 New Year Edition
+## v4.2.0.1 New Year Edition Repair Release
 
 This is the New Year Edition based on the stable v4.1.0.6 HTML source. It adds a **全球新年航线 / Global New Year Route** card that randomly selects a cross-time-zone route from the bundled airport data, fills the planner, sets an `NY2027` callsign and shows the route scenario. The “查看内置数据” action reports the bundled airport count and explains the local-first behavior. This feature is for RFS simulation only and does not change real-world aviation data or decisions.
 
+## v4.2.0.1 修复内容（元旦版修复版）
+
+本版本不新增云端、账号、服务器或大型功能，保持 v4.2.0 元旦贺岁版的路线内容和 local-first 定位不变，重点修复以下基础体验：
+
+- 历史记录和收藏改为移动端友好的本地管理弹窗，支持恢复、单条删除、清空和明确的空状态；兼容旧收藏与旧历史数据。
+- 增加完整本地备份/恢复，包含当前工程、收藏、历史、语言和机场筛选设置；工程 JSON 仍保持旧格式兼容。
+- 航路点支持单点删除；KML 导入明确为“预览”，不会误导为自动转换成可编辑航段。
+- 跨国际日期变更线查询高空风时使用球面中点，避免经度平均造成错误中点。
+- README、帮助文件、版本显示、GitHub Actions 资产名和 Release 描述统一标注本版本为元旦版修复版。
+
+X-Plane 11 和 Microsoft Flight Simulator 用户可将 KML 作为路线参考，但本项目不提供原生 `.fms` 或 `.pln` 导出，也不宣称可直接导入两者。
+
 ## Version and safety notice
 
-Use the latest release, **v4.2.0 New Year Edition**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
+Use the latest release, **v4.2.0.1 New Year Edition Repair Release**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.2.0 is based on the v4.1.0.6 code line and keeps the stable Google tile-loading approach, online-preferred airport database, 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density and four-language help page. The New Year feature is local-first and intended for simulation testing.
+Version v4.2.0.1 is based on the v4.1.0.6 code line and keeps the stable Google tile-loading approach, online-preferred airport database, 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density and four-language help page. The New Year feature is local-first and intended for simulation testing.
 
-The public version label, Git tag and release assets use **v4.2.0**. The release is based on the v4.1.0.6 code line. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
+The public version label, Git tag and release assets use **v4.2.0.1**. This is a repair revision of the New Year Edition; the New Year route content is unchanged. The release is based on the v4.1.0.6 code line. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
 
 ## What changed in v4.2.0
 
@@ -32,7 +44,7 @@ This release adds the New Year Edition feature while preserving the route/fuel m
 4. **Default passenger count.** The initial value is now 120 instead of 180, avoiding an immediate seat warning when the default A220-100 (135 seats) is selected.
 5. **Narrow-screen header.** Below 440 px the version badge is hidden and the brand is allowed to shrink without collapsing to zero width, so the product name remains visible at 390 px.
 6. **Help button localisation.** The button now shows “帮助文档”, “Guida” or “Help” according to the selected language; the help pages no longer tell English readers to click a bilingual label that is not shown.
-7. **New Year Edition and version labels.** The local Global New Year Route card generates a cross-time-zone simulation route, sets an `NY2027` callsign and shows bundled airport information. The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow use v4.2.0.
+7. **New Year Edition and version labels.** The local Global New Year Route card generates a cross-time-zone simulation route, sets an `NY2027` callsign and shows bundled airport information. The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow use v4.2.0.1.
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
 10. **Android application icon.** Replaced the default Capacitor blue launcher artwork with the RFS Route Master branded icon in the regular, round and adaptive Android launcher resources.
@@ -40,7 +52,7 @@ This release adds the New Year Edition feature while preserving the route/fuel m
 12. **Map preview lifecycle.** KML preview layers and Canvas points are cleared when the route changes or is cleared, so stale orange lines are not mistaken for alternate routes.
 13. **Downloads and documentation.** Chrome uses the Save File Picker when supported, with the existing automatic-download fallback for other browsers. README, update notes and the in-app disclaimer continue to describe the simulation-only scope, third-party services, local storage, warranty limits and GPL-3.0 licensing. This README starts with the project introduction image.
 
-### Deliberately not changed in v4.1.0.6
+### Maintenance boundaries carried forward from v4.1.0.6
 
 These items require a product decision or a larger change and are left for a later release:
 
