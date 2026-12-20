@@ -68,7 +68,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish V4.2.0.1 New Year Edition Release
+    name: Publish V4.2.0.2 New Year Edition Release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [web, android, windows]
     runs-on: ubuntu-latest
@@ -83,11 +83,11 @@ jobs:
       - name: Rename release assets
         run: |
           mkdir -p publish
-          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.2.0.1-Premium.html
-          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.2.0.1-Premium.apk
+          cp release-inputs/rfs-route-master-html/rfs-route-master.html publish/RFS-Route-Master-V4.2.0.2-Premium.html
+          cp release-inputs/rfs-route-master-android-apk/app-debug.apk publish/RFS-Route-Master-V4.2.0.2-Premium.apk
           EXE="$(find release-inputs/rfs-route-master-windows-exe -maxdepth 1 -type f -iname '*setup*.exe' -print -quit)"
           test -n "$EXE"
-          cp "$EXE" publish/RFS-Route-Master-V4.2.0.1-Premium.exe
+          cp "$EXE" publish/RFS-Route-Master-V4.2.0.2-Premium.exe
           cp "resources/help/Help-Chinese.txt" "publish/Help-Chinese.txt"
           cp "resources/help/Help-Italiano.txt" "publish/Help-Italiano.txt"
           cp "resources/help/Help-English-US.txt" "publish/Help-English-US.txt"
@@ -97,9 +97,9 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: RFS Route Master v4.2.0.1 New Year Edition Premium
+          name: RFS Route Master v4.2.0.2 New Year Edition Premium
           body: |
-            RFS Route Master v4.2.0.1 is the New Year Edition Repair Release based on v4.1.0.6. The New Year route content is unchanged.
+            RFS Route Master v4.2.0.2 is the New Year Edition Repair Patch based on v4.1.0.6. The New Year route content is unchanged.
 
             New Year Edition (unchanged content):
             - Added the local Global New Year Route test card based on the bundled airport database.
@@ -112,21 +112,21 @@ jobs:
             - Draft and JSON round-trips preserve per-leg cruise altitude and validated waypoints.
             - Default passenger count reduced from 180 to 120 for the default A220-100.
             - Narrow-screen header keeps the brand visible and hides the version badge below 440 px.
-            - Help button localized as 帮助文档 / Guida / Help; PNG card and watermark now use v4.2.0.1.
+            - Help button localized as 帮助文档 / Guida / Help; PNG card and watermark now use v4.2.0.2.
             - Replaced the Capacitor default Android launcher icon with the RFS Route Master branded icon in all launcher densities, including adaptive and round resources.
             - KML export now follows the RFS-compatible five-leg and terminal-procedure policy, with community-compatible waypoint caps of 25/40/55/70/80 points by route length.
             - KML imports are explicitly preview-only and do not create editable legs; preview layers are cleared when routes change or are cleared.
             - Browser exports use the Chrome Save File Picker when available, with automatic-download fallback.
             - Android artifact is intentionally debug-signed; release signing remains disabled because repository signing Secrets are not configured.
-            - Release now includes SHA256SUMS.txt. Full local backup/restore and the local favourites/history manager are included in the repair revision.
+            - Release now includes SHA256SUMS.txt. The 8% recommendation-only range margin and transparent fuel breakdown are included in this repair patch.
 
             Unchanged by design: multi-leg fuel semantics, airport database composition, METAR CORS behavior and the single-file performance architecture. See the repository README and UPDATE_NOTES for known limitations.
 
             Legacy v4.0.0-v4.0.5 resources are not recommended because of known map-rendering compatibility risk. Simulation use only; never use for real-world aviation decisions.
           files: |
-            publish/RFS-Route-Master-V4.2.0.1-Premium.html
-            publish/RFS-Route-Master-V4.2.0.1-Premium.apk
-            publish/RFS-Route-Master-V4.2.0.1-Premium.exe
+            publish/RFS-Route-Master-V4.2.0.2-Premium.html
+            publish/RFS-Route-Master-V4.2.0.2-Premium.apk
+            publish/RFS-Route-Master-V4.2.0.2-Premium.exe
             publish/Help-Chinese.txt
             publish/Help-Italiano.txt
             publish/Help-English-US.txt

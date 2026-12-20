@@ -1,3 +1,14 @@
+# RFS Route Master v4.2.0.2 Update Notes
+
+## v4.2.0.2 New Year Edition Repair Patch
+
+This patch release continues the v4.2.0 New Year Edition repair line. New Year route content remains unchanged.
+
+- Added an 8% conservative range margin to aircraft recommendation only; the margin is not multiplied into the route distance or fuel calculation a second time.
+- Kept the existing single-pass fuel model and displayed basic trip fuel, user-selected extra reserve and reserve/alternate fuel as separate components.
+- A321XLR-style edge-of-range routes are now identified as marginal when planned distance exceeds the conservative usable range.
+- Updated public version labels, help assets, README and Release assets to v4.2.0.2.
+
 # RFS Route Master v4.2.0.1 Update Notes
 
 ## v4.2.0.1 New Year Edition Repair Release

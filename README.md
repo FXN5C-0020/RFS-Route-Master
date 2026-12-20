@@ -1,4 +1,4 @@
-# RFS Route Master v4.2.0.1 New Year Edition Repair Release Premium
+# RFS Route Master v4.2.0.2 New Year Edition Repair Release Premium
 
 ![RFS Route Master V4.2.0 New Year Edition 项目介绍图](README-new-year-v420.png)
 
@@ -8,13 +8,13 @@ RFS Route Master is a local-first route planning assistant for **Real Flight Sim
 
 RFS 航线大师是面向 Real Flight Simulator 玩家的本地优先模拟航线规划工具，提供机场检索、多段航线、机型参考、模拟油量、地图、METAR、KML/JSON/TXT/PNG 导出和四语言帮助。它不是真实航空导航、签派、训练或安全决策工具，所有输出均为简化模拟估算。
 
-v4.2.0.1 是 v4.2.0 元旦贺岁版的修复版，仍以稳定 v4.1.0.6 HTML 源码为蓝图；内容和元旦功能保持不变，本次只修复本地管理、基础交互、边界计算、文案和发布完整性问题。
+v4.2.0.2 是 v4.2.0.1 元旦版修复版的补丁版，仍以稳定 v4.1.0.6 HTML 源码为蓝图；内容和元旦功能保持不变，本次只修复本地管理、基础交互、边界计算、文案和发布完整性问题。
 
-## v4.2.0.1 New Year Edition Repair Release
+## v4.2.0.2 New Year Edition Repair Release
 
 This is the New Year Edition based on the stable v4.1.0.6 HTML source. It adds a **全球新年航线 / Global New Year Route** card that randomly selects a cross-time-zone route from the bundled airport data, fills the planner, sets an `NY2027` callsign and shows the route scenario. The “查看内置数据” action reports the bundled airport count and explains the local-first behavior. This feature is for RFS simulation only and does not change real-world aviation data or decisions.
 
-## v4.2.0.1 修复内容（元旦版修复版）
+## v4.2.0.2 修复内容（元旦版修复补丁）
 
 本版本不新增云端、账号、服务器或大型功能，保持 v4.2.0 元旦贺岁版的路线内容和 local-first 定位不变，重点修复以下基础体验：
 
@@ -23,17 +23,17 @@ This is the New Year Edition based on the stable v4.1.0.6 HTML source. It adds a
 - 航路点支持单点删除；KML 导入明确为“预览”，不会误导为自动转换成可编辑航段。
 - 跨国际日期变更线查询高空风时使用球面中点，避免经度平均造成错误中点。
 - 机型推荐增加 8% 的保守航程余量：只用于比较建议可用航程，不重复放大基础航线距离；燃油结果继续按基础飞行油、用户设置的额外余量和保底/备降油分项计算，不使用超级加倍。
-- README、帮助文件、版本显示、GitHub Actions 资产名和 Release 描述统一标注本版本为元旦版修复版。
+- README、帮助文件、版本显示、GitHub Actions 资产名和 Release 描述统一标注本版本为元旦版修复补丁。
 
 X-Plane 11 和 Microsoft Flight Simulator 用户可将 KML 作为路线参考，但本项目不提供原生 `.fms` 或 `.pln` 导出，也不宣称可直接导入两者。
 
 ## Version and safety notice
 
-Use the latest release, **v4.2.0.1 New Year Edition Repair Release**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
+Use the latest release, **v4.2.0.2 New Year Edition Repair Release**. Versions `v4.0.0` through `v4.0.5` are not recommended because they may have serious map-rendering compatibility issues in some Android WebView and network environments, including black Google satellite tiles. Do not mix old HTML, APK, or Windows resources with the current release.
 
-Version v4.2.0.1 is based on the v4.1.0.6 code line and keeps the stable Google tile-loading approach, online-preferred airport database, 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density and four-language help page. The New Year feature is local-first and intended for simulation testing.
+Version v4.2.0.2 is based on the v4.1.0.6 code line and keeps the stable Google tile-loading approach, online-preferred airport database, 49,355-record offline fallback, global multilingual city search, adaptive KML waypoint density and four-language help page. The New Year feature is local-first and intended for simulation testing.
 
-The public version label, Git tag and release assets use **v4.2.0.1**. This is a repair revision of the New Year Edition; the New Year route content is unchanged. The release is based on the v4.1.0.6 code line. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
+The public version label, Git tag and release assets use **v4.2.0.2**. This is a repair revision of the New Year Edition; the New Year route content is unchanged. The release is based on the v4.1.0.6 code line. The internal `package.json` version remains semver-compatible `4.1.0` because electron-builder rejects four-part package versions; this is the same packaging compromise used by v4.1.0.1 and v4.1.0.2.
 
 ## What changed in v4.2.0
 
@@ -45,7 +45,7 @@ This release adds the New Year Edition feature while preserving the route/fuel m
 4. **Default passenger count.** The initial value is now 120 instead of 180, avoiding an immediate seat warning when the default A220-100 (135 seats) is selected.
 5. **Narrow-screen header.** Below 440 px the version badge is hidden and the brand is allowed to shrink without collapsing to zero width, so the product name remains visible at 390 px.
 6. **Help button localisation.** The button now shows “帮助文档”, “Guida” or “Help” according to the selected language; the help pages no longer tell English readers to click a bilingual label that is not shown.
-7. **New Year Edition and version labels.** The local Global New Year Route card generates a cross-time-zone simulation route, sets an `NY2027` callsign and shows bundled airport information. The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow use v4.2.0.1.
+7. **New Year Edition and version labels.** The local Global New Year Route card generates a cross-time-zone simulation route, sets an `NY2027` callsign and shows bundled airport information. The header badge, page title, Open Graph/JSON-LD metadata, Electron window title, PNG dispatch card, PNG watermark, JSON snapshot and release workflow use v4.2.0.2.
 8. **Site metadata.** Added `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`, `robots.txt`, `og-image.png` and Twitter/Open Graph image metadata; refreshed `sitemap.xml`.
 9. **Release integrity.** GitHub Actions now publishes `SHA256SUMS.txt` alongside the HTML, APK, EXE and help files.
 10. **Android application icon.** Replaced the default Capacitor blue launcher artwork with the RFS Route Master branded icon in the regular, round and adaptive Android launcher resources.
