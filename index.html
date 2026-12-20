@@ -2229,9 +2229,12 @@ function recommend(){
   let p = sanitizeNumericInputs(true);
   // Use the same single detour factor as the plan. The 8% range margin is
   // applied only to the aircraft's reference range, never multiplied into fuel.
+  // A margin shortfall is a warning, not a hard ban: routes within the
+  // reference range remain selectable as marginal/edge-of-range candidates.
   let requiredRange = Math.max(...legs.map(l => waypointDistance(l))) * (1 + p.detour / 100);
   let reqPax = p.pax;
   const usableRange = a => a.range * (1 - RANGE_PLANNING_MARGIN_PCT / 100);
+  const fitsPayload = a => reqPax === 0 ? a.pax === 0 : a.pax >= reqPax;
   let choices = AIRCRAFT
     .filter(a => usableRange(a) >= requiredRange && (reqPax === 0 ? a.pax === 0 : a.pax >= reqPax))
     .sort((a, b) => a.burn - b.burn);
@@ -2260,17 +2263,45 @@ function recommend(){
 
 说明：余量只用于机型推荐，不会再次放大航线距离或燃油计算。`);
   } else {
-    const rangeOnly = AIRCRAFT
-      .filter(a => usableRange(a) >= requiredRange)
+    // If the route is still within the model/reference range, keep the best
+    // payload-compatible candidates and downgrade the result to marginal.
+    let marginalChoices = AIRCRAFT
+      .filter(a => a.range >= requiredRange && fitsPayload(a))
       .sort((a, b) => a.burn - b.burn);
-    const limit = Math.max(...AIRCRAFT.map(a => usableRange(a)));
-    alert(`没有满足当前载客量和保守航程余量的机型。
+    if(!marginalChoices.length && reqPax === 0){
+      marginalChoices = AIRCRAFT
+        .filter(a => a.range >= requiredRange)
+        .sort((a, b) => a.burn - b.burn);
+    }
+    if(marginalChoices.length){
+      const best = marginalChoices[0];
+      const marginNm = Math.round(best.range - requiredRange);
+      document.getElementById("maker").value = "All";
+      renderFamilies(false);
+      document.getElementById("aircraft").value = best.model;
+      showAircraft(true);
+      saveDraft();
+      const capText = best.pax > 0 ? fmt("capacity", best.pax) : fmt("freighter");
+      alert(`极限候选机型：${best.maker} ${best.model}
+
+计划航程（含现有 ${p.detour}% 绕飞）：${Math.round(requiredRange).toLocaleString()} NM
+公布/参考航程：${best.range.toLocaleString()} NM
+建议可用航程（扣除 ${RANGE_PLANNING_MARGIN_PCT}% 保守余量）：${Math.round(usableRange(best)).toLocaleString()} NM
+参考航程剩余：${marginNm.toLocaleString()} NM
+载客能力：${capText}
+参考巡航耗油：${best.burn.toLocaleString()} kg/h
+
+这是余量不足的极限方案，不代表常规商业运行建议；网站不会因余量不足封杀仍在参考航程内的机型。余量不改变航线距离或燃油计算。`);
+    } else {
+      const limit = Math.max(...AIRCRAFT.map(a => a.range));
+      alert(`没有机型在当前参考航程内覆盖这条航线。
 
 计划航程：${Math.round(requiredRange).toLocaleString()} NM
-当前推荐上限（已扣 ${RANGE_PLANNING_MARGIN_PCT}% 余量）：${Math.round(limit).toLocaleString()} NM
-${rangeOnly.length ? "请降低载客量或检查机型筛选。" : "建议增加经停或选择更远程机型。"}
+当前参考航程上限：${Math.round(limit).toLocaleString()} NM
+建议增加经停或选择更远程机型。
 
 本判断不额外放大航线距离，也不改变基础耗油公式。`);
+    }
   }
 }
 
